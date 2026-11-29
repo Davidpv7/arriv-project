@@ -37,18 +37,20 @@ const canPush = () => Platform.OS !== 'web' && Device.isDevice && !!projectId;
 export async function registerForPush({ ask }: { ask: boolean }): Promise<PushStatus> {
   if (!canPush()) return 'unavailable';
 
-  let { status } = await Notifications.getPermissionsAsync();
-  if (status !== 'granted' && ask) {
-    ({ status } = await Notifications.requestPermissionsAsync());
-  }
-  if (status !== 'granted') return 'denied';
-
+  // Android 13+ only shows the permission prompt once the app has a notification
+  // channel, so create it before asking.
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'Arriv',
       importance: AndroidImportance.DEFAULT,
     });
   }
+
+  let { status } = await Notifications.getPermissionsAsync();
+  if (status !== 'granted' && ask) {
+    ({ status } = await Notifications.requestPermissionsAsync());
+  }
+  if (status !== 'granted') return 'denied';
 
   try {
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
