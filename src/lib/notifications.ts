@@ -1,5 +1,4 @@
 import Constants from 'expo-constants';
-import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { router, type Href } from 'expo-router';
@@ -11,7 +10,9 @@ import { supabase } from './supabase';
 /**
  * Push notifications through Expo. The server sends them (the database queues them
  * to Expo's push service), so the app only has to register this device's token.
- * Push needs a real phone and a development or store build; web never registers.
+ * Push needs a development or store build; web never registers. Emulators with Google
+ * Play can receive pushes too; where a device can't (e.g. some simulators), getting the
+ * token fails and registerForPush reports 'unavailable'.
  */
 
 Notifications.setNotificationHandler({
@@ -28,7 +29,7 @@ export type PushStatus = 'granted' | 'denied' | 'unavailable';
 const projectId = (Constants.expoConfig?.extra?.eas as { projectId?: string } | undefined)
   ?.projectId;
 
-const canPush = () => Platform.OS !== 'web' && Device.isDevice && !!projectId;
+const canPush = () => Platform.OS !== 'web' && !!projectId;
 
 /**
  * Registers this device for push. With `ask`, shows the system prompt if the person
