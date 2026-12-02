@@ -23,7 +23,7 @@ import { useStartDirect } from '@/features/chat/api';
 import { useJoinedCommunities } from '@/features/communities/api';
 import { usePostList } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
-import { asStampColor, communityInitials } from '@/features/feed/format';
+import { asStampColor, communityCode } from '@/features/feed/format';
 import { useStamps } from '@/features/journey/api';
 import { StampTile } from '@/features/journey/components/StampTile';
 import {
@@ -225,7 +225,7 @@ function CrewsRow({ userId }: { userId: string }) {
         {crews.data.map((c, i) => (
           <Stamp
             key={c.id}
-            label={communityInitials(c.name)}
+            label={communityCode(c)}
             fill={asStampColor(c.stamp_color)}
             direction={i % 2 ? 1 : -1}
             accessibilityLabel={c.name}

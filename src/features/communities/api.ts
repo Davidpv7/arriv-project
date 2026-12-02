@@ -145,7 +145,15 @@ export function useLeaveCommunity() {
 
 export type NewCommunity = Pick<
   TablesInsert<'communities'>,
-  'name' | 'description' | 'kind' | 'city' | 'language' | 'visa_subclass' | 'tags' | 'stamp_color'
+  | 'name'
+  | 'description'
+  | 'kind'
+  | 'city'
+  | 'language'
+  | 'visa_subclass'
+  | 'tags'
+  | 'stamp_color'
+  | 'stamp_code'
 >;
 
 /** Anyone can create a community (decided 25 Nov 2026); the creator becomes owner. */
@@ -166,7 +174,18 @@ export function useCreateCommunity() {
   });
 }
 
-export type JoinedCommunity = Pick<Community, 'id' | 'name' | 'slug' | 'stamp_color'>;
+export type JoinedCommunity = Pick<
+  Community,
+  | 'id'
+  | 'name'
+  | 'slug'
+  | 'stamp_color'
+  | 'kind'
+  | 'city'
+  | 'language'
+  | 'visa_subclass'
+  | 'stamp_code'
+>;
 
 /** Crews I've joined (composer destinations, profile "Crews"). */
 export function useJoinedCommunities(userId?: string) {
@@ -177,7 +196,9 @@ export function useJoinedCommunities(userId?: string) {
     queryFn: async (): Promise<JoinedCommunity[]> => {
       const { data, error } = await supabase
         .from('community_members')
-        .select('joined_at, community:communities(id, name, slug, stamp_color)')
+        .select(
+          'joined_at, community:communities(id, name, slug, stamp_color, kind, city, language, visa_subclass, stamp_code)',
+        )
         .eq('user_id', who)
         .order('joined_at', { ascending: false });
       if (error) throw error;

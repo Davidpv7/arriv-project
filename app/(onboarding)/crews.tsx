@@ -10,7 +10,7 @@ import {
   useSuggestedCommunities,
   type Community,
 } from '@/features/communities/api';
-import { asStampColor, communityInitials, gateCode } from '@/features/feed/format';
+import { asStampColor, communityCode, gateCode } from '@/features/feed/format';
 import { ONBOARDING_STEPS, useOnboarding } from '@/features/onboarding/store';
 import { StepLayout } from '@/features/shared/StepLayout';
 import { useSaveProfile } from '@/features/profile/api';
@@ -65,7 +65,7 @@ export default function CrewsStep() {
                 {i > 0 && <Divider />}
                 <View style={styles.row}>
                   <Stamp
-                    label={communityInitials(c.name)}
+                    label={communityCode(c)}
                     fill={asStampColor(c.stamp_color)}
                     direction={i % 2 ? 1 : -1}
                     accessibilityLabel={c.name}

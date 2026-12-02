@@ -2,18 +2,23 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { DepartureBoard, DepartureRow, Stamp, Text } from '@/components/ds';
-import { communityInitials, gateCode, type StampColor } from '@/features/feed/format';
+import {
+  communityCode,
+  gateCode,
+  type StampCodeSource,
+  type StampColor,
+} from '@/features/feed/format';
 import { space } from '@/theme/tokens';
 
 /** Big stamp for the crew being made; updates as the person types. */
-export function CrewStamp({ name, color }: { name: string; color: StampColor }) {
+export function CrewStamp({ crew, color }: { crew: StampCodeSource; color: StampColor }) {
   return (
     <View
       style={styles.stamp}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Stamp label={communityInitials(name.trim() || 'Crew')} size="lg" fill={color} tilt="md" />
+      <Stamp label={communityCode(crew)} size="lg" fill={color} tilt="md" />
     </View>
   );
 }

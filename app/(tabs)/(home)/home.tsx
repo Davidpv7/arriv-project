@@ -26,7 +26,7 @@ import {
 import { useSuggestedCommunities } from '@/features/communities/api';
 import { useHomeFeed, useRefreshHomeFeed, type FeedPost } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
-import { asStampColor, communityInitials, relativeTime } from '@/features/feed/format';
+import { asStampColor, communityCode, relativeTime } from '@/features/feed/format';
 import { useMilestones } from '@/features/journey/api';
 import { useNotifications, useUnreadNotificationCount } from '@/features/notifications/api';
 import { useMyProfile, type ProfileWithVisa } from '@/features/profile/api';
@@ -274,7 +274,7 @@ function SuggestedCrews() {
               meta={t('communities.onBoard', { count: c.member_count })}
               right={
                 <Stamp
-                  label={communityInitials(c.name)}
+                  label={communityCode(c)}
                   fill={asStampColor(c.stamp_color)}
                   accessibilityLabel={c.name}
                 />

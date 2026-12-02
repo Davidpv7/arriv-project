@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import type { StampColor } from '@/features/feed/format';
+import { isBlockedStampCode, type StampCodeSource, type StampColor } from '@/features/feed/format';
 
 import type { communityKinds } from './schemas';
 
@@ -16,6 +16,8 @@ type NewCrewState = {
   language: string;
   description: string;
   stampColor: StampColor;
+  /** Chosen stamp code: up to 3 capitals/digits or a flag. Empty = worked out automatically. */
+  stampCode: string;
   set: (patch: Partial<Omit<NewCrewState, 'set' | 'reset'>>) => void;
   reset: () => void;
 };
@@ -28,6 +30,7 @@ const initial = {
   language: '',
   description: '',
   stampColor: 'tangerine' as StampColor,
+  stampCode: '',
 };
 
 export const useNewCrew = create<NewCrewState>((set) => ({
@@ -46,3 +49,20 @@ export function detailsError(s: Pick<NewCrewState, 'kind' | 'city' | 'visaSubcla
 
 export const nameError = (name: string) =>
   name.trim().length < 3 || name.trim().length > 40 ? 'communities.wizard.errors.name' : null;
+
+export const stampCodeError = (code: string) =>
+  isBlockedStampCode(code) ? 'communities.wizard.errors.stampCode' : null;
+
+/** The crew as its stamp will see it once created (same fields the last step saves). */
+export function crewStampSource(
+  crew: Pick<NewCrewState, 'name' | 'kind' | 'city' | 'language' | 'visaSubclass' | 'stampCode'>,
+): StampCodeSource {
+  return {
+    name: crew.name.trim() || 'Crew',
+    kind: crew.kind,
+    city: crew.city.trim() || null,
+    language: crew.kind === 'language' ? crew.language || null : null,
+    visa_subclass: crew.kind === 'visa' ? crew.visaSubclass || null : null,
+    stamp_code: crew.stampCode || null,
+  };
+}

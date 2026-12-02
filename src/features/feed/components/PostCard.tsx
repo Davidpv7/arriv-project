@@ -8,7 +8,7 @@ import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 
 import { useToggleLike, type FeedPost } from '../api';
-import { asStampColor, communityInitials, relativeTime } from '../format';
+import { asStampColor, communityCode, relativeTime } from '../format';
 
 export type PostCardProps = {
   post: FeedPost;
@@ -37,7 +37,7 @@ export const PostCard = memo(function PostCard({ post, compact = true }: PostCar
       community={
         post.community
           ? {
-              initials: communityInitials(post.community.name),
+              initials: communityCode(post.community),
               fill: asStampColor(post.community.stamp_color),
               name: post.community.name,
             }
