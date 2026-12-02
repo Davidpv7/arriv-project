@@ -9,10 +9,9 @@ import {
   useMyConnections,
   usePeopleSearch,
   useRemoveConnection,
-  useRequestConnection,
-  type ConnectionPerson,
   type ConnectionRow,
 } from '@/features/profile/api';
+import { PersonRow } from '@/features/profile/components/PersonRow';
 import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 import { colors, space } from '@/theme/tokens';
@@ -78,7 +77,7 @@ export default function Connections() {
         />
 
         {searching ? (
-          <SearchResults query={query} mine={data ?? []} />
+          <SearchResults query={query} />
         ) : (
           <>
             {isPending && <ActivityIndicator color={colors.navy} />}
@@ -130,14 +129,9 @@ export default function Connections() {
 }
 
 /** People matching the search, each with the next step: connect, accept, or cancel. */
-function SearchResults({ query, mine }: { query: string; mine: ConnectionRow[] }) {
+function SearchResults({ query }: { query: string }) {
   const { t } = useTranslation();
   const search = usePeopleSearch(query);
-  const request = useRequestConnection();
-  const accept = useAcceptConnection();
-  const remove = useRemoveConnection();
-  const busy = request.isPending || accept.isPending || remove.isPending;
-  const byId = new Map(mine.map((c) => [c.person.id, c]));
 
   if (search.isPending) return <ActivityIndicator color={colors.navy} />;
   if (search.isError) return <Text variant="body">{t('common.error')}</Text>;
@@ -152,44 +146,6 @@ function SearchResults({ query, mine }: { query: string; mine: ConnectionRow[] }
     );
   }
 
-  const action = (p: ConnectionPerson) => {
-    const c = byId.get(p.id);
-    if (c?.status === 'accepted') return null;
-    if (c?.direction === 'incoming') {
-      return (
-        <Button label={t('profile.accept')} disabled={busy} onPress={() => accept.mutate(p.id)} />
-      );
-    }
-    if (c?.direction === 'outgoing') {
-      return (
-        <Button
-          label={t('connections.cancel')}
-          variant="secondary"
-          disabled={busy}
-          onPress={() => remove.mutate(p.id)}
-        />
-      );
-    }
-    return (
-      <Button label={t('profile.connect')} disabled={busy} onPress={() => request.mutate(p.id)} />
-    );
-  };
-
-  const meta = (p: ConnectionPerson) => {
-    const c = byId.get(p.id);
-    const status =
-      c?.status === 'accepted'
-        ? t('profile.connected')
-        : c?.direction === 'incoming'
-          ? t('connections.incomingMeta')
-          : c?.direction === 'outgoing'
-            ? t('connections.outgoingMeta')
-            : null;
-    // A pending request says so on its own (it would be cut off after the handle on phones).
-    if (c && c.status !== 'accepted' && status) return status;
-    return [`@${p.handle}`, status ?? p.city].filter(Boolean).join(' · ');
-  };
-
   return (
     <View style={styles.section}>
       <Text variant="label" color="rust" accessibilityRole="header">
@@ -199,39 +155,15 @@ function SearchResults({ query, mine }: { query: string; mine: ConnectionRow[] }
         {people.map((p, i) => (
           <View key={p.id}>
             {i > 0 && <Divider />}
-            {/* Row and button side by side: a button inside a button isn't valid on the web. */}
-            <View style={styles.result}>
-              <View style={styles.flex}>
-                <ListRow
-                  title={p.display_name}
-                  meta={meta(p)}
-                  avatar={{ initials: initials(p.display_name), uri: avatarUrl(p.avatar_path) }}
-                  right={<></>}
-                  onPress={() => router.push(`/profile/${p.handle}`)}
-                />
-              </View>
-              {action(p)}
-            </View>
+            <PersonRow person={p} allowCancel />
           </View>
         ))}
       </Card>
-      {(request.isError || accept.isError || remove.isError) && (
-        <Text variant="meta" color="rust">
-          {t('common.error')}
-        </Text>
-      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  result: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingRight: space[4],
-    backgroundColor: colors.card,
-  },
   stack: { gap: space[5] },
   section: { gap: space[3] },
   actions: {

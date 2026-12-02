@@ -485,6 +485,21 @@
     "owner": "You run this crew",
     "joined": "Joined",
     "writePostcard": "Write a postcard",
+    "chat": "Crew chat",
+    "more": "More options for this crew",
+    "members": {
+      "open": "Who's on board",
+      "eyebrow": "On board",
+      "title": "Crew members",
+      "hint_one": "{{count}} person on board. Connect with anyone you'd like to keep in touch with.",
+      "hint_other": "{{count}} people on board. Connect with anyone you'd like to keep in touch with.",
+      "joinFirst": "Join the crew to see who's on board.",
+      "you": "You",
+      "roles": {
+        "owner": "Owner",
+        "moderator": "Moderator"
+      }
+    },
     "about": "About",
     "posts": "Postcards",
     "noPosts": "No postcards yet. Be the first to write one.",

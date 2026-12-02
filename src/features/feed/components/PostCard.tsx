@@ -4,12 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PhotoGrid, Postcard } from '@/components/ds';
 import { parseStamp, stampInk, stampLines } from '@/features/journey/rules';
-import { useUserId } from '@/features/auth/session';
-import {
-  useAcceptConnection,
-  useMyConnections,
-  useRequestConnection,
-} from '@/features/profile/api';
+import { useConnectAction } from '@/features/profile/useConnectAction';
 import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 
@@ -104,22 +99,3 @@ export const PostCard = memo(function PostCard({
     </Postcard>
   );
 });
-
-/** Connect / Requested / Accept for a post's author; nothing for me or my connections. */
-function useConnectAction(authorId: string | null) {
-  const { t } = useTranslation();
-  const me = useUserId();
-  const mine = useMyConnections();
-  const request = useRequestConnection();
-  const accept = useAcceptConnection();
-  if (!authorId || authorId === me || !mine.data) return undefined;
-  const c = mine.data.find((row) => row.person.id === authorId);
-  if (c?.status === 'accepted') return undefined;
-  if (c?.direction === 'incoming') {
-    return { label: t('profile.accept'), onPress: () => accept.mutate(authorId) };
-  }
-  if (c?.direction === 'outgoing' || request.isPending) {
-    return { label: t('profile.requested'), disabled: true };
-  }
-  return { label: t('profile.connect'), onPress: () => request.mutate(authorId) };
-}
