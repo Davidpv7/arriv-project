@@ -109,6 +109,14 @@ export default function Home() {
       <View style={styles.flex}>{list}</View>
       <ScrollView style={styles.rail} contentContainerStyle={styles.railContent}>
         <PassAndShortcuts profile={profile} />
+        <Card flush>
+          <ListRow
+            icon="search"
+            title={t('connections.find')}
+            meta={t('connections.findPlaceholder')}
+            onPress={() => router.push('/connections')}
+          />
+        </Card>
         <SuggestedCrews />
         <LatestNotifications />
       </ScrollView>
@@ -133,6 +141,11 @@ function Greeting({ profile, compact }: { profile: ProfileWithVisa; compact: boo
       </View>
       {!compact && (
         <>
+          <IconButton
+            icon="search"
+            accessibilityLabel={t('connections.find')}
+            onPress={() => router.push('/connections')}
+          />
           <IconButton
             icon="bell"
             dot={unread > 0}

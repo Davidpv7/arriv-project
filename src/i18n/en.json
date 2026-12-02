@@ -432,7 +432,12 @@
     "requests": "Requests",
     "sent": "Sent",
     "connected": "Connected",
-    "empty": "No connections yet. Find people in your communities soon.",
+    "empty": "No connections yet. Search above to find people you know.",
+    "find": "Find people",
+    "findPlaceholder": "Name or @handle",
+    "results": "People",
+    "noMatches": "No one matches that. Check the spelling, or try their @handle.",
+    "cancel": "Cancel",
     "incomingMeta": "Wants to connect",
     "outgoingMeta": "Request sent"
   },
