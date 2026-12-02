@@ -258,6 +258,38 @@ export function useOtherMembers(communityId: string | null) {
   });
 }
 
+export type CrewMember = {
+  user_id: string;
+  role: MemberRole;
+  profile: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path' | 'city'>;
+};
+
+const CREW_MEMBERS_MAX = 500;
+
+/**
+ * Everyone on board a crew: owner, then moderators, then members by when they joined.
+ * Blocked people (either way) come back without a profile (RLS) and are left out.
+ */
+export function useCrewMembers(communityId: string | undefined) {
+  return useQuery({
+    queryKey: ['communities', 'crew-members', communityId ?? ''],
+    enabled: !!communityId,
+    queryFn: async (): Promise<CrewMember[]> => {
+      const { data, error } = await supabase
+        .from('community_members')
+        .select(
+          'user_id, role, profile:profiles!community_members_user_id_fkey(id, handle, display_name, avatar_path, city)',
+        )
+        .eq('community_id', communityId ?? '')
+        .order('role')
+        .order('joined_at')
+        .limit(CREW_MEMBERS_MAX);
+      if (error) throw error;
+      return data.flatMap((m) => (m.profile ? [{ ...m, profile: m.profile }] : []));
+    },
+  });
+}
+
 /** Hand a community to another member; I stay on as a moderator. */
 export function useTransferOwnership() {
   const invalidate = useInvalidateCommunities();

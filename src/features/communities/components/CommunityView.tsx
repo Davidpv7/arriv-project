@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import {
+  ActionSheet,
   Button,
   Card,
   ConfirmDialog,
+  DashedLine,
   Header,
   IconButton,
   ListScreen,
@@ -91,16 +93,47 @@ function CommunityFeed({ community, embedded }: { community: Community; embedded
   );
 }
 
-/** Header styled as an airport gate sign. */
+/**
+ * Header styled as an airport gate sign: gate and kind, name, description, then one main
+ * action (write, or join) and two quiet ones (who's on board, crew chat). Leaving and
+ * reporting live in the "more" menu.
+ */
 function GateSign({ community, embedded }: { community: Community; embedded: boolean }) {
   const { t } = useTranslation();
   const memberships = useMyMemberships();
   const join = useJoinCommunity();
   const leave = useLeaveCommunity();
+  const [menu, setMenu] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [reporting, setReporting] = useState(false);
   const role = memberships.data?.get(community.id);
   const room = useCommunityConversationId(role ? community.id : undefined);
+
+  // Owners can't leave (they hand over first) and don't report their own crew.
+  const menuActions =
+    role === 'owner'
+      ? []
+      : [
+          ...(role
+            ? [
+                {
+                  label: t('communities.leave'),
+                  destructive: true,
+                  onPress: () => {
+                    setMenu(false);
+                    setConfirmLeave(true);
+                  },
+                },
+              ]
+            : []),
+          {
+            label: t('report.title.community'),
+            onPress: () => {
+              setMenu(false);
+              setReporting(true);
+            },
+          },
+        ];
 
   return (
     <View style={styles.header}>
@@ -108,31 +141,41 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
         onBack={embedded ? undefined : goBack}
         backLabel={t('common.back')}
         right={
-          role === 'owner' ? undefined : (
+          menuActions.length > 0 ? (
             <IconButton
               icon="more"
-              accessibilityLabel={t('report.title.community')}
-              onPress={() => setReporting(true)}
+              accessibilityLabel={t('communities.more')}
+              onPress={() => setMenu(true)}
             />
-          )
+          ) : undefined
         }
+      />
+      <ActionSheet
+        visible={menu}
+        title={community.name}
+        actions={menuActions}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setMenu(false)}
       />
       <ReportDialog
         target={reporting ? { type: 'community', id: community.id } : null}
         onClose={() => setReporting(false)}
       />
+
       <View style={styles.sign}>
         <View style={styles.signTop}>
           <View style={styles.flex}>
             <Text variant="label" color="sunshine">
-              {`${t('communities.gate', { code: gateCode(community.city) })} · ${t('communities.onBoard', { count: community.member_count })}`}
+              {`${t('communities.gate', { code: gateCode(community.city) })} · ${t(`communities.kinds.${community.kind}`)}`}
             </Text>
             <Text variant="title" color="onNavy" accessibilityRole="header">
               {community.name}
             </Text>
-            <Text variant="label" color="onNavyMuted">
-              {t(`communities.kinds.${community.kind}`)}
-            </Text>
+            {role === 'owner' && (
+              <Text variant="label" color="onNavyMuted">
+                {t('communities.owner')}
+              </Text>
+            )}
           </View>
           <Stamp
             label={communityCode(community)}
@@ -146,44 +189,55 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             {community.description}
           </Text>
         ) : null}
-        <View style={styles.actions}>
-          {!role && (
-            <Button
-              label={t('communities.join')}
-              loading={join.isPending}
-              onPress={() => join.mutate(community.id)}
-            />
-          )}
-          {role && (
+
+        <DashedLine color="boardDivider" />
+
+        {role ? (
+          <View style={styles.actions}>
             <Button
               label={t('communities.writePostcard')}
               icon="plus"
+              fullWidth
               onPress={() =>
                 router.push({ pathname: '/compose', params: { community: community.id } })
               }
             />
-          )}
-          {role && room.data && (
-            <Button
-              label={t('chat.openChat')}
-              icon="chat"
-              variant="onNavy"
-              onPress={() => router.push(`/conversation/${room.data}`)}
-            />
-          )}
-          {role === 'owner' && (
-            <Text variant="meta" color="onNavyMuted">
-              {t('communities.owner')}
+            <View style={styles.pair}>
+              <View style={styles.flex}>
+                <Button
+                  label={t('communities.onBoard', { count: community.member_count })}
+                  icon="communities"
+                  variant="onNavy"
+                  fullWidth
+                  onPress={() => router.push(`/community/${community.slug}/members`)}
+                />
+              </View>
+              {room.data && (
+                <View style={styles.flex}>
+                  <Button
+                    label={t('communities.chat')}
+                    icon="chat"
+                    variant="onNavy"
+                    fullWidth
+                    onPress={() => router.push(`/conversation/${room.data}`)}
+                  />
+                </View>
+              )}
+            </View>
+          </View>
+        ) : (
+          <View style={styles.actions}>
+            <Text variant="label" color="onNavyMuted">
+              {t('communities.onBoard', { count: community.member_count })}
             </Text>
-          )}
-          {role && role !== 'owner' && (
             <Button
-              label={t('communities.leave')}
-              variant="onNavy"
-              onPress={() => setConfirmLeave(true)}
+              label={t('communities.join')}
+              fullWidth
+              loading={join.isPending}
+              onPress={() => join.mutate(community.id)}
             />
-          )}
-        </View>
+          </View>
+        )}
         {(join.error || leave.error) && (
           <Text variant="meta" color="sunshine">
             {t('common.error')}
@@ -218,5 +272,6 @@ const styles = StyleSheet.create({
   },
   signTop: { flexDirection: 'row', gap: space[3], alignItems: 'flex-start' },
   flex: { flex: 1, gap: space[1] },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space[3], alignItems: 'center' },
+  actions: { gap: space[3] },
+  pair: { flexDirection: 'row', gap: space[3] },
 });
