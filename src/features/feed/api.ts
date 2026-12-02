@@ -87,6 +87,22 @@ export function useHomeFeed() {
   });
 }
 
+/**
+ * Reload the home feed from the newest page only (after scrolling back to the top).
+ * A plain refetch reloads every page already scrolled through, one after another.
+ */
+export function useRefreshHomeFeed() {
+  const me = useUserId();
+  const queryClient = useQueryClient();
+  return () => {
+    const key = feedKeys.home(me);
+    queryClient.setQueryData<InfiniteData<Page>>(key, (data) =>
+      data ? { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) } : data,
+    );
+    void queryClient.refetchQueries({ queryKey: key, exact: true });
+  };
+}
+
 type PostScope = { communityId: string } | { authorId: string } | { visaSubclass: string };
 
 /**

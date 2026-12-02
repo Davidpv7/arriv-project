@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View, type FlatList } from 'react-native';
 
 import { Button, Card, Chip, Divider, ListScreen, Text } from '@/components/ds';
 import { useUserId } from '@/features/auth/session';
@@ -19,6 +19,7 @@ import {
   unreadChatsByKind,
   type InboxFilter,
 } from '@/features/chat/format';
+import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, radius, space } from '@/theme/tokens';
 
 type InboxProps = {
@@ -34,6 +35,10 @@ export function Inbox({ onOpen, selectedId }: InboxProps) {
   const me = useUserId();
   const inbox = useInbox();
   const invites = useMyGroupInvites();
+  const top = useTabReselect<FlatList<InboxItem>>(() => {
+    void inbox.refetch();
+    void invites.refetch();
+  });
 
   const [filter, setFilter] = useState<InboxFilter>('all');
   const all = inbox.data ?? [];
@@ -43,6 +48,9 @@ export function Inbox({ onOpen, selectedId }: InboxProps) {
 
   return (
     <ListScreen<InboxItem>
+      listRef={top.ref}
+      onScroll={top.onScroll}
+      scrollEventThrottle={top.scrollEventThrottle}
       data={items}
       keyExtractor={(c) => c.conversation_id}
       refreshing={inbox.isRefetching || invites.isRefetching}

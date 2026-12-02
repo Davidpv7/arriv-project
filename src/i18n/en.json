@@ -598,10 +598,11 @@
       "question": "Question",
       "journey_update": "Journey update"
     },
-    "where": "Where should it go?",
-    "profile": "My profile",
+    "postingIn": "Posting in {{name}}",
+    "postingProfile": "Posting to your profile. To post in a crew, open the crew and tap Write a postcard.",
     "body": "Your message",
-    "bodyPlaceholder": "Share an experience or ask the crew…",
+    "profilePlaceholder": "What's new? Share an experience or a question…",
+    "crewPlaceholder": "Share an experience or ask the crew…",
     "questionPlaceholder": "What would you like to ask?",
     "remaining": "{{count}} left",
     "addPhotos": "Add photos",
@@ -610,7 +611,6 @@
     "send": "Send",
     "sending": "Sending…",
     "notice": "Share your own experience. For official information, check Home Affairs.",
-    "noCrews": "Join a crew to post there, or post to your profile.",
     "errors": {
       "body": "Write something first.",
       "tooLong": "Use 2000 characters or fewer.",
@@ -618,7 +618,7 @@
     },
     "stamp": "Which stamp?",
     "noStamps": "Add a stamp to your Journey first. Only things that have happened can be shared.",
-    "journeyPlaceholder": "Tell the crew what happened…",
+    "journeyPlaceholder": "Share what happened…",
     "stampHint": "Shares the stamp only. Notes and documents stay private."
   },
   "post": {

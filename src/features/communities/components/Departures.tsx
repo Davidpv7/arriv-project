@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
   Button,
@@ -17,6 +17,7 @@ import { useCommunities, useMyMemberships, type CommunityFilter } from '@/featur
 import { useNewCrew } from '@/features/communities/newCrewStore';
 import { gateCode } from '@/features/feed/format';
 import { useMyProfile } from '@/features/profile/api';
+import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, space } from '@/theme/tokens';
 
 const FILTERS: CommunityFilter[] = ['all', 'near', 'visa', 'joined'];
@@ -42,9 +43,18 @@ export function Departures({ onOpen, selectedSlug }: Props) {
     visa: profile.data?.visa?.visa_subclass ?? null,
     joinedIds,
   });
+  const top = useTabReselect<ScrollViewInstance>(() => {
+    void list.refetch();
+    void memberships.refetch();
+  });
 
   return (
-    <Screen scroll>
+    <Screen
+      scroll
+      scrollRef={top.ref}
+      onScroll={top.onScroll}
+      scrollEventThrottle={top.scrollEventThrottle}
+    >
       <View style={styles.stack}>
         <View style={styles.header}>
           <View style={styles.flex}>

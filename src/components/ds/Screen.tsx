@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import {
   FlatList,
   RefreshControl,
@@ -6,6 +6,8 @@ import {
   StyleSheet,
   View,
   type FlatListProps,
+  type ScrollViewInstance,
+  type ScrollViewProps,
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -18,6 +20,10 @@ export type ScreenProps = {
   edges?: Edge[];
   /** Content width cap; desktop layouts with columns pass a wider one. Default 560. */
   maxWidth?: number;
+  /** With `scroll`: the ScrollView, e.g. for scrolling back to the top. */
+  scrollRef?: RefObject<ScrollViewInstance | null>;
+  onScroll?: ScrollViewProps['onScroll'];
+  scrollEventThrottle?: number;
 };
 
 /** Screen container: paper ground, safe areas, 20px side padding, max width for wide web. */
@@ -27,13 +33,22 @@ export function Screen({
   background = 'paper',
   edges = ['top'],
   maxWidth,
+  scrollRef,
+  onScroll,
+  scrollEventThrottle,
 }: ScreenProps) {
   const bg = { backgroundColor: colors[background] };
   const cap = maxWidth ? { maxWidth } : null;
   return (
     <SafeAreaView style={[styles.flex, bg]} edges={edges}>
       {scroll ? (
-        <ScrollView contentContainerStyle={styles.content} style={styles.flex}>
+        <ScrollView
+          ref={scrollRef}
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
+          contentContainerStyle={styles.content}
+          style={styles.flex}
+        >
           <View style={[styles.inner, cap]}>{children}</View>
         </ScrollView>
       ) : (
@@ -50,6 +65,8 @@ export type ListScreenProps<T> = Omit<FlatListProps<T>, 'contentContainerStyle'>
   /** Pull to refresh. */
   refreshing?: boolean;
   onRefresh?: () => void;
+  /** The FlatList, e.g. for scrolling back to the top. */
+  listRef?: RefObject<FlatList<T> | null>;
 };
 
 /** Screen for long lists (feeds): a FlatList with the same padding, width and safe areas. */
@@ -57,12 +74,14 @@ export function ListScreen<T>({
   edges = ['top'],
   refreshing,
   onRefresh,
+  listRef,
   ...props
 }: ListScreenProps<T>) {
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: colors.paper }]} edges={edges}>
       <FlatList
         {...props}
+        ref={listRef}
         style={styles.flex}
         contentContainerStyle={[styles.content, styles.listContent]}
         ItemSeparatorComponent={props.ItemSeparatorComponent ?? ListGap}
