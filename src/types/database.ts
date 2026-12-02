@@ -461,14 +461,14 @@ isOneToOne: false
                   ]
                 },"posts": {
                   Row: {
-                    "author_id": string,"body": string,"comment_count": number,"community_id": string | null,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"kind": Database["public"]['Enums']["post_kind"],"like_count": number,"milestone_id": string | null,"stamp": Json | null
+                    "audience": Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count": number,"community_id": string | null,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"kind": Database["public"]['Enums']["post_kind"],"like_count": number,"milestone_id": string | null,"stamp": Json | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "author_id": string,"body": string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
+                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
                   }
                   Update: {
-                    "author_id"?: string,"body"?: string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
+                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id"?: string,"body"?: string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
                   }
                   Relationships: [
                     {
@@ -603,9 +603,32 @@ isOneToOne: false
 "delete_post":
 { Args: { "p_post": string }; Returns: undefined
                            },
+"get_discover_feed":
+{ Args: { "p_cursor"?: string,"p_limit"?: number }; Returns: {
+              "audience": Database["public"]['Enums']["post_audience"],
+"author_id": string,
+"body": string,
+"comment_count": number,
+"community_id": string | null,
+"created_at": string,
+"deleted_at": string | null,
+"edited_at": string | null,
+"id": string,
+"kind": Database["public"]['Enums']["post_kind"],
+"like_count": number,
+"milestone_id": string | null,
+"stamp": Json | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "posts"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "get_home_feed":
 { Args: { "p_cursor"?: string,"p_limit"?: number }; Returns: {
-              "author_id": string,
+              "audience": Database["public"]['Enums']["post_audience"],
+"author_id": string,
 "body": string,
 "comment_count": number,
 "community_id": string | null,
@@ -686,7 +709,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "community_kind": "city"|"visa"|"language"|"culture"|"interest","connection_status": "pending"|"accepted","conversation_kind": "direct"|"group"|"community","folder_kind": "identity"|"visa"|"police"|"education"|"work"|"health"|"other","member_role": "owner"|"moderator"|"member","milestone_kind": "visa"|"arrival"|"education"|"work"|"home"|"pr"|"citizenship"|"other","milestone_status": "done"|"upcoming","post_kind": "post"|"question"|"journey_update","report_status": "open"|"actioned"|"dismissed","report_target": "post"|"comment"|"message"|"profile"|"community","tier": "free"|"member"|"professional","user_role": "user"|"admin","visibility": "public"|"connections"|"private"
+            "community_kind": "city"|"visa"|"language"|"culture"|"interest","connection_status": "pending"|"accepted","conversation_kind": "direct"|"group"|"community","folder_kind": "identity"|"visa"|"police"|"education"|"work"|"health"|"other","member_role": "owner"|"moderator"|"member","milestone_kind": "visa"|"arrival"|"education"|"work"|"home"|"pr"|"citizenship"|"other","milestone_status": "done"|"upcoming","post_audience": "everyone"|"connections","post_kind": "post"|"question"|"journey_update","report_status": "open"|"actioned"|"dismissed","report_target": "post"|"comment"|"message"|"profile"|"community","tier": "free"|"member"|"professional","user_role": "user"|"admin","visibility": "public"|"connections"|"private"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -806,7 +829,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "community_kind": ["city", "visa", "language", "culture", "interest"],"connection_status": ["pending", "accepted"],"conversation_kind": ["direct", "group", "community"],"folder_kind": ["identity", "visa", "police", "education", "work", "health", "other"],"member_role": ["owner", "moderator", "member"],"milestone_kind": ["visa", "arrival", "education", "work", "home", "pr", "citizenship", "other"],"milestone_status": ["done", "upcoming"],"post_kind": ["post", "question", "journey_update"],"report_status": ["open", "actioned", "dismissed"],"report_target": ["post", "comment", "message", "profile", "community"],"tier": ["free", "member", "professional"],"user_role": ["user", "admin"],"visibility": ["public", "connections", "private"]
+            "community_kind": ["city", "visa", "language", "culture", "interest"],"connection_status": ["pending", "accepted"],"conversation_kind": ["direct", "group", "community"],"folder_kind": ["identity", "visa", "police", "education", "work", "health", "other"],"member_role": ["owner", "moderator", "member"],"milestone_kind": ["visa", "arrival", "education", "work", "home", "pr", "citizenship", "other"],"milestone_status": ["done", "upcoming"],"post_audience": ["everyone", "connections"],"post_kind": ["post", "question", "journey_update"],"report_status": ["open", "actioned", "dismissed"],"report_target": ["post", "comment", "message", "profile", "community"],"tier": ["free", "member", "professional"],"user_role": ["user", "admin"],"visibility": ["public", "connections", "private"]
           }
         }
 } as const

@@ -103,7 +103,8 @@ Button, Stamp, Postmark, BoardingPass, Postcard, DepartureRow, LuggageTag, TabBa
 The original web mockups were a **guide only**. Mobile is the priority. v1 scope is defined in `arriv-mvp-spec.md`.
 
 ### Home feed
-- Composer with modes: **Post**, **Question** and **Journey update**
+- Two tabs (2 Dec 2026): **Discover** (everyone's public postcards and public crews, with Connect on each author) and **Following** (my crews, connections and me)
+- Composer with modes: **Post**, **Question** and **Journey update**; profile posts choose **Everyone** or **Connections only**
 - Posts can include images; likes, comments, share
 - Posts show author name, time, and visa type (subject to privacy settings)
 - Journey updates are highlighted in the feed

@@ -176,6 +176,8 @@ function useConnectionMutation<T>(
       void queryClient.invalidateQueries({ queryKey: profileKeys.connections(me) });
       void queryClient.invalidateQueries({ queryKey: ['connection-count'] });
       void queryClient.invalidateQueries({ queryKey: ['profile'] }); // visas may become visible
+      // Connecting shows (and disconnecting hides) their connections-only posts.
+      void queryClient.invalidateQueries({ queryKey: ['feed'] });
     },
   });
 }

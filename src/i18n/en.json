@@ -598,6 +598,16 @@
     "removePost": "Remove postcard",
     "removeTitle": "Remove this postcard from the crew?",
     "profilePost": "Profile postcard",
+    "connectionsPost": "Connections only",
+    "openAuthor": "Open {{name}}'s profile",
+    "tabs": {
+      "label": "Feed",
+      "discover": "Discover",
+      "following": "Following"
+    },
+    "discoverHint": "Postcards from everyone on Arriv. Connect with people to follow them.",
+    "discoverEmpty": "No public postcards yet. Be the first to send one.",
+    "findPeople": "Find people",
     "suggested": "Crews for you",
     "journeyUpdate": "Journey update"
   },
@@ -613,6 +623,15 @@
     },
     "postingIn": "Posting in {{name}}",
     "postingProfile": "Posting to your profile. To post in a crew, open the crew and tap Write a postcard.",
+    "audience": "Who can see it?",
+    "audiences": {
+      "everyone": "Everyone",
+      "connections": "Connections only"
+    },
+    "audienceHints": {
+      "everyone": "Anyone on Arriv, including in Discover.",
+      "connections": "Only you and your connections."
+    },
     "body": "Your message",
     "profilePlaceholder": "What's new? Share an experience or a question…",
     "crewPlaceholder": "Share an experience or ask the crew…",

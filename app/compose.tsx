@@ -16,7 +16,7 @@ import {
   Text,
 } from '@/components/ds';
 import { useJoinedCommunities } from '@/features/communities/api';
-import { useCreatePost } from '@/features/feed/api';
+import { useCreatePost, type PostAudience } from '@/features/feed/api';
 import { useMilestones } from '@/features/journey/api';
 import { splitJourney } from '@/features/journey/rules';
 import { MAX_IMAGES, pickImages, type PickedImage } from '@/features/feed/images';
@@ -25,6 +25,7 @@ import { space } from '@/theme/tokens';
 const MAX_BODY = 2000;
 type Kind = 'post' | 'question' | 'journey_update';
 const KINDS: Kind[] = ['post', 'question', 'journey_update'];
+const AUDIENCES: PostAudience[] = ['everyone', 'connections'];
 
 /**
  * Composer modal: postcard, question or journey update (shares one done stamp, never its
@@ -43,6 +44,7 @@ export default function Compose() {
   const [milestoneId, setMilestoneId] = useState<string | null>(params.milestone ?? null);
   const communityId = params.community ?? null;
   const crew = joined.data?.find((c) => c.id === communityId);
+  const [audience, setAudience] = useState<PostAudience>('everyone');
   const [body, setBody] = useState('');
   const [images, setImages] = useState<PickedImage[]>([]);
   const [error, setError] = useState<string>();
@@ -65,7 +67,7 @@ export default function Compose() {
     if (body.length > MAX_BODY) return setError(t('compose.errors.tooLong'));
     if (kind === 'journey_update' && !milestoneId) return setError(t('compose.noStamps'));
     create.mutate(
-      { kind, body, communityId, images, milestoneId },
+      { kind, body, communityId, audience, images, milestoneId },
       {
         onSuccess: (postId) => {
           router.dismiss();
@@ -139,6 +141,27 @@ export default function Compose() {
                 : t('compose.postingProfile')}
             </Text>
           </View>
+
+          {!communityId && (
+            <View style={styles.group}>
+              <Text variant="label" color="muted">
+                {t('compose.audience')}
+              </Text>
+              <View style={styles.chips} accessibilityRole="radiogroup">
+                {AUDIENCES.map((a) => (
+                  <Chip
+                    key={a}
+                    label={t(`compose.audiences.${a}`)}
+                    selected={audience === a}
+                    onPress={() => setAudience(a)}
+                  />
+                ))}
+              </View>
+              <Text variant="meta" color="muted">
+                {t(`compose.audienceHints.${audience}`)}
+              </Text>
+            </View>
+          )}
 
           <Input
             label={t('compose.body')}
