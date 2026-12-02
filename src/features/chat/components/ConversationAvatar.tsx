@@ -1,12 +1,12 @@
 import { Avatar, Stamp } from '@/components/ds';
-import { asStampColor, communityInitials } from '@/features/feed/format';
+import { asStampColor, communityCode, type StampCodeSource } from '@/features/feed/format';
 import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 
 type Props = {
   kind: 'direct' | 'group' | 'community';
   title: string;
-  community: { name: string; stamp_color: string } | null;
+  community: (StampCodeSource & { stamp_color: string }) | null;
   other: { display_name: string; avatar_path: string | null } | null;
   size?: number;
 };
@@ -16,7 +16,7 @@ export function ConversationAvatar({ kind, title, community, other, size = 44 }:
   if (kind === 'community' && community) {
     return (
       <Stamp
-        label={communityInitials(community.name)}
+        label={communityCode(community)}
         fill={asStampColor(community.stamp_color)}
         tilt="sm"
       />

@@ -24,7 +24,7 @@ import {
 import { useCommunityConversationId } from '@/features/chat/api';
 import { usePostList } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
-import { asStampColor, communityInitials, gateCode } from '@/features/feed/format';
+import { asStampColor, communityCode, gateCode } from '@/features/feed/format';
 import { ReportDialog } from '@/features/safety/components/ReportDialog';
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -135,7 +135,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             </Text>
           </View>
           <Stamp
-            label={communityInitials(community.name)}
+            label={communityCode(community)}
             fill={asStampColor(community.stamp_color)}
             tilt="md"
             accessibilityLabel={community.name}

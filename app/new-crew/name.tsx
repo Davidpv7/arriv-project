@@ -4,14 +4,20 @@ import { useTranslation } from 'react-i18next';
 
 import { Input } from '@/components/ds';
 import { CrewStamp } from '@/features/communities/components/CrewPreview';
-import { nameError, NEW_CREW_STEPS, useNewCrew } from '@/features/communities/newCrewStore';
+import {
+  crewStampSource,
+  nameError,
+  NEW_CREW_STEPS,
+  useNewCrew,
+} from '@/features/communities/newCrewStore';
 import { StepLayout } from '@/features/shared/StepLayout';
 import { useErrorText } from '@/i18n/useErrorText';
 
 export default function CrewName() {
   const { t } = useTranslation();
   const errorText = useErrorText();
-  const { name, stampColor, set } = useNewCrew();
+  const crew = useNewCrew();
+  const { name, stampColor, set } = crew;
   const [error, setError] = useState<string>();
 
   const next = () => {
@@ -29,7 +35,7 @@ export default function CrewName() {
       body={t('communities.wizard.name.body')}
       primary={{ label: t('common.continue'), disabled: !name.trim(), onPress: next }}
     >
-      <CrewStamp name={name} color={stampColor} />
+      <CrewStamp crew={crewStampSource(crew)} color={stampColor} />
       <Input
         label={t('communities.wizard.name.label')}
         placeholder={t('communities.wizard.name.placeholder')}

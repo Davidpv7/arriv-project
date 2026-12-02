@@ -548,7 +548,14 @@
       },
       "stamp": {
         "title": "Design your stamp",
-        "body": "Choose a colour. This is how your crew will look.",
+        "body": "Pick what goes on it and a colour. This is how your crew will look.",
+        "code": "On the stamp",
+        "letters": "Letters",
+        "flag": "Flag",
+        "lettersLabel": "Up to 3 letters or numbers",
+        "lettersHint": "Leave it empty to use {{code}}.",
+        "flagLabel": "Country flag",
+        "colour": "Colour",
         "preview": "On the departures board",
         "create": "Create crew"
       },
@@ -557,7 +564,8 @@
         "city": "Choose a city.",
         "visa": "Use the 3-digit subclass, like 500.",
         "language": "Choose a language.",
-        "description": "Use 500 characters or fewer."
+        "description": "Use 500 characters or fewer.",
+        "stampCode": "Choose different letters."
       }
     },
     "create": {

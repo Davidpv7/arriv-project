@@ -18,14 +18,25 @@ const PAGE = 20;
 const POST_SELECT = `
   *,
   author:profiles!posts_author_id_fkey(id, handle, display_name, avatar_path),
-  community:communities(id, slug, name, stamp_color),
+  community:communities(id, slug, name, stamp_color, kind, city, language, visa_subclass, stamp_code),
   media:post_media(id, storage_path, width, height, position),
   my_like:post_likes(user_id)
 ` as const;
 
 type PostRow = Tables<'posts'> & {
   author: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path'> | null;
-  community: Pick<Tables<'communities'>, 'id' | 'slug' | 'name' | 'stamp_color'> | null;
+  community: Pick<
+    Tables<'communities'>,
+    | 'id'
+    | 'slug'
+    | 'name'
+    | 'stamp_color'
+    | 'kind'
+    | 'city'
+    | 'language'
+    | 'visa_subclass'
+    | 'stamp_code'
+  > | null;
   media: Pick<Tables<'post_media'>, 'id' | 'storage_path' | 'width' | 'height' | 'position'>[];
   my_like: { user_id: string }[];
 };

@@ -103,14 +103,14 @@ isOneToOne: false
                   ]
                 },"communities": {
                   Row: {
-                    "city": string | null,"created_at": string,"created_by": string | null,"description": string,"id": string,"is_private": boolean,"kind": Database["public"]['Enums']["community_kind"],"language": string | null,"member_count": number,"name": string,"slug": string,"stamp_color": string,"tags": (string)[],"visa_subclass": string | null
+                    "city": string | null,"created_at": string,"created_by": string | null,"description": string,"id": string,"is_private": boolean,"kind": Database["public"]['Enums']["community_kind"],"language": string | null,"member_count": number,"name": string,"slug": string,"stamp_code": string | null,"stamp_color": string,"tags": (string)[],"visa_subclass": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_private"?: boolean,"kind": Database["public"]['Enums']["community_kind"],"language"?: string | null,"member_count"?: number,"name": string,"slug"?: string,"stamp_color"?: string,"tags"?: (string)[],"visa_subclass"?: string | null
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_private"?: boolean,"kind": Database["public"]['Enums']["community_kind"],"language"?: string | null,"member_count"?: number,"name": string,"slug"?: string,"stamp_code"?: string | null,"stamp_color"?: string,"tags"?: (string)[],"visa_subclass"?: string | null
                   }
                   Update: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_private"?: boolean,"kind"?: Database["public"]['Enums']["community_kind"],"language"?: string | null,"member_count"?: number,"name"?: string,"slug"?: string,"stamp_color"?: string,"tags"?: (string)[],"visa_subclass"?: string | null
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_private"?: boolean,"kind"?: Database["public"]['Enums']["community_kind"],"language"?: string | null,"member_count"?: number,"name"?: string,"slug"?: string,"stamp_code"?: string | null,"stamp_color"?: string,"tags"?: (string)[],"visa_subclass"?: string | null
                   }
                   Relationships: [
                     {
@@ -670,6 +670,7 @@ isOneToOne: false
 "member_count": number,
 "name": string,
 "slug": string,
+"stamp_code": string | null,
 "stamp_color": string,
 "tags": (string)[],
 "visa_subclass": string | null

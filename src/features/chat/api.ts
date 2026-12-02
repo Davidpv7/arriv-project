@@ -62,7 +62,18 @@ type InboxRow = Omit<
 };
 
 export type InboxItem = InboxRow & {
-  community: Pick<Tables<'communities'>, 'id' | 'slug' | 'name' | 'stamp_color'> | null;
+  community: Pick<
+    Tables<'communities'>,
+    | 'id'
+    | 'slug'
+    | 'name'
+    | 'stamp_color'
+    | 'kind'
+    | 'city'
+    | 'language'
+    | 'visa_subclass'
+    | 'stamp_code'
+  > | null;
   other: ProfileCard | null;
 };
 
@@ -86,7 +97,9 @@ export function useInbox() {
         communityIds.length
           ? supabase
               .from('communities')
-              .select('id, slug, name, stamp_color')
+              .select(
+                'id, slug, name, stamp_color, kind, city, language, visa_subclass, stamp_code',
+              )
               .in('id', communityIds)
           : Promise.resolve({ data: [], error: null }),
         otherIds.length
@@ -143,7 +156,16 @@ type MemberRow = Pick<
 
 export type ConversationCommunity = Pick<
   Tables<'communities'>,
-  'id' | 'slug' | 'name' | 'stamp_color' | 'city' | 'member_count'
+  | 'id'
+  | 'slug'
+  | 'name'
+  | 'stamp_color'
+  | 'city'
+  | 'member_count'
+  | 'kind'
+  | 'language'
+  | 'visa_subclass'
+  | 'stamp_code'
 >;
 
 export type Conversation = Tables<'conversations'> & {
@@ -161,7 +183,9 @@ export function useConversation(id: string) {
     queryFn: async (): Promise<Conversation | null> => {
       const { data, error } = await supabase
         .from('conversations')
-        .select('*, community:communities(id, slug, name, stamp_color, city, member_count)')
+        .select(
+          '*, community:communities(id, slug, name, stamp_color, city, member_count, kind, language, visa_subclass, stamp_code)',
+        )
         .eq('id', id)
         .maybeSingle();
       if (error) throw error;
