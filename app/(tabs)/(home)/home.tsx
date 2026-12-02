@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
@@ -14,6 +15,7 @@ import {
   BoardingPass,
   Button,
   Card,
+  Chip,
   Divider,
   IconButton,
   ListRow,
@@ -24,7 +26,7 @@ import {
   useIsWide,
 } from '@/components/ds';
 import { useSuggestedCommunities } from '@/features/communities/api';
-import { useHomeFeed, useRefreshHomeFeed, type FeedPost } from '@/features/feed/api';
+import { useFeed, useRefreshFeed, type FeedPost, type FeedTab } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
 import { asStampColor, communityCode, relativeTime } from '@/features/feed/format';
 import { useMilestones } from '@/features/journey/api';
@@ -35,8 +37,11 @@ import { avatarUrl } from '@/lib/storage';
 import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, radius, space } from '@/theme/tokens';
 
+const FEED_TABS: FeedTab[] = ['discover', 'following'];
+
 /**
- * Home. Phone: greeting, boarding pass, shortcuts, then the feed.
+ * Home. Phone: greeting, boarding pass, shortcuts, then the feed (Discover: everyone's
+ * public postcards; Following: my crews, connections and me).
  * Desktop: the feed in the middle; boarding pass, shortcuts, suggested crews and the
  * latest notifications in a column on the right (the sidebar has the bell and profile).
  */
@@ -44,9 +49,10 @@ export default function Home() {
   const { t } = useTranslation();
   const wide = useIsWide();
   const { data: profile } = useMyProfile();
-  const feed = useHomeFeed();
-  const refreshFromTop = useRefreshHomeFeed();
-  const top = useTabReselect<FlatList<FeedPost>>(refreshFromTop);
+  const [tab, setTab] = useState<FeedTab>('discover');
+  const feed = useFeed(tab);
+  const refresh = useRefreshFeed();
+  const top = useTabReselect<FlatList<FeedPost>>(() => refresh(tab));
 
   if (!profile) {
     return (
@@ -65,11 +71,32 @@ export default function Home() {
       scrollEventThrottle={top.scrollEventThrottle}
       data={posts}
       keyExtractor={(p) => p.id}
-      renderItem={({ item }) => <PostCard post={item} />}
+      renderItem={({ item }) => <PostCard post={item} showConnect={tab === 'discover'} />}
       ListHeaderComponent={
         <View style={styles.header}>
           <Greeting profile={profile} compact={wide} />
           {wide ? <QuickPost profile={profile} /> : <PassAndShortcuts profile={profile} />}
+          <View style={styles.tabs}>
+            <View
+              style={styles.chips}
+              accessibilityRole="radiogroup"
+              accessibilityLabel={t('feed.tabs.label')}
+            >
+              {FEED_TABS.map((k) => (
+                <Chip
+                  key={k}
+                  label={t(`feed.tabs.${k}`)}
+                  selected={tab === k}
+                  onPress={() => setTab(k)}
+                />
+              ))}
+            </View>
+            {tab === 'discover' && (
+              <Text variant="meta" color="muted">
+                {t('feed.discoverHint')}
+              </Text>
+            )}
+          </View>
         </View>
       }
       ListEmptyComponent={
@@ -77,10 +104,26 @@ export default function Home() {
           <ActivityIndicator color={colors.navy} />
         ) : feed.isError ? (
           <Text variant="body">{t('common.error')}</Text>
+        ) : tab === 'discover' ? (
+          <Card>
+            <Text variant="body">{t('feed.discoverEmpty')}</Text>
+            <Button
+              label={t('tabs.newPostcard')}
+              icon="plus"
+              onPress={() => router.push('/compose')}
+            />
+          </Card>
         ) : (
           <Card>
             <Text variant="body">{t('feed.empty')}</Text>
-            <Button label={t('feed.findCrews')} onPress={() => router.navigate('/communities')} />
+            <View style={styles.chips}>
+              <Button label={t('feed.findCrews')} onPress={() => router.navigate('/communities')} />
+              <Button
+                label={t('feed.findPeople')}
+                variant="secondary"
+                onPress={() => router.push('/connections')}
+              />
+            </View>
           </Card>
         )
       }
@@ -98,7 +141,7 @@ export default function Home() {
       }}
       onEndReachedThreshold={0.5}
       refreshing={feed.isRefetching && !feed.isFetchingNextPage}
-      onRefresh={() => void feed.refetch()}
+      onRefresh={() => refresh(tab)}
     />
   );
 
@@ -349,6 +392,8 @@ const styles = StyleSheet.create({
   rail: { width: 380, flexGrow: 0, borderLeftWidth: 1, borderLeftColor: colors.rule },
   railContent: { padding: space[6], gap: space[6] },
   header: { gap: space[5], marginBottom: space[5] },
+  tabs: { gap: space[2] },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
   greeting: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   flex: { flex: 1 },
   shortcuts: { flexDirection: 'row', gap: space[4], paddingHorizontal: space[1] },

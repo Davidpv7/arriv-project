@@ -8,7 +8,7 @@ import {
 
 import { useUserId } from '@/features/auth/session';
 import { supabase } from '@/lib/supabase';
-import type { Tables } from '@/types/database';
+import type { Enums, Tables } from '@/types/database';
 
 import { prepareImage, signPostImages, uploadPostImage, type PickedImage } from './images';
 
@@ -51,7 +51,8 @@ export type Comment = Tables<'comments'> & {
 };
 
 export const feedKeys = {
-  home: (me: string) => ['feed', 'home', me] as const,
+  following: (me: string) => ['feed', 'home', me] as const,
+  discover: (me: string) => ['feed', 'discover', me] as const,
   community: (id: string) => ['feed', 'community', id] as const,
   author: (id: string) => ['feed', 'author', id] as const,
   visa: (subclass: string) => ['feed', 'visa', subclass] as const,
@@ -79,16 +80,23 @@ type Page = { posts: FeedPost[]; nextCursor: string | null };
 const nextCursor = (rows: PostRow[]) =>
   rows.length === PAGE ? (rows[rows.length - 1]?.created_at ?? null) : null;
 
-/** Home: own posts, joined communities, connections. Newest first, 20 at a time. */
-export function useHomeFeed() {
+export type FeedTab = 'discover' | 'following';
+
+/**
+ * The Home feeds, newest first, 20 at a time.
+ * Discover: everyone's public posts and public crews. Following: own posts, joined
+ * crews and connections (including their connections-only posts).
+ */
+export function useFeed(tab: FeedTab) {
   const me = useUserId();
   return useInfiniteQuery({
-    queryKey: feedKeys.home(me),
+    queryKey: feedKeys[tab](me),
     initialPageParam: null as string | null,
     getNextPageParam: (last: Page) => last.nextCursor,
     queryFn: async ({ pageParam }): Promise<Page> => {
+      const fn = tab === 'discover' ? 'get_discover_feed' : 'get_home_feed';
       const { data, error } = await supabase
-        .rpc('get_home_feed', { p_cursor: pageParam ?? undefined, p_limit: PAGE })
+        .rpc(fn, { p_cursor: pageParam ?? undefined, p_limit: PAGE })
         .select(POST_SELECT)
         .eq('my_like.user_id', me);
       if (error) throw error;
@@ -99,14 +107,14 @@ export function useHomeFeed() {
 }
 
 /**
- * Reload the home feed from the newest page only (after scrolling back to the top).
+ * Reload a Home feed from the newest page only (after scrolling back to the top).
  * A plain refetch reloads every page already scrolled through, one after another.
  */
-export function useRefreshHomeFeed() {
+export function useRefreshFeed() {
   const me = useUserId();
   const queryClient = useQueryClient();
-  return () => {
-    const key = feedKeys.home(me);
+  return (tab: FeedTab) => {
+    const key = feedKeys[tab](me);
     queryClient.setQueryData<InfiniteData<Page>>(key, (data) =>
       data ? { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) } : data,
     );
@@ -229,10 +237,14 @@ export function useToggleLike() {
   });
 }
 
+export type PostAudience = Enums<'post_audience'>;
+
 export type NewPost = {
   kind: 'post' | 'question' | 'journey_update';
   body: string;
   communityId: string | null;
+  /** Profile posts only: who sees it. Crew posts follow the crew. */
+  audience: PostAudience;
   images: PickedImage[];
   /** Journey updates only: the done stamp to share (the database copies its face). */
   milestoneId?: string | null;
@@ -243,13 +255,14 @@ export function useCreatePost() {
   const me = useUserId();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ kind, body, communityId, images, milestoneId }: NewPost) => {
+    mutationFn: async ({ kind, body, communityId, audience, images, milestoneId }: NewPost) => {
       const prepared = await Promise.all(images.map(prepareImage));
       const { data, error } = await supabase
         .from('posts')
         .insert({
           author_id: me,
           community_id: communityId,
+          audience: communityId ? 'everyone' : audience,
           kind,
           body: body.trim(),
           milestone_id: kind === 'journey_update' ? (milestoneId ?? null) : null,

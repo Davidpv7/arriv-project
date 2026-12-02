@@ -12,7 +12,15 @@ import { Stamp } from './Stamp';
 import { Text } from './Text';
 
 export type PostcardProps = {
-  author: { name: string; initials: string; avatarUri?: string | null; avatarFill?: FillColor };
+  author: {
+    name: string;
+    initials: string;
+    avatarUri?: string | null;
+    avatarFill?: FillColor;
+    /** Opens the author. Only used when the card itself isn't pressable (no nested buttons). */
+    onPress?: () => void;
+    accessibilityLabel?: string;
+  };
   /** DM Mono line under the name, e.g. "SYDNEY NEWCOMERS · 2H". */
   meta: string;
   community?: { initials: string; fill?: FillColor; name: string };
@@ -33,7 +41,8 @@ export type PostcardProps = {
     accessibilityLabel: string;
   };
   comments: { label: string; onPress?: () => void };
-  action?: { label: string; onPress?: () => void };
+  /** A footer button, e.g. Connect on Discover. */
+  action?: { label: string; onPress?: () => void; disabled?: boolean };
   onPress?: () => void;
 };
 
@@ -55,22 +64,39 @@ export function Postcard({
   return (
     <View style={styles.card}>
       <AirmailStripe />
-      <Pressable
-        onPress={onPress}
-        disabled={!onPress}
-        style={styles.content}
-        accessibilityRole={onPress ? 'link' : undefined}
-      >
+      {/* A disabled Pressable would mark everything inside it (the author link) disabled. */}
+      <Content onPress={onPress}>
         <View style={styles.head}>
-          <Avatar initials={author.initials} uri={author.avatarUri} fill={author.avatarFill} />
-          <View style={styles.who}>
-            <Text style={styles.name} numberOfLines={1}>
-              {author.name}
-            </Text>
-            <Text variant="label" color="muted" style={styles.meta} numberOfLines={1}>
-              {meta}
-            </Text>
-          </View>
+          {author.onPress && !onPress ? (
+            <Pressable
+              onPress={author.onPress}
+              accessibilityRole="link"
+              accessibilityLabel={author.accessibilityLabel ?? author.name}
+              style={({ pressed }) => [styles.authorLink, pressed && styles.pressed]}
+            >
+              <Avatar initials={author.initials} uri={author.avatarUri} fill={author.avatarFill} />
+              <View style={styles.who}>
+                <Text style={styles.name} numberOfLines={1}>
+                  {author.name}
+                </Text>
+                <Text variant="label" color="muted" style={styles.meta} numberOfLines={1}>
+                  {meta}
+                </Text>
+              </View>
+            </Pressable>
+          ) : (
+            <>
+              <Avatar initials={author.initials} uri={author.avatarUri} fill={author.avatarFill} />
+              <View style={styles.who}>
+                <Text style={styles.name} numberOfLines={1}>
+                  {author.name}
+                </Text>
+                <Text variant="label" color="muted" style={styles.meta} numberOfLines={1}>
+                  {meta}
+                </Text>
+              </View>
+            </>
+          )}
           {community && (
             <Stamp
               label={community.initials}
@@ -96,7 +122,7 @@ export function Postcard({
           )}
         </View>
         {children}
-      </Pressable>
+      </Content>
 
       <View style={styles.foot}>
         <Pressable
@@ -121,11 +147,26 @@ export function Postcard({
         </Pressable>
         {action && (
           <View style={styles.footEnd}>
-            <Button label={action.label} variant="secondary" onPress={action.onPress} />
+            <Button
+              label={action.label}
+              variant="secondary"
+              disabled={action.disabled}
+              onPress={action.onPress}
+            />
           </View>
         )}
       </View>
     </View>
+  );
+}
+
+/** The card body: a link to the post in lists, a plain view on the post's own page. */
+function Content({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
+  if (!onPress) return <View style={styles.content}>{children}</View>;
+  return (
+    <Pressable onPress={onPress} style={styles.content} accessibilityRole="link">
+      {children}
+    </Pressable>
   );
 }
 
@@ -137,6 +178,8 @@ const styles = StyleSheet.create({
   },
   content: { paddingTop: space[3], paddingHorizontal: space[4], gap: 10 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  authorLink: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
+  pressed: { opacity: 0.8 },
   who: { flex: 1 },
   name: { fontFamily: fonts.sans800, fontSize: 16, lineHeight: 20 },
   meta: { fontSize: 12 },

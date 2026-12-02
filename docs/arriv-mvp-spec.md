@@ -15,7 +15,7 @@ This spec is the plan for building Arriv v1. Build it in the phase order in sect
 | Sign-up & onboarding | Email + password, Google, Apple. Onboarding builds the user's "boarding pass": origin country, arrival date, current visa, city, then suggested communities to join |
 | Profile | Passport-style profile, bio, origin, city, visa status with visibility control (public / connections / private), connections |
 | Communities | Browse (departures board), search, filter, join/leave, create. Community page with its posts and chat |
-| Feed | Home feed of posts from joined communities, connections and the user's own posts. Post types: post, question, journey update. Images, likes, comments |
+| Feed | Two Home tabs (2 Dec 2026): **Discover**, everyone's public profile posts and posts in public crews, with Connect on each author; **Following**, posts from joined communities, connections and the user's own posts. Profile posts choose an audience: everyone or connections only. Post types: post, question, journey update. Images, likes, comments |
 | Chat | 1:1 direct messages, small group chats, and one chat room per community. Text, images, files. Pinned "Customs notice" disclaimer in group and community chats |
 | My Backpack | Private document drive: default folders, upload (camera, photos, files), view, rename, move, delete. **Only the owner can ever read a Backpack file in v1** |
 | My Journey | Milestones as passport stamps (done or upcoming), notes, linked Backpack documents, reminders (e.g. visa expiry), share a milestone to the feed as a journey update |
@@ -64,6 +64,7 @@ Conventions: `snake_case`; `id uuid primary key default gen_random_uuid()` unles
 | `community_kind` | `city`, `visa`, `language`, `culture`, `interest` |
 | `member_role` | `owner`, `moderator`, `member` |
 | `post_kind` | `post`, `question`, `journey_update` |
+| `post_audience` | `everyone`, `connections` |
 | `conversation_kind` | `direct`, `group`, `community` |
 | `connection_status` | `pending`, `accepted` |
 | `folder_kind` | `identity`, `visa`, `police`, `education`, `work`, `health`, `other` |
@@ -139,6 +140,7 @@ Creating a community adds the creator as `owner` and creates its `community` con
 | id | uuid PK | |
 | author_id | uuid → profiles | |
 | community_id | uuid null → communities | null = profile post |
+| audience | post_audience | default `everyone`; `connections` only for profile posts (crew posts follow the crew). Profile posts made before 2 Dec 2026 became `connections` |
 | kind | post_kind | |
 | body | text | 1–2000 chars |
 | milestone_id | uuid null → milestones | for journey updates; `stamp jsonb` holds the stamp's face, filled by the database |
@@ -290,7 +292,7 @@ Helper SQL functions (`security definer`, `stable`, in a private schema):
 | blocks | Blocker only | Own rows |
 | communities | Any signed-in user | Insert: any user (becomes owner). Update: owner/moderator. Delete: current owner/admin. Ownership moves only via `transfer_community_ownership` |
 | community_members | Any signed-in user (member lists) | Join/leave self; owner/moderator can remove |
-| posts | Not deleted, not blocked, and: community post → anyone signed in (members only if private); profile post → anyone signed in | Insert: author = self, and member of community if set. Update/soft-delete: author; moderators of that community; admin |
+| posts | Not deleted, not blocked, and: community post → anyone signed in (members only if private); profile post → `everyone`: anyone signed in, `connections`: the author and their connections | Insert: author = self, and member of community if set. Update/soft-delete: author; moderators of that community; admin |
 | post_media, comments, post_likes | Same as the parent post | Own rows; comments need read access to the post |
 | conversations | Members only | Insert via RPC only |
 | conversation_members | Members of that conversation | Via RPC/triggers; self can leave, update own `last_read_at`/`muted` |
@@ -333,7 +335,8 @@ Helper SQL functions (`security definer`, `stable`, in a private schema):
 - New message → update `last_message_at`; notify members (not the sender, not muted)
 
 **RPC functions (Postgres)**
-- `get_home_feed(cursor timestamptz, limit int)`: posts from joined communities, connections and self, newest first, blocks excluded
+- `get_home_feed(cursor timestamptz, limit int)`: the Following tab. Posts from joined communities, connections and self, newest first, blocks excluded
+- `get_discover_feed(cursor timestamptz, limit int)`: the Discover tab. Everyone's `everyone` profile posts and posts in public communities, newest first; security invoker, so the posts read policy and blocks still apply
 - `get_or_create_direct(other_user uuid)`: returns the direct conversation id
 - `create_group(title text, invitee_ids uuid[])`: creator is owner; everyone else is invited
 - `invite_to_group(conversation uuid, user_ids uuid[])`, `respond_to_group_invite(conversation uuid, accept boolean)`

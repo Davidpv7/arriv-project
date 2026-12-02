@@ -4,6 +4,12 @@ import { useTranslation } from 'react-i18next';
 
 import { PhotoGrid, Postcard } from '@/components/ds';
 import { parseStamp, stampInk, stampLines } from '@/features/journey/rules';
+import { useUserId } from '@/features/auth/session';
+import {
+  useAcceptConnection,
+  useMyConnections,
+  useRequestConnection,
+} from '@/features/profile/api';
 import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 
@@ -14,14 +20,23 @@ export type PostCardProps = {
   post: FeedPost;
   /** In lists, long posts are cut and the card opens the post. */
   compact?: boolean;
+  /** Discover: offer to connect with authors I'm not connected to yet. */
+  showConnect?: boolean;
 };
 
 /** A post from the database rendered as the DS Postcard. */
-export const PostCard = memo(function PostCard({ post, compact = true }: PostCardProps) {
+export const PostCard = memo(function PostCard({
+  post,
+  compact = true,
+  showConnect = false,
+}: PostCardProps) {
   const { t } = useTranslation();
   const like = useToggleLike();
   const author = post.author;
-  const where = post.community?.name ?? t('feed.profilePost');
+  const connect = useConnectAction(showConnect ? post.author_id : null);
+  const where =
+    post.community?.name ??
+    (post.audience === 'connections' ? t('feed.connectionsPost') : t('feed.profilePost'));
   const openPost = () => router.push(`/post/${post.id}`);
   const stamp = post.kind === 'journey_update' ? parseStamp(post.stamp) : null;
 
@@ -32,7 +47,12 @@ export const PostCard = memo(function PostCard({ post, compact = true }: PostCar
         initials: initials(author?.display_name ?? '?'),
         avatarUri: avatarUrl(author?.avatar_path),
         avatarFill: 'sky',
+        onPress: author ? () => router.push(`/profile/${author.handle}`) : undefined,
+        accessibilityLabel: author
+          ? t('feed.openAuthor', { name: author.display_name })
+          : undefined,
       }}
+      action={connect}
       meta={`${where} · ${relativeTime(t, post.created_at)}`}
       community={
         post.community
@@ -84,3 +104,22 @@ export const PostCard = memo(function PostCard({ post, compact = true }: PostCar
     </Postcard>
   );
 });
+
+/** Connect / Requested / Accept for a post's author; nothing for me or my connections. */
+function useConnectAction(authorId: string | null) {
+  const { t } = useTranslation();
+  const me = useUserId();
+  const mine = useMyConnections();
+  const request = useRequestConnection();
+  const accept = useAcceptConnection();
+  if (!authorId || authorId === me || !mine.data) return undefined;
+  const c = mine.data.find((row) => row.person.id === authorId);
+  if (c?.status === 'accepted') return undefined;
+  if (c?.direction === 'incoming') {
+    return { label: t('profile.accept'), onPress: () => accept.mutate(authorId) };
+  }
+  if (c?.direction === 'outgoing' || request.isPending) {
+    return { label: t('profile.requested'), disabled: true };
+  }
+  return { label: t('profile.connect'), onPress: () => request.mutate(authorId) };
+}
