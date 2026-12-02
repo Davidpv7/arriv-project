@@ -1,6 +1,13 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type FlatList,
+} from 'react-native';
 
 import {
   Avatar,
@@ -17,7 +24,7 @@ import {
   useIsWide,
 } from '@/components/ds';
 import { useSuggestedCommunities } from '@/features/communities/api';
-import { useHomeFeed } from '@/features/feed/api';
+import { useHomeFeed, useRefreshHomeFeed, type FeedPost } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
 import { asStampColor, communityInitials, relativeTime } from '@/features/feed/format';
 import { useMilestones } from '@/features/journey/api';
@@ -25,6 +32,7 @@ import { useNotifications, useUnreadNotificationCount } from '@/features/notific
 import { useMyProfile, type ProfileWithVisa } from '@/features/profile/api';
 import { boardingPass, initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
+import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, radius, space } from '@/theme/tokens';
 
 /**
@@ -37,6 +45,8 @@ export default function Home() {
   const wide = useIsWide();
   const { data: profile } = useMyProfile();
   const feed = useHomeFeed();
+  const refreshFromTop = useRefreshHomeFeed();
+  const top = useTabReselect<FlatList<FeedPost>>(refreshFromTop);
 
   if (!profile) {
     return (
@@ -50,6 +60,9 @@ export default function Home() {
 
   const list = (
     <ListScreen
+      listRef={top.ref}
+      onScroll={top.onScroll}
+      scrollEventThrottle={top.scrollEventThrottle}
       data={posts}
       keyExtractor={(p) => p.id}
       renderItem={({ item }) => <PostCard post={item} />}
@@ -159,7 +172,7 @@ function QuickPost({ profile }: { profile: ProfileWithVisa }) {
       <Pressable
         onPress={open}
         accessibilityRole="button"
-        accessibilityLabel={t('compose.bodyPlaceholder')}
+        accessibilityLabel={t('compose.profilePlaceholder')}
         style={({ hovered }) => [styles.quickPrompt, hovered && styles.quickHover]}
       >
         <Avatar
@@ -169,7 +182,7 @@ function QuickPost({ profile }: { profile: ProfileWithVisa }) {
           fill="sky"
         />
         <Text variant="body" color="muted" style={styles.flex}>
-          {t('compose.bodyPlaceholder')}
+          {t('compose.profilePlaceholder')}
         </Text>
       </Pressable>
       <Button label={t('tabs.newPostcard')} icon="plus" onPress={open} />

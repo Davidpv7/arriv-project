@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
   Button,
@@ -24,6 +24,7 @@ import {
 } from '@/features/backpack/api';
 import { DocumentRow } from '@/features/backpack/components/DocumentRow';
 import { FOLDER_NAME_MAX, folderName, tagCode } from '@/features/backpack/rules';
+import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, space, type FillColor } from '@/theme/tokens';
 
 const TAG_FILLS: FillColor[] = ['tangerine', 'sky', 'sunshine', 'card'];
@@ -33,6 +34,10 @@ export default function BackpackTab() {
   const { t } = useTranslation();
   const folders = useFolders();
   const documents = useDocuments();
+  const top = useTabReselect<ScrollViewInstance>(() => {
+    void folders.refetch();
+    void documents.refetch();
+  });
   const [naming, setNaming] = useState(false);
   const create = useCreateFolder();
 
@@ -42,7 +47,13 @@ export default function BackpackTab() {
   const wide = useIsWide();
 
   return (
-    <Screen scroll maxWidth={wide ? 1120 : undefined}>
+    <Screen
+      scroll
+      scrollRef={top.ref}
+      onScroll={top.onScroll}
+      scrollEventThrottle={top.scrollEventThrottle}
+      maxWidth={wide ? 1120 : undefined}
+    >
       <View style={styles.stack}>
         <Header eyebrow={t('backpack.eyebrow')} title={t('backpack.title')} />
         <View style={styles.privacy}>

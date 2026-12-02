@@ -7,6 +7,7 @@ import {
   Button,
   Chip,
   Header,
+  Icon,
   IconButton,
   Input,
   Notice,
@@ -27,7 +28,8 @@ const KINDS: Kind[] = ['post', 'question', 'journey_update'];
 
 /**
  * Composer modal: postcard, question or journey update (shares one done stamp, never its
- * notes or documents), to a crew or to your profile, with up to 4 photos.
+ * notes or documents), with up to 4 photos. From the ＋ button it goes to your profile;
+ * a crew's own button opens it with `community` set, to post there.
  */
 export default function Compose() {
   const { t } = useTranslation();
@@ -39,7 +41,8 @@ export default function Compose() {
 
   const [kind, setKind] = useState<Kind>(params.milestone ? 'journey_update' : 'post');
   const [milestoneId, setMilestoneId] = useState<string | null>(params.milestone ?? null);
-  const [communityId, setCommunityId] = useState<string | null>(params.community ?? null);
+  const communityId = params.community ?? null;
+  const crew = joined.data?.find((c) => c.id === communityId);
   const [body, setBody] = useState('');
   const [images, setImages] = useState<PickedImage[]>([]);
   const [error, setError] = useState<string>();
@@ -128,30 +131,13 @@ export default function Compose() {
             </View>
           )}
 
-          <View style={styles.group}>
-            <Text variant="label" color="muted">
-              {t('compose.where')}
+          <View style={styles.where}>
+            <Icon name={communityId ? 'communities' : 'globe'} size={18} color="teal" />
+            <Text variant="meta" color="muted" style={styles.flex}>
+              {communityId
+                ? t('compose.postingIn', { name: crew?.name ?? '…' })
+                : t('compose.postingProfile')}
             </Text>
-            <View style={styles.chips} accessibilityRole="radiogroup">
-              {(joined.data ?? []).map((c) => (
-                <Chip
-                  key={c.id}
-                  label={c.name}
-                  selected={communityId === c.id}
-                  onPress={() => setCommunityId(c.id)}
-                />
-              ))}
-              <Chip
-                label={t('compose.profile')}
-                selected={communityId === null}
-                onPress={() => setCommunityId(null)}
-              />
-            </View>
-            {joined.data?.length === 0 && (
-              <Text variant="meta" color="muted">
-                {t('compose.noCrews')}
-              </Text>
-            )}
           </View>
 
           <Input
@@ -161,7 +147,9 @@ export default function Compose() {
                 ? t('compose.questionPlaceholder')
                 : kind === 'journey_update'
                   ? t('compose.journeyPlaceholder')
-                  : t('compose.bodyPlaceholder')
+                  : communityId
+                    ? t('compose.crewPlaceholder')
+                    : t('compose.profilePlaceholder')
             }
             value={body}
             onChangeText={setBody}
@@ -216,5 +204,6 @@ const styles = StyleSheet.create({
   stack: { gap: space[5] },
   top: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   group: { gap: space[2] },
+  where: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
 });
