@@ -1467,7 +1467,8 @@
         {
           "heading": "If you can't sign in",
           "body": [
-            "Email hello@arrivsocial.com from the email address on your account and ask us to delete it. We'll confirm the request with you, delete the account within 30 days and email you when it's done."
+            "Tap \"Forgot your password?\" on the sign-in screen to reset your password, then sign in and delete your account in Settings.",
+            "If you can no longer get into the email address on your account, email hello@arrivsocial.com and we'll help."
           ]
         },
         {

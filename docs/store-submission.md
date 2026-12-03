@@ -54,7 +54,7 @@ For every type below:
 | Which ways do you provide for users to request that their data is deleted? | "My app provides a way for users to request that their data is deleted" + delete-account URL (see the note below) |
 | Shared with third parties? | No, for every type (service providers acting for you don't count as sharing) |
 
-**Delete-account URL:** https://arrivsocial.com/delete-account. This public page (no sign-in) explains how to delete an account in the app or on the web, how to ask by email if you can't sign in, and what is deleted and kept. Email requests are handled by hand, within 30 days.
+**Delete-account URL:** https://arrivsocial.com/delete-account. This public page (no sign-in) explains how to delete an account in the app or on the web, what to do if you can't sign in (reset the password, then delete in Settings; email hello@arrivsocial.com only if you've lost access to your email), and what is deleted and kept.
 
 ### Data types
 
