@@ -91,6 +91,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="privacy" />
       <Stack.Screen name="terms" />
       <Stack.Screen name="guidelines" />
+      <Stack.Screen name="delete-account" />
     </Stack>
   );
 }

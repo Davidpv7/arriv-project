@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { Header, Screen, Text } from '@/components/ds';
 import { space } from '@/theme/tokens';
 
-export type LegalDoc = 'privacy' | 'terms' | 'guidelines';
+export type LegalDoc = 'privacy' | 'terms' | 'guidelines' | 'deleteAccount';
 type Section = { heading: string; body: string[] };
 
 /** When the documents last changed. Update with every edit to their text. */

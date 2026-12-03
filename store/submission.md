@@ -1,0 +1,226 @@
+# Store submission: privacy answers and listing text
+
+Drafted 3 Dec 2026 from the database schema, `app.json` and the privacy policy (`/privacy`). Copy these into App Store Connect and Google Play Console. If the app starts collecting something new (analytics, crash reports, location, payments), update this file, the privacy policy and both store forms together.
+
+What the answers are based on:
+
+- Production sign-in is **email and password only** (no Google or Apple buttons), so Sign in with Apple isn't required.
+- **No** analytics, crash reporting, advertising or tracking SDKs. No location permission. Camera and photos are used only when the person picks a photo or document.
+- Location data (EXIF) is removed from photos before upload.
+- Data is stored by Supabase in Sydney. Expo, Apple and Google deliver push notifications. These are service providers, not "sharing" or "third parties" in the store forms' terms.
+- People can delete their account in Settings.
+
+---
+
+## 1. Apple: App Privacy
+
+**Do you or your third-party partners collect data from this app?** Yes.
+
+For every type below:
+
+- **Linked to the user's identity:** Yes
+- **Used for tracking:** No
+- **Purpose:** App Functionality only
+
+| Apple category | Data type           | What it is in Arriv                                                                                                                              |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Contact Info   | Email Address       | Sign-in email                                                                                                                                    |
+| Contact Info   | Name                | Display name on the profile                                                                                                                      |
+| User Content   | Photos or Videos    | Profile photo, post photos, photos in chats and in the Backpack                                                                                  |
+| User Content   | Other User Content  | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass |
+| User Content   | Customer Support    | Reports someone sends about content or people                                                                                                    |
+| Messages       | Other User Messages | Chat messages                                                                                                                                    |
+| Identifiers    | User ID             | Account ID and @handle                                                                                                                           |
+| Identifiers    | Device ID           | Push notification token (only if notifications are allowed)                                                                                      |
+
+**Do not declare:**
+
+- **Location:** the app never reads device location. The city is typed or picked by the person, so it's covered under Other User Content.
+- **Sensitive Info:** Apple's list (ethnicity, health, religion, sexual orientation and so on) doesn't include nationality or visa status.
+- **Usage Data, Diagnostics, Purchases, Financial Info, Health, Contacts, Browsing/Search History:** none collected.
+
+**Privacy policy URL:** https://arrivsocial.com/privacy
+
+---
+
+## 2. Google Play: Data safety
+
+### Overview questions
+
+| Question                                                                   | Answer                                                                                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Does your app collect or share any of the required user data types?        | Yes                                                                                                               |
+| Is all of the user data collected by your app encrypted in transit?        | Yes                                                                                                               |
+| Which ways do you provide for users to request that their data is deleted? | "My app provides a way for users to request that their data is deleted" + delete-account URL (see the note below) |
+| Shared with third parties?                                                 | No, for every type (service providers acting for you don't count as sharing)                                      |
+
+**Delete-account URL:** https://arrivsocial.com/delete-account. This public page (no sign-in) explains how to delete an account in the app or on the web, what to do if you can't sign in (reset the password, then delete in Settings; email hello@arrivsocial.com only if you've lost access to your email), and what is deleted and kept.
+
+### Data types
+
+For every type below:
+
+- **Collected:** Yes. **Shared:** No.
+- **Processed ephemerally:** No
+- **Required or optional:**
+  - Required: email, name, user IDs
+  - Optional: everything else
+- **Purposes:**
+  - App functionality: every type
+  - Account management: email, name, user IDs
+  - Fraud prevention, security and compliance: email, user IDs, messages, other user-generated content (used to review reports)
+
+| Google section      | Data type                    | What it is in Arriv                                |
+| ------------------- | ---------------------------- | -------------------------------------------------- |
+| Personal info       | Name                         | Display name                                       |
+| Personal info       | Email address                | Sign-in email                                      |
+| Personal info       | User IDs                     | Account ID and @handle                             |
+| Personal info       | Other info                   | Home country, city, arrival date, visa subclass    |
+| Photos and videos   | Photos                       | Profile, post, chat and Backpack photos            |
+| Files and docs      | Files and docs               | Backpack documents and files sent in chats         |
+| Messages            | Other in-app messages        | Chat messages                                      |
+| App activity        | Other user-generated content | Posts, comments, Journey stamps and notes, reports |
+| App activity        | Other actions                | Joining communities, connections, blocks, likes    |
+| Device or other IDs | Device or other IDs          | Push notification token                            |
+
+**Do not declare:** Location, Financial info, Health and fitness, Contacts, Calendar, Audio, Web browsing, App info and performance (no crash logs or diagnostics).
+
+---
+
+## 3. Age rating and content questions
+
+### Apple: age rating questionnaire
+
+- Answer **None** for violence, sexual content, profanity, drugs, gambling, horror, medical and similar content. Arriv doesn't create any of this, and members' posts fall under the user-generated content question.
+- **User-generated content:** Yes
+- **Messaging and chat:** Yes
+- **Unrestricted web access:** No
+- **Gambling or contests:** No
+- **Age assurance / parental controls:** No
+
+Arriv itself is **18+** (the sign-up notice and terms say so). If the questionnaire gives a lower rating, that's fine. If App Store Connect offers to set a higher age rating than the calculated one, choose 18+.
+
+### Google: content rating (IARC)
+
+- **Category:** Social / Communication
+- **Users can interact or exchange content:** Yes
+- **Shares the user's current physical location:** No
+- **Digital purchases:** No
+- **Violence, sexual content, gambling and so on:** No
+
+### Google: other App content forms
+
+- **Target audience:** 18 and over only
+- **Ads:** No
+- **News app:** No
+- **Government app:** No
+- **Financial features:** None
+- **Health:** None
+- **App access:** "All or some functionality is restricted". Give the reviewer demo login: review@arrivsocial.com and its password (see section 6 and `store/review-account/`).
+
+---
+
+## 4. App Store listing (Apple)
+
+**Name** (30 max): `Arriv: Visa Community`
+
+**Subtitle** (30 max): `Your visa life in Australia`
+
+**Category:** Social Networking. Secondary: Lifestyle.
+
+**Keywords** (100 max; Apple already indexes the words in the name and subtitle, so they're not repeated):
+`migrant,expat,working holiday,student,backpacker,newcomer,immigrant,community,documents,journey,PR`
+
+**Promotional text** (170 max):
+
+> Meet people on the same visa path, ask questions and keep your documents safe in one private place. No ads, no tracking.
+
+**Description:**
+
+> Arriv is a community for people living in Australia on a visa. Meet people on the same visa path, ask questions, share what helped you, and keep your important documents in one private place.
+>
+> COMMUNITIES
+> Join communities for your visa, your city, your language or your culture. Ask questions, share updates and help the people who arrive after you.
+>
+> CHAT
+> Message people one to one or in group chats. Send photos and files when you need to.
+>
+> MY BACKPACK
+> A private place for your passport, visa grant letter, police checks and other documents. Only you can open them. Sort them into folders, and send a copy to a chat only when you choose.
+>
+> JOURNEY
+> Collect a stamp for each milestone: landing, your visa grant, your first job, a new home, PR. Add what's coming up and get a reminder on the day. You decide which stamps appear on your profile.
+>
+> VISA STATS
+> See how long other members waited for their visa. The figures come from members who chose to share their dates. They aren't official, and every application is different.
+>
+> YOUR PRIVACY
+> • Your Backpack, notes and reminders are only ever visible to you.
+> • You choose who sees your visa status.
+> • No ads, no tracking, and we never sell your data.
+> • Delete your account at any time in Settings.
+>
+> IMPORTANT
+> Arriv connects people. It doesn't give immigration advice, and it isn't affiliated with the Australian Government or the Department of Home Affairs. For official information, visit homeaffairs.gov.au. For advice about your situation, talk to a registered migration agent or a lawyer.
+>
+> Arriv is for people aged 18 and over.
+
+**What's New** (first version): `Welcome to Arriv.`
+
+**URLs:**
+
+- Support URL: https://arrivsocial.com
+- Marketing URL: https://arrivsocial.com
+- Privacy policy URL: https://arrivsocial.com/privacy
+
+**Copyright:** `2026 Jose David Perez Vazquez`
+
+**Availability:** Australia only (avoids the EU trader declaration).
+
+**Price:** Free.
+
+---
+
+## 5. Google Play listing
+
+**App name** (30 max): `Arriv: Visa Life in Australia`
+
+**Short description** (80 max):
+`Meet people on your visa path and keep your documents safe. No ads, no tracking.`
+
+**Full description:** use the Apple description above. Google doesn't support bold, and the capitalised headings and bullets work as they are.
+
+**Category:** Social. **Tags:** Social networking, Community.
+
+**Contact details:**
+
+- Email: hello@arrivsocial.com
+- Website: https://arrivsocial.com
+
+**Privacy policy:** https://arrivsocial.com/privacy
+
+**Countries:** Australia.
+
+**Graphics to make:**
+
+- 512×512 icon (from `docs/design/app-icon.svg`)
+- 1024×500 feature graphic
+- 2–8 phone screenshots
+
+---
+
+## 6. Notes for the reviewers
+
+Paste into App Store Connect → App Review Information → Notes. On Google Play, put the same login under App access.
+
+> Arriv is a community app for people living in Australia on a visa. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more.
+>
+> Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
+>
+> User-generated content: people agree to the terms and community guidelines (arrivsocial.com/terms, /guidelines) when they sign up. Any post, comment, message, profile or community can be reported from its menu, and any person can be blocked, which hides their content immediately. Reports are reviewed by the developer within 24 hours, and content or accounts that break the rules are removed.
+>
+> Account deletion: Settings → Delete account.
+>
+> The app asks for camera and photo access only when you add a photo or document, and for notification permission only when you set a Journey reminder.
+
+What's left before submitting is in the launch checklist in [README.md](README.md).
