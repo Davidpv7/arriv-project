@@ -116,7 +116,7 @@ Arriv itself is **18+** (the sign-up notice and terms say so). If the questionna
 - **Government app:** No
 - **Financial features:** None
 - **Health:** None
-- **App access:** "All or some functionality is restricted". Give the reviewer demo login (see section 6).
+- **App access:** "All or some functionality is restricted". Give the reviewer demo login: review@arrivsocial.com and its password (see section 6 and `scripts/review-account/`).
 
 ---
 
@@ -214,7 +214,7 @@ Paste into App Store Connect → App Review Information → Notes. On Google Pla
 
 > Arriv is a community app for people living in Australia on a visa. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more.
 >
-> Demo account: [email] / [password]. It already has communities, posts, a chat, Backpack documents and Journey stamps.
+> Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
 >
 > User-generated content: people agree to the terms and community guidelines (arrivsocial.com/terms, /guidelines) when they sign up. Any post, comment, message, profile or community can be reported from its menu, and any person can be blocked, which hides their content immediately. Reports are reviewed by the developer within 24 hours, and content or accounts that break the rules are removed.
 >
@@ -224,5 +224,4 @@ Paste into App Store Connect → App Review Information → Notes. On Google Pla
 
 Still to do before submitting:
 
-- **Demo account:** create it and fill in the login above.
 - **Screenshots** for both stores.
