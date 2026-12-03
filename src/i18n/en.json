@@ -1205,8 +1205,6 @@
   "legal": {
     "eyebrow": "Arriv · Legal",
     "updated": "Last updated {{date}}",
-    "draftTitle": "Draft",
-    "draftBody": "This document is a draft under legal review and may change before Arriv's public launch.",
     "links": {
       "privacy": "Privacy policy",
       "terms": "Terms of use",
@@ -1221,7 +1219,7 @@
         {
           "heading": "Who we are",
           "body": [
-            "Arriv is operated by [Operator name] (ABN [ABN]) (\"Arriv\", \"we\", \"us\"). You can contact us at hello@arrivsocial.com.",
+            "Arriv is operated by Jose David Perez Vazquez (\"Arriv\", \"we\", \"us\"). You can contact us at hello@arrivsocial.com.",
             "We handle personal information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles."
           ]
         },
@@ -1318,13 +1316,13 @@
         },
         {
           "heading": "Contact us",
-          "body": ["[Operator name], hello@arrivsocial.com."]
+          "body": ["Jose David Perez Vazquez, hello@arrivsocial.com."]
         }
       ]
     },
     "terms": {
       "title": "Terms of use",
-      "intro": "These terms are an agreement between you and [Operator name] (ABN [ABN]) (\"Arriv\", \"we\", \"us\") about using Arriv. By creating an account or using Arriv, you agree to them. Please read them, especially the section about immigration advice.",
+      "intro": "These terms are an agreement between you and Jose David Perez Vazquez (\"Arriv\", \"we\", \"us\") about using Arriv. By creating an account or using Arriv, you agree to them. Please read them, especially the section about immigration advice.",
       "sections": [
         {
           "heading": "Arriv is not immigration advice",
@@ -1402,7 +1400,7 @@
           "heading": "Changes and contact",
           "body": [
             "We may update these terms. We'll post the new version here and tell you in the app about important changes. If you keep using Arriv after that, you accept the new terms.",
-            "Questions: [Operator name], hello@arrivsocial.com."
+            "Questions: Jose David Perez Vazquez, hello@arrivsocial.com."
           ]
         }
       ]

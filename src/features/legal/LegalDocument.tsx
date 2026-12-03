@@ -2,16 +2,14 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Header, Notice, Screen, Text } from '@/components/ds';
+import { Header, Screen, Text } from '@/components/ds';
 import { space } from '@/theme/tokens';
 
 export type LegalDoc = 'privacy' | 'terms' | 'guidelines';
 type Section = { heading: string; body: string[] };
 
 /** When the documents last changed. Update with every edit to their text. */
-export const LEGAL_UPDATED = '28 November 2026';
-/** True until a lawyer has reviewed the documents (decided 26 Nov 2026). */
-export const LEGAL_DRAFT = true;
+export const LEGAL_UPDATED = '3 December 2026';
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -32,7 +30,6 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
         <Text variant="meta" color="muted">
           {t('legal.updated', { date: LEGAL_UPDATED })}
         </Text>
-        {LEGAL_DRAFT && <Notice eyebrow={t('legal.draftTitle')} body={t('legal.draftBody')} />}
         <Text variant="body">{t(`legal.${doc}.intro`)}</Text>
         {sections.map((section) => (
           <View key={section.heading} style={styles.section}>
