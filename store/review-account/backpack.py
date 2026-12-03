@@ -1,5 +1,8 @@
-"""Upload two clearly-marked sample PDFs to the reviewer's Backpack, as the reviewer.
-Usage: python3 -I backpack.py <supabase_url> <publishable_key> <email> <password>"""
+"""Upload sample PDFs to someone's Backpack, signed in as them (no service key needed).
+Usage: python3 -I backpack.py <supabase_url> <publishable_key> <email> <password> [docs.json]
+Without docs.json it uploads the reviewer's two clearly-marked samples. docs.json is a
+list of [folder kind, document name, [lines of text on the page]]; folder kinds are
+identity, visa, police, education, work and other."""
 import json, sys, uuid, urllib.request
 
 url, key, email, pw = sys.argv[1:5]
@@ -40,6 +43,9 @@ docs = [
     ("identity", "Sample passport page (demo)", ["SAMPLE DOCUMENT FOR APP REVIEW", "Not a real passport.", "Arriv demo account."]),
     ("education", "Sample enrolment letter (demo)", ["SAMPLE DOCUMENT FOR APP REVIEW", "Not a real enrolment letter.", "Arriv demo account."]),
 ]
+if len(sys.argv) > 5:
+    with open(sys.argv[5]) as f:
+        docs = json.load(f)
 for kind, name, lines in docs:
     did = str(uuid.uuid4()); path = f"{me}/{did}"; body = pdf(lines)
     call("POST", f"/storage/v1/object/backpack/{path}", body, tok, "application/pdf")

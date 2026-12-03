@@ -12,7 +12,7 @@ All sample content lives in a **private** community, "Arriv Review Space", whose
 1. Copy `review-account.sql`, replace `__REVIEW_PW__` and `__TEAM_PW__` with strong passwords, and run it:
    `npx supabase db query --remote -f <your copy>` (add `--yes` after checking the target).
 2. Upload the Backpack samples as the reviewer:
-   `python3 -I scripts/review-account/backpack.py https://<ref>.supabase.co <publishable key> review@arrivsocial.com <password>`
+   `python3 -I store/review-account/backpack.py https://<ref>.supabase.co <publishable key> review@arrivsocial.com <password>`
 
 Don't commit the copy with the passwords in it.
 

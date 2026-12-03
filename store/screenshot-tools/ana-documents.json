@@ -1,0 +1,9 @@
+[
+  ["identity", "Passport", ["SAMPLE"]],
+  ["visa", "Visa grant letter", ["SAMPLE"]],
+  ["visa", "Visa conditions", ["SAMPLE"]],
+  ["police", "Police check", ["SAMPLE"]],
+  ["education", "Confirmation of enrolment", ["SAMPLE"]],
+  ["other", "Health insurance (OSHC)", ["SAMPLE"]],
+  ["work", "Payslip, October", ["SAMPLE"]]
+]

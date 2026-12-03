@@ -22,16 +22,16 @@ For every type below:
 - **Used for tracking:** No
 - **Purpose:** App Functionality only
 
-| Apple category | Data type | What it is in Arriv |
-| --- | --- | --- |
-| Contact Info | Email Address | Sign-in email |
-| Contact Info | Name | Display name on the profile |
-| User Content | Photos or Videos | Profile photo, post photos, photos in chats and in the Backpack |
-| User Content | Other User Content | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass |
-| User Content | Customer Support | Reports someone sends about content or people |
-| Messages | Other User Messages | Chat messages |
-| Identifiers | User ID | Account ID and @handle |
-| Identifiers | Device ID | Push notification token (only if notifications are allowed) |
+| Apple category | Data type           | What it is in Arriv                                                                                                                              |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Contact Info   | Email Address       | Sign-in email                                                                                                                                    |
+| Contact Info   | Name                | Display name on the profile                                                                                                                      |
+| User Content   | Photos or Videos    | Profile photo, post photos, photos in chats and in the Backpack                                                                                  |
+| User Content   | Other User Content  | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass |
+| User Content   | Customer Support    | Reports someone sends about content or people                                                                                                    |
+| Messages       | Other User Messages | Chat messages                                                                                                                                    |
+| Identifiers    | User ID             | Account ID and @handle                                                                                                                           |
+| Identifiers    | Device ID           | Push notification token (only if notifications are allowed)                                                                                      |
 
 **Do not declare:**
 
@@ -47,12 +47,12 @@ For every type below:
 
 ### Overview questions
 
-| Question | Answer |
-| --- | --- |
-| Does your app collect or share any of the required user data types? | Yes |
-| Is all of the user data collected by your app encrypted in transit? | Yes |
+| Question                                                                   | Answer                                                                                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Does your app collect or share any of the required user data types?        | Yes                                                                                                               |
+| Is all of the user data collected by your app encrypted in transit?        | Yes                                                                                                               |
 | Which ways do you provide for users to request that their data is deleted? | "My app provides a way for users to request that their data is deleted" + delete-account URL (see the note below) |
-| Shared with third parties? | No, for every type (service providers acting for you don't count as sharing) |
+| Shared with third parties?                                                 | No, for every type (service providers acting for you don't count as sharing)                                      |
 
 **Delete-account URL:** https://arrivsocial.com/delete-account. This public page (no sign-in) explains how to delete an account in the app or on the web, what to do if you can't sign in (reset the password, then delete in Settings; email hello@arrivsocial.com only if you've lost access to your email), and what is deleted and kept.
 
@@ -70,18 +70,18 @@ For every type below:
   - Account management: email, name, user IDs
   - Fraud prevention, security and compliance: email, user IDs, messages, other user-generated content (used to review reports)
 
-| Google section | Data type | What it is in Arriv |
-| --- | --- | --- |
-| Personal info | Name | Display name |
-| Personal info | Email address | Sign-in email |
-| Personal info | User IDs | Account ID and @handle |
-| Personal info | Other info | Home country, city, arrival date, visa subclass |
-| Photos and videos | Photos | Profile, post, chat and Backpack photos |
-| Files and docs | Files and docs | Backpack documents and files sent in chats |
-| Messages | Other in-app messages | Chat messages |
-| App activity | Other user-generated content | Posts, comments, Journey stamps and notes, reports |
-| App activity | Other actions | Joining communities, connections, blocks, likes |
-| Device or other IDs | Device or other IDs | Push notification token |
+| Google section      | Data type                    | What it is in Arriv                                |
+| ------------------- | ---------------------------- | -------------------------------------------------- |
+| Personal info       | Name                         | Display name                                       |
+| Personal info       | Email address                | Sign-in email                                      |
+| Personal info       | User IDs                     | Account ID and @handle                             |
+| Personal info       | Other info                   | Home country, city, arrival date, visa subclass    |
+| Photos and videos   | Photos                       | Profile, post, chat and Backpack photos            |
+| Files and docs      | Files and docs               | Backpack documents and files sent in chats         |
+| Messages            | Other in-app messages        | Chat messages                                      |
+| App activity        | Other user-generated content | Posts, comments, Journey stamps and notes, reports |
+| App activity        | Other actions                | Joining communities, connections, blocks, likes    |
+| Device or other IDs | Device or other IDs          | Push notification token                            |
 
 **Do not declare:** Location, Financial info, Health and fitness, Contacts, Calendar, Audio, Web browsing, App info and performance (no crash logs or diagnostics).
 
@@ -116,7 +116,7 @@ Arriv itself is **18+** (the sign-up notice and terms say so). If the questionna
 - **Government app:** No
 - **Financial features:** None
 - **Health:** None
-- **App access:** "All or some functionality is restricted". Give the reviewer demo login: review@arrivsocial.com and its password (see section 6 and `scripts/review-account/`).
+- **App access:** "All or some functionality is restricted". Give the reviewer demo login: review@arrivsocial.com and its password (see section 6 and `store/review-account/`).
 
 ---
 
@@ -132,6 +132,7 @@ Arriv itself is **18+** (the sign-up notice and terms say so). If the questionna
 `migrant,expat,working holiday,student,backpacker,newcomer,immigrant,community,documents,journey,PR`
 
 **Promotional text** (170 max):
+
 > Meet people on the same visa path, ask questions and keep your documents safe in one private place. No ads, no tracking.
 
 **Description:**
@@ -222,6 +223,4 @@ Paste into App Store Connect → App Review Information → Notes. On Google Pla
 >
 > The app asks for camera and photo access only when you add a photo or document, and for notification permission only when you set a Journey reminder.
 
-Still to do before submitting:
-
-- **Screenshots** for both stores.
+What's left before submitting is in the launch checklist in [README.md](README.md).

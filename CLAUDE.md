@@ -5,6 +5,7 @@ Mobile-first social network for people living in Australia on a visa: communitie
 ## Read first
 - `docs/arriv-context.md`: product context and decisions
 - `docs/arriv-mvp-spec.md`: v1 scope, data model, RLS, storage, app structure and build phases. **Follow its phase order.**
+- `store/`: everything for the App Store and Google Play (listing text, privacy answers, screenshots and the scripts that make them, reviewer account, launch checklist). Start at `store/README.md`.
 - Design: travel & passport style. Tokens live in `src/theme/tokens.ts`. Build screens only from `src/components/ds/`.
 
 ## Stack
