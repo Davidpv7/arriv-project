@@ -34,7 +34,7 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 
 **Google Play (Play Console)**
 
-- [ ] Create the developer account (US$25, ID check)
+- [x] Create the developer account (done by 3 Dec 2026)
 - [ ] Upload the first production build (`.aab`) by hand
 - [ ] Closed test: at least 12 testers for 14 days in a row (check Android push on a real phone here)
 - [ ] Paste the listing, Data safety and content rating answers; App access → reviewer login
