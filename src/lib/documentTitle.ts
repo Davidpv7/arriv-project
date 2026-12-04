@@ -26,6 +26,7 @@ const TITLES: [prefix: string, key: ParseKeys][] = [
   ['/terms', 'legal.terms.title'],
   ['/guidelines', 'legal.guidelines.title'],
   ['/delete-account', 'legal.deleteAccount.title'],
+  ['/child-safety', 'legal.childSafety.title'],
   ['/sign-in', 'auth.signIn.title'],
   ['/sign-up', 'auth.signUp.title'],
 ];

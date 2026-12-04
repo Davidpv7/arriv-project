@@ -108,6 +108,14 @@ Arriv itself is **18+** (the sign-up notice and terms say so). If the questionna
 - **Digital purchases:** No
 - **Violence, sexual content, gambling and so on:** No
 
+### Google: child safety standards
+
+Required for social apps (Publishing overview → Child safety standards).
+
+- **Safety standards URL:** https://arrivsocial.com/child-safety
+- **Contact:** another email address → hello@arrivsocial.com
+- **Terms:** tick both. Reports: Report → "Something else", or email. The page commits to reporting CSAM to the ACCCE (Australian Federal Police).
+
 ### Google: other App content forms
 
 - **Target audience:** 18 and over only

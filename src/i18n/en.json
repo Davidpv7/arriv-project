@@ -1443,6 +1443,12 @@
           ]
         },
         {
+          "heading": "Keep children safe",
+          "body": [
+            "Arriv is for adults. Any content that sexualises or exploits children is never allowed. We remove it, close the accounts involved and report it to the police. Read our child safety standards at arrivsocial.com/child-safety."
+          ]
+        },
+        {
           "heading": "If something's wrong",
           "body": [
             "Report the post, comment, message, person or community from its menu. Arriv's admins review every report and the person isn't told who reported them. You can also block someone from their profile: you won't see each other any more.",
@@ -1488,6 +1494,52 @@
             "• Copies may remain in our providers' backups for a limited time before they are overwritten.",
             "• Records of reports are kept to help keep Arriv safe; their link to your account is removed.",
             "Read more in our privacy policy at arrivsocial.com/privacy."
+          ]
+        }
+      ]
+    },
+    "childSafety": {
+      "title": "Child safety standards",
+      "intro": "Arriv (Arriv: Visa Life in Australia) is run by Jose David Perez Vazquez. Arriv has zero tolerance for child sexual abuse and exploitation, including child sexual abuse material. This page sets out our standards and how we act on them.",
+      "sections": [
+        {
+          "heading": "Arriv is for adults",
+          "body": [
+            "Arriv is for people aged 18 and over. Everyone confirms they are 18 or older when they create an account. If we learn that an account belongs to someone under 18, we close it and delete its information."
+          ]
+        },
+        {
+          "heading": "What is never allowed",
+          "body": [
+            "These rules apply everywhere on Arriv: posts, comments, chats, files, profiles and communities.",
+            "• Any content that sexualises children, including images, videos, drawings, AI-generated material and text.",
+            "• Sharing, asking for, selling or linking to child sexual abuse material.",
+            "• Grooming, or contacting a child for any sexual purpose.",
+            "• Sextortion, trafficking or any other exploitation of children."
+          ]
+        },
+        {
+          "heading": "How to report it",
+          "body": [
+            "• In the app, open the menu on the post, comment, message, profile or community and tap Report. Choose \"Something else\" and say it is about child safety.",
+            "• Or email hello@arrivsocial.com with \"Child safety\" in the subject.",
+            "• If a child is in immediate danger, call 000."
+          ]
+        },
+        {
+          "heading": "What we do",
+          "body": [
+            "• We review child safety reports first, and as soon as possible.",
+            "• We remove the content and close the accounts involved.",
+            "• We report child sexual abuse material and exploitation to the Australian Centre to Counter Child Exploitation (ACCCE), led by the Australian Federal Police, and to other authorities where the law requires it.",
+            "• We keep the information law enforcement needs, and we cooperate with their requests."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "body": [
+            "Our contact for child safety is Jose David Perez Vazquez, at hello@arrivsocial.com.",
+            "You can also report directly to the ACCCE at accce.gov.au/report, or to the eSafety Commissioner at esafety.gov.au/report."
           ]
         }
       ]
