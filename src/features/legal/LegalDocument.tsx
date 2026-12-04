@@ -5,11 +5,11 @@ import { StyleSheet, View } from 'react-native';
 import { Header, Screen, Text } from '@/components/ds';
 import { space } from '@/theme/tokens';
 
-export type LegalDoc = 'privacy' | 'terms' | 'guidelines' | 'deleteAccount';
+export type LegalDoc = 'privacy' | 'terms' | 'guidelines' | 'deleteAccount' | 'childSafety';
 type Section = { heading: string; body: string[] };
 
 /** When the documents last changed. Update with every edit to their text. */
-export const LEGAL_UPDATED = '3 December 2026';
+export const LEGAL_UPDATED = '5 December 2026';
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
