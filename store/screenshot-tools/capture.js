@@ -54,6 +54,8 @@ async function main() {
       await el.click();
       await wait(2500);
     }
+    // Hide the dev server's floating overlay button so it isn't in the store screenshots.
+    await page.addStyleTag({ content: '#error-toast { display: none !important; }' });
     await page.screenshot({ path: path.join(OUT, `${name}.png`) });
     console.log('captured', name);
   }
