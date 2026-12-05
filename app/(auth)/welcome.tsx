@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { BoardingPass, Button, Screen, Text, useIsWide } from '@/components/ds';
 import { Landing } from '@/features/landing/Landing';
+import { APP_STORE_URL, openStoreLink } from '@/lib/storeLinks';
 import { space } from '@/theme/tokens';
 
 /** Navy "AU Arrivals" screen with a blank boarding pass. Desktop: the landing page. */
@@ -54,6 +55,15 @@ export default function Welcome() {
             fullWidth
             onPress={() => router.push('/sign-in')}
           />
+          {Platform.OS === 'web' ? (
+            <Button
+              label={t('landing.appStore')}
+              variant="onNavy"
+              fullWidth
+              accessibilityRole="link"
+              onPress={() => openStoreLink(APP_STORE_URL)}
+            />
+          ) : null}
         </View>
       </View>
     </Screen>
