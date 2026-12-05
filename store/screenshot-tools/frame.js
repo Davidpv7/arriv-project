@@ -1,6 +1,7 @@
 // Step 2: frame the raw screens with a headline, and draw the Google Play feature graphic.
 // Usage: npm run store:frame
 //   → store/screenshots/apple/*.png   (1290×2796, Apple's 6.9" iPhone slot)
+//   → store/screenshots/apple-6.3/*.png (1206×2622, Apple's 6.3" iPhone slot)
 //   → store/screenshots/google/*.png  (1080×1920, plus feature-graphic.png at 1024×500)
 // Colours match src/theme/tokens.ts; fonts come from the app's own font packages.
 const fs = require('fs');
@@ -56,6 +57,7 @@ const SHOTS = [
 
 const SIZES = {
   apple: { w: 1290, h: 2796, shotW: 0.8, top: 0.205 },
+  'apple-6.3': { w: 1206, h: 2622, shotW: 0.8, top: 0.205 },
   google: { w: 1080, h: 1920, shotW: 0.62, top: 0.215 },
 };
 
