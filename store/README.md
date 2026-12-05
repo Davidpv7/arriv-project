@@ -2,14 +2,15 @@
 
 Everything for publishing Arriv on the App Store and Google Play, in one place.
 
-| What                                                                                                             | Where                                      |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Privacy answers (Apple App Privacy, Google Data safety), age rating answers, both store listings, reviewer notes | [submission.md](submission.md)             |
-| Apple screenshots, 1290×2796 (6.9" iPhone slot)                                                                  | [screenshots/apple/](screenshots/apple/)   |
-| Google Play screenshots, 1080×1920, and the 1024×500 feature graphic                                             | [screenshots/google/](screenshots/google/) |
-| Google Play icon, 512×512                                                                                        | [icon-512.png](icon-512.png)               |
-| Reviewer login (`review@arrivsocial.com`): how it was made, how to remove it                                     | [review-account/](review-account/)         |
-| Scripts that remake the screenshots                                                                              | [screenshot-tools/](screenshot-tools/)     |
+| What                                                                                                             | Where                                            |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Privacy answers (Apple App Privacy, Google Data safety), age rating answers, both store listings, reviewer notes | [submission.md](submission.md)                   |
+| Apple screenshots, 1290×2796 (6.9" iPhone slot)                                                                  | [screenshots/apple/](screenshots/apple/)         |
+| Apple screenshots, 1206×2622 (6.3" iPhone slot, "iPhone with Dynamic Island, medium display")                    | [screenshots/apple-6.3/](screenshots/apple-6.3/) |
+| Google Play screenshots, 1080×1920, and the 1024×500 feature graphic                                             | [screenshots/google/](screenshots/google/)       |
+| Google Play icon, 512×512                                                                                        | [icon-512.png](icon-512.png)                     |
+| Reviewer login (`review@arrivsocial.com`): how it was made, how to remove it                                     | [review-account/](review-account/)               |
+| Scripts that remake the screenshots                                                                              | [screenshot-tools/](screenshot-tools/)           |
 
 The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-icon.svg`). The public pages the stores link to are https://arrivsocial.com/privacy, `/terms`, `/guidelines` and `/delete-account`.
 
@@ -55,6 +56,6 @@ Do this when the app's look changes. The screenshots use the fictional local see
    `npx supabase status` prints the local publishable key.
 2. Start the web app: `npx expo start --web` (port 8081).
 3. `npm run store:capture` captures the raw screens as Ana (needs Google Chrome; set `CHROME_PATH` if it's somewhere else).
-4. `npm run store:frame` frames them into `screenshots/apple/` and `screenshots/google/` and redraws the feature graphic.
+4. `npm run store:frame` frames them into `screenshots/apple/`, `screenshots/apple-6.3/` and `screenshots/google/` and redraws the feature graphic.
 
 To change a headline, or the order, edit `SHOTS` in [screenshot-tools/frame.js](screenshot-tools/frame.js). To change which screens are captured, edit `SHOTS` in [screenshot-tools/capture.js](screenshot-tools/capture.js). Leave Visa stats out: showing it would mean made-up figures.
