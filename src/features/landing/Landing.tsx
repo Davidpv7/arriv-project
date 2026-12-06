@@ -12,6 +12,7 @@ import {
   Text,
   type IconName,
 } from '@/components/ds';
+import { APP_STORE_URL, openStoreLink } from '@/lib/storeLinks';
 import { colors, fonts, space } from '@/theme/tokens';
 
 const FEATURES = ['crews', 'ask', 'backpack'] as const;
@@ -78,9 +79,17 @@ export function Landing() {
                 onPress={() => router.push('/sign-in')}
               />
             </View>
-            <Text variant="meta" color="muted">
-              {t('landing.stores')}
-            </Text>
+            <View style={styles.store}>
+              <Button
+                label={t('landing.appStore')}
+                variant="dark"
+                accessibilityRole="link"
+                onPress={() => openStoreLink(APP_STORE_URL)}
+              />
+              <Text variant="meta" color="muted" style={styles.flex}>
+                {t('landing.stores')}
+              </Text>
+            </View>
             <View style={styles.notice}>
               <Notice
                 eyebrow={t('notice.customsEyebrow')}
@@ -217,6 +226,7 @@ const styles = StyleSheet.create({
   },
   lead: { fontSize: 19, lineHeight: 28, maxWidth: 560 },
   ctas: { flexDirection: 'row', gap: space[3], flexWrap: 'wrap' },
+  store: { flexDirection: 'row', alignItems: 'center', gap: space[4], maxWidth: 560 },
   notice: { maxWidth: 560 },
   visual: { width: 480, gap: space[6] },
   postmark: { position: 'absolute', right: -56, top: -112 },

@@ -1549,7 +1549,7 @@
     "eyebrow": "AU Arrivals · For everyone on a visa",
     "title": "Your journey in Australia, with people on the same path.",
     "body": "Join crews by city, visa and language. Ask questions, chat, keep your documents in a private Backpack and stamp your milestones as you go.",
-    "stores": "The iPhone and Android apps are coming soon. Use Arriv on the web in the meantime.",
+    "stores": "The Android app is coming soon. Use Arriv on the web in the meantime.",
     "postmarkTop": "Arrived",
     "postmarkBottom": "Day 1",
     "stamps": {
@@ -1572,7 +1572,8 @@
       }
     },
     "copyright": "© Arriv",
-    "contact": "hello@arrivsocial.com"
+    "contact": "hello@arrivsocial.com",
+    "appStore": "Get the iPhone app"
   },
   "web": {
     "defaultTitle": "Arriv · Your journey in Australia",
