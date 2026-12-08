@@ -44,6 +44,47 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 - [ ] Upload `screenshots/google/`, `feature-graphic.png` and `icon-512.png` (re-upload the phone screenshots: the first set showed a dev-server button)
 - [ ] Apply for production access, then publish
 
+**Over-the-air updates (EAS Update)**
+
+- [ ] New production build on both stores that includes `expo-updates` (Apple: replace build 1.0.0 (3) before submitting for review; Google: next closed-testing build). Builds without it can never receive an update.
+- [ ] Google Play service account for `eas submit` (steps below)
+
+## Shipping fixes
+
+First decide what kind of change it is:
+
+| Change                                                                                              | How it reaches people                                                           |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Database only (migration, RLS, Edge Function)                                                       | Deploy to Supabase. Live at once; keep it additive (old app versions still run) |
+| Web                                                                                                 | Redeploy the web app                                                            |
+| JS/TS only (screens, logic, text, styles)                                                           | Over the air, minutes: `npm run update:production -- "what it fixes"`           |
+| Native (new native package, permission, `app.json` plugin, icon/splash, Expo SDK upgrade, `expo-*`) | Store release with a **new version number** (below)                             |
+
+### Over the air (JS-only fixes)
+
+1. Merge the PRs, then `git checkout main && git pull`.
+2. `npm run update:production -- "Fix crash when opening an empty chat"`. The script refuses to run off `main` or with local changes, bundles with the EAS **production** environment (the local `.env` points at local Supabase) and checks the bundle points at hosted Supabase before publishing.
+3. People get it the next time they fully close and reopen Arriv (it downloads in the background, then applies on the next launch).
+
+Updates go only to builds with the same `version` in `app.json` (`runtimeVersion` policy `appVersion`). That's what keeps a JS update from landing on a build that lacks a native package it needs, so **any native change must come with a version bump** (1.0.0 → 1.0.1). To roll back a bad update: `npx eas-cli update:rollback` (or republish the previous commit).
+
+Apple allows over-the-air bug fixes and small changes, not changing what the app is or adding big features that skip review. Ship big features as store releases.
+
+### Store release (native changes, or a batch of features)
+
+1. Merge everything, bump `version` in `app.json` (1.0.0 → 1.0.1). Build numbers bump themselves (`autoIncrement`, remote version source).
+2. `npx eas-cli build --platform all --profile production` (≈15–30 min per platform, plus queue).
+3. `npx eas-cli submit --platform ios` → App Store Connect: new version, "What's New", pick the build, submit (review ≈ 24–48 h).
+4. `npx eas-cli submit --platform android` → goes to the closed-testing track (`alpha` in `eas.json`). Once Arriv is in production, change `track` to `production` (and use `"releaseStatus": "draft"` if you'd rather press Roll out yourself).
+
+### Google Play service account (one-off, for `eas submit`)
+
+The key is a secret and the repo is public, so it lives in EAS credentials, never in the repo.
+
+1. Google Cloud console → the project linked to Play Console → IAM & Admin → Service accounts → create one (e.g. `eas-submit`), then Keys → Add key → JSON. Enable the **Google Play Android Developer API** for that project.
+2. Play Console → Users and permissions → Invite new user → the service account's email → App permissions: Arriv → **Release apps to testing tracks** and **Release to production…** (plus "View app information").
+3. `npx eas-cli credentials --platform android` → production → Google Service Account → **Upload a Google Service Account Key for Play Store submissions** → pick the JSON. Then delete the downloaded file.
+
 ## Remaking the screenshots
 
 Do this when the app's look changes. The screenshots use the fictional local seed people (Ana, Mateo), never production data.

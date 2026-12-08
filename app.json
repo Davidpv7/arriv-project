@@ -61,6 +61,12 @@
       "reactCompiler": true
     },
     "backgroundColor": "#F7F0E1",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/79024557-8fe9-43cc-8a61-3614c73283c0"
+    },
     "extra": {
       "eas": {
         "projectId": "79024557-8fe9-43cc-8a61-3614c73283c0"
