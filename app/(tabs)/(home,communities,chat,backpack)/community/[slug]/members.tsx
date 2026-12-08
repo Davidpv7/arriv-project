@@ -94,12 +94,18 @@ export default function CrewMembers() {
           <Text variant="body">{t('communities.notFound')}</Text>
         ) : !isMember ? (
           <Card>
-            <Text variant="body">{t('communities.members.joinFirst')}</Text>
-            <Button
-              label={t('communities.join')}
-              loading={join.isPending}
-              onPress={() => join.mutate(crew.id)}
-            />
+            {crew.is_private ? (
+              <Text variant="body">{t('communities.private.membersLocked')}</Text>
+            ) : (
+              <>
+                <Text variant="body">{t('communities.members.joinFirst')}</Text>
+                <Button
+                  label={t('communities.join')}
+                  loading={join.isPending}
+                  onPress={() => join.mutate(crew.id)}
+                />
+              </>
+            )}
           </Card>
         ) : members.isError ? (
           <Text variant="body">{t('common.error')}</Text>

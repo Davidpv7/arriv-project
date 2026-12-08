@@ -37,6 +37,7 @@ export const crewEditSchema = z
     stampCode: z
       .string()
       .refine((c) => !isBlockedStampCode(c), 'communities.wizard.errors.stampCode'),
+    isPrivate: z.boolean(),
     stampColor: z.enum([
       'tangerine',
       'sunshine',

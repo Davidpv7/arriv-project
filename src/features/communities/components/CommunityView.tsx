@@ -17,12 +17,17 @@ import {
   Text,
 } from '@/components/ds';
 import {
+  isCrewAdmin,
   useCommunity,
   useJoinCommunity,
+  useJoinRequests,
   useLeaveCommunity,
   useMyCommunityInvite,
+  useMyJoinRequest,
   useMyMemberships,
+  useRequestToJoin,
   useRespondToCommunityInvite,
+  useWithdrawJoinRequest,
   type Community,
 } from '@/features/communities/api';
 import { useCommunityConversationId } from '@/features/chat/api';
@@ -67,6 +72,10 @@ function CommunityFeed({ community, embedded }: { community: Community; embedded
   const { t } = useTranslation();
   const posts = usePostList({ communityId: community.id });
   const items = posts.data?.pages.flatMap((p) => p.posts) ?? [];
+  const memberships = useMyMemberships();
+  // Private crews: posts are for members (RLS returns none to anyone else).
+  const locked =
+    community.is_private && memberships.isSuccess && !memberships.data.has(community.id);
 
   return (
     <ListScreen
@@ -80,7 +89,7 @@ function CommunityFeed({ community, embedded }: { community: Community; embedded
         ) : (
           <Card>
             <Text variant="body" color="muted">
-              {t('communities.noPosts')}
+              {locked ? t('communities.private.postsLocked') : t('communities.noPosts')}
             </Text>
           </Card>
         )
@@ -112,6 +121,13 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const room = useCommunityConversationId(role ? community.id : undefined);
   const myInvite = useMyCommunityInvite(memberships.isSuccess && !role ? community.id : undefined);
   const respond = useRespondToCommunityInvite();
+  const outsider = memberships.isSuccess && !role;
+  const myRequest = useMyJoinRequest(outsider && community.is_private ? community.id : undefined);
+  const requestToJoin = useRequestToJoin();
+  const withdraw = useWithdrawJoinRequest();
+  const requests = useJoinRequests(
+    community.is_private && isCrewAdmin(role) ? community.id : undefined,
+  );
 
   // Any member invites. Owner and admins edit the crew. Owners can't leave (they hand
   // over first) and don't report their own crew.
@@ -187,7 +203,13 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
         <View style={styles.signTop}>
           <View style={styles.flex}>
             <Text variant="label" color="sunshine">
-              {`${t('communities.gate', { code: gateCode(community.city) })} · ${t(`communities.kinds.${community.kind}`)}`}
+              {[
+                t('communities.gate', { code: gateCode(community.city) }),
+                t(`communities.kinds.${community.kind}`),
+                community.is_private ? t('communities.private.label') : null,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </Text>
             <Text variant="title" color="onNavy" accessibilityRole="header">
               {community.name}
@@ -245,6 +267,15 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
                 </View>
               )}
             </View>
+            {community.is_private && isCrewAdmin(role) && (
+              <Button
+                label={t('communities.requests.open', { count: requests.data?.length ?? 0 })}
+                icon="lock"
+                variant="onNavy"
+                fullWidth
+                onPress={() => router.push(`/community/${community.slug}/requests`)}
+              />
+            )}
           </View>
         ) : myInvite.data ? (
           <View style={styles.actions}>
@@ -276,6 +307,33 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
               </View>
             </View>
           </View>
+        ) : community.is_private ? (
+          <View style={styles.actions}>
+            <Text variant="body" color="onNavy">
+              {myRequest.data ? t('communities.private.requested') : t('communities.private.about')}
+            </Text>
+            <Text variant="label" color="onNavyMuted">
+              {t('communities.onBoard', { count: community.member_count })}
+            </Text>
+            {myRequest.data ? (
+              <Button
+                label={t('communities.private.withdraw')}
+                variant="onNavy"
+                fullWidth
+                loading={withdraw.isPending}
+                onPress={() => withdraw.mutate(community.id)}
+              />
+            ) : (
+              <Button
+                label={t('communities.private.request')}
+                icon="lock"
+                fullWidth
+                disabled={myRequest.isPending}
+                loading={requestToJoin.isPending}
+                onPress={() => requestToJoin.mutate(community.id)}
+              />
+            )}
+          </View>
         ) : (
           <View style={styles.actions}>
             <Text variant="label" color="onNavyMuted">
@@ -289,7 +347,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             />
           </View>
         )}
-        {(join.error || leave.error || respond.error) && (
+        {(join.error || leave.error || respond.error || requestToJoin.error || withdraw.error) && (
           <Text variant="meta" color="sunshine">
             {t('common.error')}
           </Text>
@@ -301,7 +359,9 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
       <ConfirmDialog
         visible={confirmLeave}
         title={t('communities.leaveTitle', { name: community.name })}
-        body={t('communities.leaveBody')}
+        body={
+          community.is_private ? t('communities.private.leaveBody') : t('communities.leaveBody')
+        }
         confirmLabel={t('communities.leave')}
         cancelLabel={t('common.cancel')}
         destructive

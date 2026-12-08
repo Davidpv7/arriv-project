@@ -90,7 +90,10 @@ function NotificationRow({ notification: n }: { notification: AppNotification })
   const { t } = useTranslation();
   const name = n.actor?.display_name ?? t('notifications.someone');
   const text =
-    n.type === 'community_join' || n.type === 'community_invite'
+    n.type === 'community_join' ||
+    n.type === 'community_invite' ||
+    n.type === 'community_join_request' ||
+    n.type === 'community_request_accepted'
       ? t(`notifications.types.${n.type}`, { name, community: n.preview ?? '' })
       : n.type === 'milestone_reminder'
         ? t('notifications.types.milestone_reminder', { title: n.preview ?? '' })
@@ -105,7 +108,7 @@ function NotificationRow({ notification: n }: { notification: AppNotification })
     if (to.kind === 'href') router.push(to.href);
     else {
       const slug = await communitySlug(to.id);
-      if (slug) router.push(`/community/${slug}`);
+      if (slug) router.push(to.page ? `/community/${slug}/${to.page}` : `/community/${slug}`);
     }
   };
 

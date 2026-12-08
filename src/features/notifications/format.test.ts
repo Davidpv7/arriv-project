@@ -29,6 +29,15 @@ describe('destination', () => {
       kind: 'community',
       id: 'c2',
     });
+    expect(destination({ type: 'community_join_request', entity_id: 'c3', actor })).toEqual({
+      kind: 'community',
+      id: 'c3',
+      page: 'requests',
+    });
+    expect(destination({ type: 'community_request_accepted', entity_id: 'c4', actor })).toEqual({
+      kind: 'community',
+      id: 'c4',
+    });
     expect(destination({ type: 'milestone_reminder', entity_id: 'm1', actor: null })).toEqual({
       kind: 'href',
       href: '/journey/m1',

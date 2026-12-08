@@ -118,17 +118,22 @@ export function Departures({ onOpen, selectedSlug }: Props) {
           >
             {list.data.map((c, i) => {
               const joined = memberships.data?.has(c.id) ?? false;
+              const status = joined
+                ? t('board.joined')
+                : c.is_private
+                  ? t('board.private')
+                  : t('board.boardAction');
               return (
                 <DepartureRow
                   key={c.id}
                   name={c.name}
                   gate={gateCode(c.city)}
                   joined={joined}
-                  statusLabel={joined ? t('board.joined') : t('board.boardAction')}
+                  statusLabel={status}
                   isLast={i === list.data.length - 1}
                   onPress={() => onOpen(c.slug)}
                   selected={c.slug === selectedSlug}
-                  accessibilityLabel={`${c.name}, ${t('communities.gate', { code: gateCode(c.city) })}, ${t('communities.onBoard', { count: c.member_count })}, ${joined ? t('board.joined') : t('board.boardAction')}`}
+                  accessibilityLabel={`${c.name}, ${t('communities.gate', { code: gateCode(c.city) })}, ${t('communities.onBoard', { count: c.member_count })}, ${status}`}
                 />
               );
             })}

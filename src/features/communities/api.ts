@@ -370,7 +370,7 @@ export function useRemoveMember() {
 
 export type CommunityEdit = Pick<
   Community,
-  'name' | 'description' | 'city' | 'stamp_color' | 'stamp_code'
+  'name' | 'description' | 'city' | 'stamp_color' | 'stamp_code' | 'is_private'
 >;
 
 /** Owner and admins edit a crew's details. The link (slug) stays the same. */
@@ -458,6 +458,107 @@ export function useRespondToCommunityInvite() {
       const { error } = await supabase.rpc('respond_to_community_invite', {
         p_community: communityId,
         p_accept: accept,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Private crews (decided 9 Dec 2026): findable, but posts, members and chat are for
+// members. People ask to join; the owner or an admin approves. An invite skips this.
+// ---------------------------------------------------------------------------
+
+/** Whether I've asked to join a crew and am waiting. */
+export function useMyJoinRequest(communityId: string | undefined) {
+  const me = useUserId();
+  return useQuery({
+    queryKey: ['communities', 'my-request', communityId ?? '', me],
+    enabled: !!communityId,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('community_join_requests')
+        .select('created_at')
+        .eq('community_id', communityId ?? '')
+        .eq('user_id', me)
+        .maybeSingle();
+      if (error) throw error;
+      return !!data;
+    },
+  });
+}
+
+/** Ask to join a private crew. */
+export function useRequestToJoin() {
+  const me = useUserId();
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async (communityId: string) => {
+      const { error } = await supabase
+        .from('community_join_requests')
+        .insert({ community_id: communityId, user_id: me });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Withdraw my request to join. */
+export function useWithdrawJoinRequest() {
+  const me = useUserId();
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async (communityId: string) => {
+      const { error } = await supabase
+        .from('community_join_requests')
+        .delete()
+        .eq('community_id', communityId)
+        .eq('user_id', me);
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export type JoinRequest = {
+  user_id: string;
+  created_at: string;
+  profile: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path' | 'city'>;
+};
+
+/**
+ * Pending requests to join a crew (owner and admins see them; others get none).
+ * People in a block either way come back without a profile (RLS) and are left out.
+ */
+export function useJoinRequests(communityId: string | undefined) {
+  return useQuery({
+    queryKey: ['communities', 'requests', communityId ?? ''],
+    enabled: !!communityId,
+    queryFn: async (): Promise<JoinRequest[]> => {
+      const { data, error } = await supabase
+        .from('community_join_requests')
+        .select(
+          'user_id, created_at, profile:profiles!community_join_requests_user_id_fkey(id, handle, display_name, avatar_path, city)',
+        )
+        .eq('community_id', communityId ?? '')
+        .order('created_at')
+        .limit(200);
+      if (error) throw error;
+      return data.flatMap((r) => (r.profile ? [{ ...r, profile: r.profile }] : []));
+    },
+  });
+}
+
+/** Owner or admin: approve (they join) or decline a request. */
+export function useRespondToJoinRequest() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async (input: { communityId: string; userId: string; accept: boolean }) => {
+      const { error } = await supabase.rpc('respond_to_join_request', {
+        p_community: input.communityId,
+        p_user: input.userId,
+        p_accept: input.accept,
       });
       if (error) throw error;
     },
