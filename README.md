@@ -57,7 +57,13 @@ The design-system screen is still at `/ds`.
 1. Create a project at supabase.com in region **Sydney (ap-southeast-2)**.
 2. `npx supabase login` then `npx supabase link --project-ref <ref>`.
 3. Put the project URL and publishable key in `.env` (or EAS env vars for builds).
-4. Push migrations with `npx supabase db push`.
+4. Push migrations after each merge that adds one, from an up-to-date `main` (`git checkout main && git pull`):
+   ```sh
+   npx supabase db push --remote --dry-run   # lists what it would apply
+   npx supabase db push --remote             # applies it (asks for the database password)
+   npx supabase migration list --remote      # local and live should match
+   ```
+   Supabase CLI v3 targets the **local** database unless you pass `--remote`. If it says "Remote migration versions not found in local migrations directory", you're on a branch that lacks a migration: switch to `main`. Don't run the `migration repair` it suggests.
 
 The service-role key never goes in `.env` or the app.
 
