@@ -4,7 +4,14 @@ export { Avatar, type AvatarProps } from './Avatar';
 export { BoardingPass, type BoardingPassProps } from './BoardingPass';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, Divider } from './Card';
-export { Chip, ChoiceList, type ChipProps, type ChoiceOption } from './Choice';
+export {
+  Chip,
+  ChoiceList,
+  SegmentedControl,
+  type ChipProps,
+  type ChoiceOption,
+  type SegmentedControlProps,
+} from './Choice';
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
 export { DashedLine } from './DashedLine';
 export { DateField, type DateFieldProps } from './DateField';
@@ -13,6 +20,7 @@ export { Header, type HeaderProps } from './Header';
 export { Icon, type IconName } from './Icon';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { Input, type InputProps } from './Input';
+export { KEYBOARD_DONE_ID, KeyboardDoneBar } from './KeyboardDoneBar';
 export { ListRow, type ListRowProps } from './ListRow';
 export { FileChip, LuggageTag, type FileChipProps, type LuggageTagProps } from './LuggageTag';
 export { NextStamp, type NextStampProps } from './NextStamp';

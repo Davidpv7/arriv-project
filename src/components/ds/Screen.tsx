@@ -46,6 +46,9 @@ export function Screen({
           ref={scrollRef}
           onScroll={onScroll}
           scrollEventThrottle={scrollEventThrottle}
+          // Scrolling hides the keyboard; taps on buttons still work while it's open.
+          keyboardDismissMode="on-drag"
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.content}
           style={styles.flex}
         >
@@ -80,6 +83,8 @@ export function ListScreen<T>({
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: colors.paper }]} edges={edges}>
       <FlatList
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
         {...props}
         ref={listRef}
         style={styles.flex}

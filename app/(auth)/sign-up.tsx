@@ -113,7 +113,7 @@ export default function SignUp() {
             onPress={() => void onSubmit()}
           />
           <SignUpLegalNotice />
-          <Notice eyebrow={t('notice.customsEyebrow')} body={t('auth.signUp.terms')} tone="sky" />
+          <Notice eyebrow={t('notice.eyebrow')} body={t('auth.signUp.terms')} tone="sky" />
           <Link href="/sign-in" replace style={styles.link}>
             <Text variant="meta" color="rust">
               {t('auth.signUp.haveAccount')}

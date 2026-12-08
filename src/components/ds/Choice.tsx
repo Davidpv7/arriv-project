@@ -31,6 +31,54 @@ export function Chip({ label, selected = false, onPress, accessibilityLabel }: C
   );
 }
 
+export type SegmentedControlProps<T extends string> = {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+  accessibilityLabel: string;
+};
+
+/**
+ * Two or three views of the same thing (Discover / Following): full width, equal parts,
+ * centred labels. Selected: tangerine fill, navy text.
+ */
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  accessibilityLabel,
+}: SegmentedControlProps<T>) {
+  return (
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={accessibilityLabel}
+      style={styles.segments}
+    >
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            onPress={() => onChange(o.value)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={o.label}
+            style={({ pressed }) => [
+              styles.segment,
+              on && styles.segmentOn,
+              pressed && !on && styles.pressed,
+            ]}
+          >
+            <Text variant="meta" style={styles.segmentLabel} numberOfLines={1}>
+              {o.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 export type ChoiceOption<T extends string> = {
   value: T;
   label: string;
@@ -134,4 +182,24 @@ const styles = StyleSheet.create({
   radioOn: { borderColor: colors.navy },
   radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.tangerine },
   pressed: { opacity: 0.85 },
+  segments: {
+    flexDirection: 'row',
+    alignSelf: 'stretch',
+    padding: space[1],
+    gap: space[1],
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    borderColor: colors.rule,
+    backgroundColor: colors.card,
+  },
+  segment: {
+    flex: 1,
+    minHeight: touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    paddingHorizontal: space[3],
+  },
+  segmentOn: { backgroundColor: colors.tangerine },
+  segmentLabel: { fontFamily: fonts.sans800, fontSize: 15 },
 });

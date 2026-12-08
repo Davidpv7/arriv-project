@@ -15,7 +15,7 @@ import {
   BoardingPass,
   Button,
   Card,
-  Chip,
+  SegmentedControl,
   Divider,
   IconButton,
   ListRow,
@@ -77,22 +77,14 @@ export default function Home() {
           <Greeting profile={profile} compact={wide} />
           {wide ? <QuickPost profile={profile} /> : <PassAndShortcuts profile={profile} />}
           <View style={styles.tabs}>
-            <View
-              style={styles.chips}
-              accessibilityRole="radiogroup"
+            <SegmentedControl
+              options={FEED_TABS.map((k) => ({ value: k, label: t(`feed.tabs.${k}`) }))}
+              value={tab}
+              onChange={setTab}
               accessibilityLabel={t('feed.tabs.label')}
-            >
-              {FEED_TABS.map((k) => (
-                <Chip
-                  key={k}
-                  label={t(`feed.tabs.${k}`)}
-                  selected={tab === k}
-                  onPress={() => setTab(k)}
-                />
-              ))}
-            </View>
+            />
             {tab === 'discover' && (
-              <Text variant="meta" color="muted">
+              <Text variant="meta" color="muted" style={styles.tabsHint}>
                 {t('feed.discoverHint')}
               </Text>
             )}
@@ -401,6 +393,7 @@ const styles = StyleSheet.create({
   railContent: { padding: space[6], gap: space[6] },
   header: { gap: space[5], marginBottom: space[5] },
   tabs: { gap: space[2] },
+  tabsHint: { textAlign: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
   greeting: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   flex: { flex: 1 },

@@ -36,7 +36,8 @@ describe('DS screen', () => {
       expect(screen.getByRole('header', { name: title })).toBeTruthy();
     }
     expect(screen.getByText('Ana Costa')).toBeTruthy();
-    expect(screen.getByText('Customs notice')).toBeTruthy();
+    expect(screen.getByText('Good to know')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Discover', selected: true })).toBeTruthy();
   });
 
   it('toggles a like on the postcard', async () => {

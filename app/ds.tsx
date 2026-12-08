@@ -15,6 +15,7 @@ import {
   Postcard,
   Postmark,
   Screen,
+  SegmentedControl,
   Stamp,
   TabBar,
   Text,
@@ -65,6 +66,7 @@ export default function DesignSystemScreen() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Exclude<TabKey, 'create'>>('home');
   const [liked, setLiked] = useState(false);
+  const [feed, setFeed] = useState<'discover' | 'following'>('discover');
   const [handle, setHandle] = useState('ana costa');
   const likeCount = 48 + (liked ? 1 : 0);
 
@@ -151,6 +153,15 @@ export default function DesignSystemScreen() {
             error={/^[a-z0-9_]{3,20}$/.test(handle) ? undefined : t('ds.sample.handleError')}
           />
           <Input label={t('ds.sample.bioLabel')} multiline />
+          <SegmentedControl
+            options={[
+              { value: 'discover', label: t('feed.tabs.discover') },
+              { value: 'following', label: t('feed.tabs.following') },
+            ]}
+            value={feed}
+            onChange={setFeed}
+            accessibilityLabel={t('feed.tabs.label')}
+          />
         </Section>
 
         <Section title={t('ds.stamps')}>
@@ -299,7 +310,7 @@ export default function DesignSystemScreen() {
         </Section>
 
         <Section title={t('ds.notice')}>
-          <Notice eyebrow={t('notice.customsEyebrow')} body={t('notice.customsBody')} />
+          <Notice eyebrow={t('notice.eyebrow')} body={t('notice.chatBody')} />
         </Section>
 
         <Section title={t('ds.tabBar')} testID="ds-tabbar">

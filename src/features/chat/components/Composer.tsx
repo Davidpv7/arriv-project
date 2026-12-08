@@ -161,6 +161,7 @@ export function Composer({
           <Input
             label={t('chat.composer.label')}
             hideLabel
+            doneBar={false}
             placeholder={t('chat.composer.placeholder')}
             value={body}
             onChangeText={setBody}

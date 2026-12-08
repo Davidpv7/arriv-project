@@ -201,7 +201,7 @@ export default function Compose() {
             </View>
           )}
 
-          <Notice eyebrow={t('notice.customsEyebrow')} body={t('compose.notice')} tone="sky" />
+          <Notice eyebrow={t('notice.eyebrow')} body={t('compose.notice')} tone="sky" />
           {error ? (
             <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
               {error}
