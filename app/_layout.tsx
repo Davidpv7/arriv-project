@@ -11,6 +11,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { KeyboardDoneBar } from '@/components/ds';
 
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { useMyProfile } from '@/features/profile/api';
@@ -97,6 +100,12 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   );
 }
 
+/** iPhone: the "Done" bar every text field shows above the keyboard. */
+function DoneBar() {
+  const { t } = useTranslation();
+  return <KeyboardDoneBar label={t('common.done')} />;
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Nunito_600SemiBold,
@@ -111,6 +120,7 @@ export default function RootLayout() {
       <SessionProvider>
         <StatusBar style="dark" />
         <RootNavigator fontsReady={fontsLoaded || !!fontError} />
+        <DoneBar />
       </SessionProvider>
     </QueryClientProvider>
   );

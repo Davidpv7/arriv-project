@@ -1,9 +1,13 @@
 import { useRef, useState, type ComponentRef } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import { colors, fonts, radius, space, touchTarget } from '@/theme/tokens';
 
+import { KEYBOARD_DONE_ID } from './KeyboardDoneBar';
 import { Text } from './Text';
+
+/** iPhone: the number pad has no return key, so each part shows the "Done" bar. */
+const doneBar = Platform.OS === 'ios' ? KEYBOARD_DONE_ID : undefined;
 
 export type DateFieldProps = {
   label: string;
@@ -59,6 +63,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
       </Text>
       <View style={styles.row}>
         <TextInput
+          inputAccessoryViewID={doneBar}
           value={state.d}
           onChangeText={(v) => {
             const d = digits(v, 2);
@@ -73,6 +78,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
           maxLength={2}
         />
         <TextInput
+          inputAccessoryViewID={doneBar}
           ref={monthRef}
           value={state.m}
           onChangeText={(v) => {
@@ -88,6 +94,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
           maxLength={2}
         />
         <TextInput
+          inputAccessoryViewID={doneBar}
           ref={yearRef}
           value={state.y}
           onChangeText={(v) => update({ y: digits(v, 4) })}

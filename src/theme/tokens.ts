@@ -15,7 +15,7 @@ export const colors = {
   card: '#FFFDF7',
   /** Primary action, active tab, key stamps. Always navy text on it, never white. */
   tangerine: '#FF7A2F',
-  /** Centre + button, customs notices, highlights, text on navy board rows. */
+  /** Centre + button, notices, highlights, text on navy board rows. */
   sunshine: '#FFD15C',
   /** Info and visa-related fills, avatars. */
   sky: '#A9D4FF',

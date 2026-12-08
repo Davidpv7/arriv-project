@@ -91,11 +91,7 @@ export function Landing() {
               </Text>
             </View>
             <View style={styles.notice}>
-              <Notice
-                eyebrow={t('notice.customsEyebrow')}
-                body={t('auth.signUp.terms')}
-                tone="sky"
-              />
+              <Notice eyebrow={t('notice.eyebrow')} body={t('auth.signUp.terms')} tone="sky" />
             </View>
           </View>
 

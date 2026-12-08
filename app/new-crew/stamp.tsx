@@ -155,7 +155,7 @@ export default function CrewStampStep() {
           />
         </Card>
       </View>
-      <Notice eyebrow={t('notice.customsEyebrow')} body={t('communities.create.note')} tone="sky" />
+      <Notice eyebrow={t('notice.eyebrow')} body={t('communities.create.note')} tone="sky" />
     </StepLayout>
   );
 }

@@ -149,8 +149,8 @@
     }
   },
   "notice": {
-    "customsEyebrow": "Customs notice",
-    "customsBody": "This chat is shared experience, not immigration advice. For advice, talk to a registered migration agent or lawyer."
+    "eyebrow": "Good to know",
+    "chatBody": "This chat is shared experience, not immigration advice. For advice, talk to a registered migration agent or lawyer."
   },
   "ds": {
     "title": "Design system",

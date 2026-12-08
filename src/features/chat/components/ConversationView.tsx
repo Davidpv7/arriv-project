@@ -159,7 +159,7 @@ function Chat({ conversation, embedded }: { conversation: Conversation; embedded
           <ChatHeader conversation={conversation} title={title} other={other} embedded={embedded} />
           {showNotice && (
             <View style={styles.notice}>
-              <Notice eyebrow={t('notice.customsEyebrow')} body={t('notice.customsBody')} />
+              <Notice eyebrow={t('notice.eyebrow')} body={t('notice.chatBody')} />
             </View>
           )}
           <FlatList

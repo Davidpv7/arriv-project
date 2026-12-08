@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colors, fonts, radius, space, touchTarget } from '@/theme/tokens';
 
+import { KEYBOARD_DONE_ID } from './KeyboardDoneBar';
 import { Text } from './Text';
 
 export type InputProps = TextInputProps & {
@@ -11,6 +12,8 @@ export type InputProps = TextInputProps & {
   error?: string;
   /** Keep the label for screen readers only (chat composer). */
   hideLabel?: boolean;
+  /** iPhone: show the "Done" bar above the keyboard (off for the chat composer). */
+  doneBar?: boolean;
 };
 
 /** Text field: DM Mono label above, card fill, pill radius. Never rotated. */
@@ -23,6 +26,7 @@ export function Input({
   onBlur,
   multiline,
   hideLabel = false,
+  doneBar = true,
   ...rest
 }: InputProps) {
   const [focused, setFocused] = useState(false);
@@ -43,6 +47,7 @@ export function Input({
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={colors.muted}
+        inputAccessoryViewID={doneBar && Platform.OS === 'ios' ? KEYBOARD_DONE_ID : undefined}
         multiline={multiline}
         style={[styles.field, multiline && styles.multiline, { borderColor }, style]}
         onFocus={(e) => {
