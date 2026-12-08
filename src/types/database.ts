@@ -680,6 +680,9 @@ isOneToOne: false
 "respond_to_group_invite":
 { Args: { "p_accept": boolean,"p_conversation": string }; Returns: undefined
                            },
+"set_community_role":
+{ Args: { "p_community": string,"p_role": Database["public"]['Enums']["member_role"],"p_user": string }; Returns: undefined
+                           },
 "suggest_communities":
 { Args: { "p_limit"?: number }; Returns: {
               "city": string | null,

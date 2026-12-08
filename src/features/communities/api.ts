@@ -321,3 +321,71 @@ export function useDeleteCommunity() {
     onSuccess: invalidate,
   });
 }
+
+// ---------------------------------------------------------------------------
+// Admins (decided 9 Dec 2026): "Admin" in the app is the 'moderator' role. The owner
+// chooses admins; admins and the owner edit the crew, delete posts and remove members.
+// ---------------------------------------------------------------------------
+
+export const isCrewAdmin = (role: MemberRole | undefined) =>
+  role === 'owner' || role === 'moderator';
+
+/** Owner only: make a member an admin ('moderator'), or an admin a member again. */
+export function useSetCommunityRole() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async (input: {
+      communityId: string;
+      userId: string;
+      role: Exclude<MemberRole, 'owner'>;
+    }) => {
+      const { error } = await supabase.rpc('set_community_role', {
+        p_community: input.communityId,
+        p_user: input.userId,
+        p_role: input.role,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Remove someone from a crew: admins remove members, the owner also removes admins. */
+export function useRemoveMember() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async ({ communityId, userId }: { communityId: string; userId: string }) => {
+      const { data, error } = await supabase
+        .from('community_members')
+        .delete()
+        .eq('community_id', communityId)
+        .eq('user_id', userId)
+        .select('user_id');
+      if (error) throw error;
+      if (data.length === 0) throw new Error('Member not removed');
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export type CommunityEdit = Pick<
+  Community,
+  'name' | 'description' | 'city' | 'stamp_color' | 'stamp_code'
+>;
+
+/** Owner and admins edit a crew's details. The link (slug) stays the same. */
+export function useUpdateCommunity() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async ({ id, ...edit }: CommunityEdit & { id: string }) => {
+      const { data, error } = await supabase
+        .from('communities')
+        .update(edit)
+        .eq('id', id)
+        .select('id');
+      if (error) throw error;
+      if (data.length === 0) throw new Error('Community not updated');
+    },
+    onSuccess: invalidate,
+  });
+}

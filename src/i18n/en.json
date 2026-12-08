@@ -483,10 +483,16 @@
     "join": "Join",
     "leave": "Leave",
     "owner": "You run this crew",
+    "admin": "You're an admin of this crew",
     "joined": "Joined",
     "writePostcard": "Write a postcard",
     "chat": "Crew chat",
     "more": "More options for this crew",
+    "edit": {
+      "action": "Edit crew",
+      "title": "Edit crew",
+      "nameHint": "3–40 characters. The crew's link stays the same."
+    },
     "members": {
       "open": "Who's on board",
       "eyebrow": "On board",
@@ -497,7 +503,15 @@
       "you": "You",
       "roles": {
         "owner": "Owner",
-        "moderator": "Moderator"
+        "moderator": "Admin"
+      },
+      "manage": {
+        "a11y": "Options for {{name}}",
+        "makeAdmin": "Make admin",
+        "removeAdmin": "Remove as admin",
+        "remove": "Remove from crew",
+        "removeTitle": "Remove {{name}} from {{crew}}?",
+        "removeBody": "They'll leave the crew and its chat. They can join again later."
       }
     },
     "about": "About",
@@ -773,7 +787,7 @@
       "renameSave": "Save name",
       "members": "On board",
       "owner": "Owner",
-      "moderator": "Moderator",
+      "moderator": "Admin",
       "pending": "Invited",
       "pendingMeta": "Hasn't answered yet",
       "cancelInvite": "Cancel invite",
@@ -1190,7 +1204,7 @@
     "handOverTitle": "Hand {{name}} to…",
     "handOverEmpty": "Nobody else is in this community yet. You can delete it instead.",
     "handOverConfirmTitle": "Hand {{name}} to {{person}}?",
-    "handOverConfirmBody": "They become the owner. You stay on as a moderator until your account is deleted.",
+    "handOverConfirmBody": "They become the owner. You stay on as an admin until your account is deleted.",
     "handOverConfirm": "Hand over",
     "deleteCommunity": "Delete community",
     "deleteCommunityTitle": "Delete {{name}}?",
