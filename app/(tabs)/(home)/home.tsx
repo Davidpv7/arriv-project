@@ -31,6 +31,7 @@ import { PostCard } from '@/features/feed/components/PostCard';
 import { asStampColor, communityCode, relativeTime } from '@/features/feed/format';
 import { useMilestones } from '@/features/journey/api';
 import { useNotifications, useUnreadNotificationCount } from '@/features/notifications/api';
+import { PushPrompt } from '@/features/notifications/components/PushPrompt';
 import { useMyProfile, type ProfileWithVisa } from '@/features/profile/api';
 import { boardingPass, initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
@@ -76,6 +77,7 @@ export default function Home() {
         <View style={styles.header}>
           <Greeting profile={profile} compact={wide} />
           {wide ? <QuickPost profile={profile} /> : <PassAndShortcuts profile={profile} />}
+          <PushPrompt />
           <View style={styles.tabs}>
             <SegmentedControl
               options={FEED_TABS.map((k) => ({ value: k, label: t(`feed.tabs.${k}`) }))}
