@@ -1,8 +1,14 @@
 import { COUNTRIES } from '../onboarding/countries';
 
 import { initials, monthYear } from './format';
-import { cityCode, dayCount, findCountry, searchCountries, todayIso } from './places';
-import { arrivalSchema, handleSchema, visaSchema } from './schemas';
+import { cityCode, dayCount, daysUntil, findCountry, searchCountries, todayIso } from './places';
+import {
+  arrivalOrPlannedSchema,
+  arrivalSchema,
+  handleSchema,
+  plannedArrivalSchema,
+  visaSchema,
+} from './schemas';
 
 describe('dayCount', () => {
   const today = new Date(2026, 10, 25); // 25 Nov 2026, local time
@@ -82,9 +88,46 @@ describe('profile schemas', () => {
   });
 
   it('allows an empty visa or a 3-digit subclass only', () => {
-    const base = { label: '', visibility: 'connections' as const };
+    const base = { label: '', status: 'granted' as const, visibility: 'connections' as const };
     expect(visaSchema.safeParse({ ...base, subclass: '' }).success).toBe(true);
     expect(visaSchema.safeParse({ ...base, subclass: '500' }).success).toBe(true);
     expect(visaSchema.safeParse({ ...base, subclass: '50' }).success).toBe(false);
+  });
+
+  it('knows where you are with a visa', () => {
+    const base = { label: '', subclass: '500', visibility: 'connections' as const };
+    for (const status of ['granted', 'applied', 'planning'] as const) {
+      expect(visaSchema.safeParse({ ...base, status }).success).toBe(true);
+    }
+    expect(visaSchema.safeParse({ ...base, status: 'expired' }).success).toBe(false);
+  });
+
+  it('takes a planned arrival after today and within 5 years', () => {
+    const inDays = (n: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() + n);
+      return todayIso(d);
+    };
+    expect(plannedArrivalSchema.safeParse(inDays(30)).success).toBe(true);
+    expect(plannedArrivalSchema.safeParse(todayIso()).success).toBe(false);
+    expect(plannedArrivalSchema.safeParse(inDays(-3)).success).toBe(false);
+    expect(plannedArrivalSchema.safeParse(inDays(366 * 6)).success).toBe(false);
+    // Edit profile takes either a landing day or a planned one
+    expect(arrivalOrPlannedSchema.safeParse('2025-03-14').success).toBe(true);
+    expect(arrivalOrPlannedSchema.safeParse(inDays(30)).success).toBe(true);
+    expect(arrivalOrPlannedSchema.safeParse(inDays(366 * 6)).success).toBe(false);
+  });
+});
+
+describe('daysUntil', () => {
+  const today = new Date(2026, 10, 25); // 25 Nov 2026, local time
+
+  it('counts down to a planned arrival, then hands over to dayCount', () => {
+    expect(daysUntil('2026-11-26', today)).toBe(1);
+    expect(daysUntil('2027-01-06', today)).toBe(42);
+    expect(daysUntil('2026-11-25', today)).toBeNull(); // arrival day: Day 1
+    expect(dayCount('2026-11-25', today)).toBe(1);
+    expect(daysUntil('2026-11-01', today)).toBeNull();
+    expect(daysUntil(null, today)).toBeNull();
   });
 });

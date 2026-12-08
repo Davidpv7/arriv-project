@@ -583,14 +583,14 @@ isOneToOne: false
                   ]
                 },"profile_visas": {
                   Row: {
-                    "updated_at": string,"user_id": string,"visa_label": string | null,"visa_subclass": string | null,"visibility": Database["public"]['Enums']["visibility"]
+                    "status": Database["public"]['Enums']["visa_status"] | null,"updated_at": string,"user_id": string,"visa_label": string | null,"visa_subclass": string | null,"visibility": Database["public"]['Enums']["visibility"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "updated_at"?: string,"user_id": string,"visa_label"?: string | null,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
+                    "status"?: Database["public"]['Enums']["visa_status"] | null,"updated_at"?: string,"user_id": string,"visa_label"?: string | null,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
                   }
                   Update: {
-                    "updated_at"?: string,"user_id"?: string,"visa_label"?: string | null,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
+                    "status"?: Database["public"]['Enums']["visa_status"] | null,"updated_at"?: string,"user_id"?: string,"visa_label"?: string | null,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
                   }
                   Relationships: [
                     {
@@ -814,7 +814,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "community_kind": "city"|"visa"|"language"|"culture"|"interest","connection_status": "pending"|"accepted","conversation_kind": "direct"|"group"|"community","folder_kind": "identity"|"visa"|"police"|"education"|"work"|"health"|"other","member_role": "owner"|"moderator"|"member","milestone_kind": "visa"|"arrival"|"education"|"work"|"home"|"pr"|"citizenship"|"other","milestone_status": "done"|"upcoming","post_audience": "everyone"|"connections","post_kind": "post"|"question"|"journey_update","report_status": "open"|"actioned"|"dismissed","report_target": "post"|"comment"|"message"|"profile"|"community","tier": "free"|"member"|"professional","user_role": "user"|"admin","visibility": "public"|"connections"|"private"
+            "community_kind": "city"|"visa"|"language"|"culture"|"interest","connection_status": "pending"|"accepted","conversation_kind": "direct"|"group"|"community","folder_kind": "identity"|"visa"|"police"|"education"|"work"|"health"|"other","member_role": "owner"|"moderator"|"member","milestone_kind": "visa"|"arrival"|"education"|"work"|"home"|"pr"|"citizenship"|"other","milestone_status": "done"|"upcoming","post_audience": "everyone"|"connections","post_kind": "post"|"question"|"journey_update","report_status": "open"|"actioned"|"dismissed","report_target": "post"|"comment"|"message"|"profile"|"community","tier": "free"|"member"|"professional","user_role": "user"|"admin","visa_status": "granted"|"applied"|"planning","visibility": "public"|"connections"|"private"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -934,7 +934,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "community_kind": ["city", "visa", "language", "culture", "interest"],"connection_status": ["pending", "accepted"],"conversation_kind": ["direct", "group", "community"],"folder_kind": ["identity", "visa", "police", "education", "work", "health", "other"],"member_role": ["owner", "moderator", "member"],"milestone_kind": ["visa", "arrival", "education", "work", "home", "pr", "citizenship", "other"],"milestone_status": ["done", "upcoming"],"post_audience": ["everyone", "connections"],"post_kind": ["post", "question", "journey_update"],"report_status": ["open", "actioned", "dismissed"],"report_target": ["post", "comment", "message", "profile", "community"],"tier": ["free", "member", "professional"],"user_role": ["user", "admin"],"visibility": ["public", "connections", "private"]
+            "community_kind": ["city", "visa", "language", "culture", "interest"],"connection_status": ["pending", "accepted"],"conversation_kind": ["direct", "group", "community"],"folder_kind": ["identity", "visa", "police", "education", "work", "health", "other"],"member_role": ["owner", "moderator", "member"],"milestone_kind": ["visa", "arrival", "education", "work", "home", "pr", "citizenship", "other"],"milestone_status": ["done", "upcoming"],"post_audience": ["everyone", "connections"],"post_kind": ["post", "question", "journey_update"],"report_status": ["open", "actioned", "dismissed"],"report_target": ["post", "comment", "message", "profile", "community"],"tier": ["free", "member", "professional"],"user_role": ["user", "admin"],"visa_status": ["granted", "applied", "planning"],"visibility": ["public", "connections", "private"]
           }
         }
 } as const

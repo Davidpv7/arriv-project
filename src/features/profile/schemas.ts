@@ -23,6 +23,34 @@ export const arrivalSchema = z
   .refine((v) => v >= '1950-01-01', 'profile.errors.date')
   .refine((v) => v <= todayIso(), 'profile.errors.dateFuture');
 
+/** How far ahead a planned arrival can be (people planning a move, applying offshore). */
+export const PLANNED_ARRIVAL_MAX_YEARS = 5;
+
+function yearsFromToday(years: number): string {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() + years);
+  return todayIso(d);
+}
+
+/** A planned arrival: after today, within a few years. */
+export const plannedArrivalSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'profile.errors.date')
+  .refine(isRealDate, 'profile.errors.date')
+  .refine((v) => v > todayIso(), 'profile.errors.datePast')
+  .refine((v) => v <= yearsFromToday(PLANNED_ARRIVAL_MAX_YEARS), 'profile.errors.dateTooFar');
+
+/** Edit profile: the day you landed, or the day you plan to. */
+export const arrivalOrPlannedSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'profile.errors.date')
+  .refine(isRealDate, 'profile.errors.date')
+  .refine((v) => v >= '1950-01-01', 'profile.errors.date')
+  .refine((v) => v <= yearsFromToday(PLANNED_ARRIVAL_MAX_YEARS), 'profile.errors.dateTooFar');
+
+export const visaStatusSchema = z.enum(['granted', 'applied', 'planning']);
+export type VisaStatus = z.infer<typeof visaStatusSchema>;
+
 export const visibilitySchema = z.enum(['public', 'connections', 'private']);
 
 export const visaSchema = z.object({
@@ -31,6 +59,7 @@ export const visaSchema = z.object({
     .trim()
     .regex(/^(\d{3})?$/, 'profile.errors.subclass'),
   label: z.string().trim().max(60, 'profile.errors.tooLong'),
+  status: visaStatusSchema,
   visibility: visibilitySchema,
 });
 
@@ -47,7 +76,7 @@ export const profileFormSchema = z.object({
     .regex(/^[A-Z]{2}$/, 'profile.errors.origin')
     .nullable(),
   city: z.string().trim().max(60, 'profile.errors.tooLong'),
-  arrivedOn: arrivalSchema.nullable(),
+  arrivedOn: arrivalOrPlannedSchema.nullable(),
   visa: visaSchema,
 });
 

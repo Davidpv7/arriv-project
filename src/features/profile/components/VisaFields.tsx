@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { ChoiceList, Input, Text, type ChoiceOption } from '@/components/ds';
+import { Chip, ChoiceList, Input, Text, type ChoiceOption } from '@/components/ds';
 import { space } from '@/theme/tokens';
 
-import type { Visibility } from '../schemas';
+import type { Visibility, VisaStatus } from '../schemas';
+
+const STAGES: VisaStatus[] = ['granted', 'applied', 'planning'];
 
 export function useVisibilityOptions(): ChoiceOption<Visibility>[] {
   const { t } = useTranslation();
@@ -33,16 +35,26 @@ export function useVisibilityOptions(): ChoiceOption<Visibility>[] {
 export type VisaFieldsProps = {
   subclass: string;
   label: string;
+  status: VisaStatus;
   visibility: Visibility;
-  onChange: (patch: { subclass?: string; label?: string; visibility?: Visibility }) => void;
+  onChange: (patch: {
+    subclass?: string;
+    label?: string;
+    status?: VisaStatus;
+    visibility?: Visibility;
+  }) => void;
   subclassError?: string;
   labelError?: string;
 };
 
-/** Visa subclass or free-text label, plus who can see it. Never asks for expiry. */
+/**
+ * Where you are with the visa (have it, applied, planning to apply), its subclass or a
+ * free-text label, plus who can see it. Never asks for expiry.
+ */
 export function VisaFields({
   subclass,
   label,
+  status,
   visibility,
   onChange,
   subclassError,
@@ -52,6 +64,21 @@ export function VisaFields({
   const options = useVisibilityOptions();
   return (
     <View style={styles.wrap}>
+      <View style={styles.visibility}>
+        <Text variant="label" color="muted">
+          {t('onboarding.visa.stage')}
+        </Text>
+        <View style={styles.chips} accessibilityRole="radiogroup">
+          {STAGES.map((s) => (
+            <Chip
+              key={s}
+              label={t(`onboarding.visa.stages.${s}`)}
+              selected={status === s}
+              onPress={() => onChange({ status: s })}
+            />
+          ))}
+        </View>
+      </View>
       <Input
         label={t('onboarding.visa.subclass')}
         value={subclass}
@@ -88,4 +115,5 @@ export function VisaFields({
 const styles = StyleSheet.create({
   wrap: { gap: space[4] },
   visibility: { gap: space[2] },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
 });

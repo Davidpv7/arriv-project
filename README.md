@@ -1,6 +1,6 @@
 # Arriv
 
-Mobile-first social network for people living in Australia on a visa. One Expo codebase for iOS, Android and web, on Supabase.
+Mobile-first social network for people living in Australia on a visa, or planning to move here. One Expo codebase for iOS, Android and web, on Supabase.
 
 - Product context: [docs/arriv-context.md](docs/arriv-context.md)
 - Build spec and phases: [docs/arriv-mvp-spec.md](docs/arriv-mvp-spec.md)

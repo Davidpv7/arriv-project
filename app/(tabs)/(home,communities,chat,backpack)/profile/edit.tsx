@@ -46,6 +46,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
       visa: {
         subclass: profile.visa?.visa_subclass ?? '',
         label: profile.visa?.visa_label ?? '',
+        status: profile.visa?.status ?? 'granted',
         visibility: profile.visa?.visibility ?? 'connections',
       },
     },
@@ -66,6 +67,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
         visa: {
           visa_subclass: v.visa.subclass || null,
           visa_label: v.visa.label || null,
+          status: v.visa.subclass || v.visa.label ? v.visa.status : null,
           visibility: v.visa.visibility,
         },
       },
@@ -167,6 +169,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
             render={({ field }) => (
               <DateField
                 label={t('profile.fields.arrived')}
+                hint={t('profile.fields.arrivedHint')}
                 value={field.value}
                 onChange={field.onChange}
                 parts={{ day: t('date.day'), month: t('date.month'), year: t('date.year') }}
@@ -181,6 +184,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
               <VisaFields
                 subclass={field.value.subclass}
                 label={field.value.label}
+                status={field.value.status}
                 visibility={field.value.visibility}
                 onChange={(patch) => field.onChange({ ...field.value, ...patch })}
                 subclassError={errorText(errors.visa?.subclass?.message)}

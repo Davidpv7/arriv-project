@@ -36,8 +36,8 @@ import {
   useRequestConnection,
   type ProfileWithVisa,
 } from '@/features/profile/api';
-import { initials, monthYear, visaText } from '@/features/profile/format';
-import { findCountry } from '@/features/profile/places';
+import { initials, monthYear, visaStage, visaText } from '@/features/profile/format';
+import { daysUntil, findCountry } from '@/features/profile/places';
 import { useBlockUser } from '@/features/safety/api';
 import { ReportDialog } from '@/features/safety/components/ReportDialog';
 import { avatarUrl } from '@/lib/storage';
@@ -105,7 +105,9 @@ export default function ProfileScreen() {
         }
         since={
           monthYear(p.arrived_on)
-            ? t('profile.since', { date: monthYear(p.arrived_on) })
+            ? t(daysUntil(p.arrived_on) ? 'profile.arriving' : 'profile.since', {
+                date: monthYear(p.arrived_on),
+              })
             : undefined
         }
         bio={p.bio}
@@ -278,10 +280,12 @@ function VisaRow({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean })
   const { t } = useTranslation();
   const text = visaText(profile.visa);
   const subclass = profile.visa?.visa_subclass;
-  const title = text
-    ? subclass
-      ? t('profile.visaSubclass', { subclass })
-      : text
+  const stage = visaStage(profile.visa);
+  const base = text ? (subclass ? t('profile.visaSubclass', { subclass }) : text) : null;
+  const title = base
+    ? stage
+      ? `${base} · ${t(`profile.visaStages.${stage}`)}`
+      : base
     : t('profile.visaHidden');
   const meta =
     isMe && profile.visa

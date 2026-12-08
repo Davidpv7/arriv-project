@@ -50,6 +50,19 @@ export function dayCount(arrivedOn: string | null | undefined, today = new Date(
   return days >= 1 ? days : null;
 }
 
+/**
+ * "Arriving in 42 days": days until a planned arrival (1 = tomorrow). Null on or after
+ * the day (dayCount takes over) or when unknown.
+ */
+export function daysUntil(arrivedOn: string | null | undefined, today = new Date()): number | null {
+  if (!arrivedOn) return null;
+  const [y, m, d] = arrivedOn.split('-').map(Number);
+  const start = Date.UTC(y, m - 1, d);
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const days = Math.round((start - now) / 86_400_000);
+  return days >= 1 ? days : null;
+}
+
 /** Today as YYYY-MM-DD in the device's time zone. */
 export function todayIso(today = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0');

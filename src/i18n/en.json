@@ -28,7 +28,10 @@
     "carrier": "Arriv · AU",
     "visa": "Visa",
     "day": "Day",
-    "stamps": "Stamps"
+    "stamps": "Stamps",
+    "landsIn": "Lands in",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
   },
   "board": {
     "label": "Communities board",
@@ -307,26 +310,42 @@
       "noResults": "No countries match."
     },
     "arrival": {
-      "title": "When did you land?",
-      "body": "The day you arrived in Australia to live. We use it to count your days here.",
+      "title": "Are you in Australia yet?",
+      "body": "Already here, or still planning the move? Arriv is for both.",
+      "here": "I'm here",
+      "notYet": "Not yet",
+      "landedLabel": "When did you land?",
+      "plannedLabel": "When do you plan to arrive?",
+      "unsure": "Not sure yet",
+      "plannedHint": "We'll count down to it, then count your days here. You can change it anytime.",
       "label": "Arrival date"
     },
     "visa": {
-      "title": "What visa are you on?",
-      "body": "Optional. It helps you find people on the same path. You choose who can see it.",
+      "title": "What's your visa?",
+      "body": "Optional. Whether you have it, applied for it or are planning to apply, it helps you find people on the same path. You choose who can see it.",
       "subclass": "Visa subclass",
       "subclassPlaceholder": "500",
       "subclassHint": "The 3-digit number, like 500 or 482.",
       "label": "Or describe it",
       "labelPlaceholder": "Student visa",
-      "visibility": "Who can see your visa?"
+      "visibility": "Who can see your visa?",
+      "bodyNotYet": "Optional. Applied offshore, or still planning? Add the visa you're aiming for to find people on the same path. You choose who can see it.",
+      "stage": "Where are you with it?",
+      "stages": {
+        "granted": "I have it",
+        "applied": "I've applied",
+        "planning": "Planning to apply"
+      }
     },
     "city": {
       "title": "Where are you based?",
       "body": "Pick your city. You can change it later.",
       "other": "Somewhere else",
       "otherLabel": "Your city or town",
-      "otherPlaceholder": "Wollongong"
+      "otherPlaceholder": "Wollongong",
+      "titleNotYet": "Where are you heading?",
+      "bodyNotYet": "The city you're planning to live in. Not sure yet is fine.",
+      "unsure": "Not sure yet"
     },
     "finish": "Print my boarding pass",
     "crews": {
@@ -411,7 +430,8 @@
       "bioHint": "Up to 300 characters.",
       "origin": "Home country",
       "city": "City",
-      "arrived": "Arrival date"
+      "arrived": "Arrival date",
+      "arrivedHint": "Not in Australia yet? Use the date you plan to arrive, or leave it empty."
     },
     "saved": "Saved",
     "errors": {
@@ -423,10 +443,17 @@
       "tooLong": "That's too long.",
       "nameRequired": "Enter your name.",
       "bioTooLong": "Use 300 characters or fewer.",
-      "origin": "Choose a country."
+      "origin": "Choose a country.",
+      "datePast": "Pick a date after today, or tap Not sure yet.",
+      "dateTooFar": "Pick a date within the next 5 years."
     },
     "crews": "Crews",
-    "seeJourney": "See {{name}}'s Journey"
+    "seeJourney": "See {{name}}'s Journey",
+    "arriving": "Arriving {{date}}",
+    "visaStages": {
+      "applied": "applied",
+      "planning": "planning to apply"
+    }
   },
   "connections": {
     "title": "Connections",
