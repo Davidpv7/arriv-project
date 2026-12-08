@@ -1,6 +1,6 @@
 # Arriv
 
-Mobile-first social network for people living in Australia on a visa: communities, chat, a private document "Backpack" and a milestone "Journey". Arriv connects people; it never gives immigration advice.
+Mobile-first social network for people living in Australia on a visa, or planning to move here: communities, chat, a private document "Backpack" and a milestone "Journey". Arriv connects people; it never gives immigration advice.
 
 ## Read first
 - `docs/arriv-context.md`: product context and decisions

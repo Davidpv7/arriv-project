@@ -4,7 +4,7 @@ import { useSession, useUserId } from '@/features/auth/session';
 import { supabase } from '@/lib/supabase';
 import type { Tables, TablesUpdate } from '@/types/database';
 
-import type { Visibility } from './schemas';
+import type { Visibility, VisaStatus } from './schemas';
 
 export type Profile = Tables<'profiles'>;
 export type ProfileVisa = Tables<'profile_visas'>;
@@ -102,6 +102,8 @@ type ProfileUpdate = Pick<
 type VisaUpdate = {
   visa_subclass: string | null;
   visa_label: string | null;
+  /** Have it, applied or planning; null when no visa is given. */
+  status: VisaStatus | null;
   visibility: Visibility;
 };
 

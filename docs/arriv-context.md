@@ -12,7 +12,7 @@
 
 ## 1. What Arriv is
 
-Arriv is a **mobile-first social network for people living in Australia on a visa**. It helps them meet other migrants, ask questions, share experiences, form communities, and keep their immigration documents in one place.
+Arriv is a **mobile-first social network for people living in Australia on a visa, or planning to move here** (widened 9 Dec 2026). It helps them meet other migrants, ask questions, share experiences, form communities, and keep their immigration documents in one place.
 
 **Arriv connects people. It does not give immigration advice.** Users share personal experience with each other. Registered migration agents and lawyers are on the platform so users can find and contact them (after v1).
 

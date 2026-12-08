@@ -268,7 +268,15 @@ function PassAndShortcuts({ profile }: { profile: ProfileWithVisa }) {
           to={{ code: pass.to, city: pass.toName }}
           fields={[
             { label: t('boardingPass.visa'), value: pass.visa ?? t('home.noVisa') },
-            { label: t('boardingPass.day'), value: pass.day ? String(pass.day) : t('home.noDay') },
+            pass.arrivingIn
+              ? {
+                  label: t('boardingPass.landsIn'),
+                  value: t('boardingPass.days', { count: pass.arrivingIn }),
+                }
+              : {
+                  label: t('boardingPass.day'),
+                  value: pass.day ? String(pass.day) : t('home.noDay'),
+                },
             {
               label: t('boardingPass.stamps'),
               value: stampCount == null ? '—' : String(stampCount),

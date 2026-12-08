@@ -1,5 +1,5 @@
 import type { ProfileWithVisa } from './api';
-import { cityCode, dayCount, findCountry } from './places';
+import { cityCode, dayCount, daysUntil, findCountry } from './places';
 
 /** "AC" from "Ana Costa". */
 export function initials(name: string): string {
@@ -25,6 +25,14 @@ export function visaText(visa: ProfileWithVisa['visa']): string | null {
   return visa.visa_subclass || visa.visa_label || null;
 }
 
+/**
+ * The visa's stage when it isn't held yet ("applied", "planning"); null when it's held or
+ * not said (everyone from before stages existed had their visa).
+ */
+export function visaStage(visa: ProfileWithVisa['visa']): 'applied' | 'planning' | null {
+  return visa?.status === 'applied' || visa?.status === 'planning' ? visa.status : null;
+}
+
 /** Everything the boarding pass needs from a profile. */
 export function boardingPass(profile: ProfileWithVisa) {
   return {
@@ -34,5 +42,6 @@ export function boardingPass(profile: ProfileWithVisa) {
     toName: profile.city ?? undefined,
     visa: visaText(profile.visa),
     day: dayCount(profile.arrived_on),
+    arrivingIn: daysUntil(profile.arrived_on),
   };
 }
