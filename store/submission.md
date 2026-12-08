@@ -137,15 +137,15 @@ Required for social apps (Publishing overview → Child safety standards).
 **Category:** Social Networking. Secondary: Lifestyle.
 
 **Keywords** (100 max; Apple already indexes the words in the name and subtitle, so they're not repeated):
-`migrant,expat,working holiday,student,backpacker,newcomer,immigrant,community,documents,journey,PR`
+`migrant,expat,working holiday,student,backpacker,newcomer,immigrant,moving,documents,journey,PR`
 
 **Promotional text** (170 max):
 
-> Meet people on the same visa path, ask questions and keep your documents safe in one private place. No ads, no tracking.
+> Moving to Australia, or already here? Meet people on the same visa path, ask questions and keep your documents safe in one private place. No ads, no tracking.
 
 **Description:**
 
-> Arriv is a community for people living in Australia on a visa. Meet people on the same visa path, ask questions, share what helped you, and keep your important documents in one private place.
+> Arriv is a community for people moving to Australia on a visa: whether you're planning the move, have applied from overseas, or already live here. Meet people on the same visa path, ask questions, share what helped you, and keep your important documents in one private place.
 >
 > COMMUNITIES
 > Join communities for your visa, your city, your language or your culture. Ask questions, share updates and help the people who arrive after you.
@@ -157,7 +157,7 @@ Required for social apps (Publishing overview → Child safety standards).
 > A private place for your passport, visa grant letter, police checks and other documents. Only you can open them. Sort them into folders, and send a copy to a chat only when you choose.
 >
 > JOURNEY
-> Collect a stamp for each milestone: landing, your visa grant, your first job, a new home, PR. Add what's coming up and get a reminder on the day. You decide which stamps appear on your profile.
+> Collect a stamp for each milestone: your visa grant, landing, your first job, a new home, PR. Not here yet? Your boarding pass counts down the days to your move. Add what's coming up and get a reminder on the day. You decide which stamps appear on your profile.
 >
 > VISA STATS
 > See how long other members waited for their visa. The figures come from members who chose to share their dates. They aren't official, and every application is different.
@@ -194,7 +194,7 @@ Required for social apps (Publishing overview → Child safety standards).
 **App name** (30 max): `Arriv: Visa Life in Australia`
 
 **Short description** (80 max):
-`Meet people on your visa path and keep your documents safe. No ads, no tracking.`
+`Moving to Australia or already here? Meet people on your visa path. No ads.`
 
 **Full description:** use the Apple description above. Google doesn't support bold, and the capitalised headings and bullets work as they are.
 
@@ -221,7 +221,7 @@ Required for social apps (Publishing overview → Child safety standards).
 
 Paste into App Store Connect → App Review Information → Notes. On Google Play, put the same login under App access.
 
-> Arriv is a community app for people living in Australia on a visa. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more.
+> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more.
 >
 > Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
 >
