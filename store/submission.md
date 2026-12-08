@@ -183,7 +183,7 @@ Required for social apps (Publishing overview → Child safety standards).
 
 **Copyright:** `2026 Jose David Perez Vazquez`
 
-**Availability:** Australia only (avoids the EU trader declaration).
+**Availability:** Australia, plus (9 Dec 2026): India, Nepal, Sri Lanka, Pakistan, Bangladesh, Philippines, Malaysia, Singapore, Thailand, Japan, South Korea, Hong Kong, Taiwan, Colombia, Brazil, Chile, Argentina, Mexico, Peru, United Kingdom, United States, Canada, New Zealand, South Africa. Not yet: EU/EEA (trader declaration), mainland China (ICP licence), Vietnam (local phone verification and licence for social networks), Indonesia (PSE registration), sanctioned countries. Set in App Store Connect → Pricing and Availability → Countries or Regions.
 
 **Price:** Free.
 
@@ -207,7 +207,7 @@ Required for social apps (Publishing overview → Child safety standards).
 
 **Privacy policy:** https://arrivsocial.com/privacy
 
-**Countries:** Australia.
+**Countries:** the same list as Apple. Not yet: EU/EEA (trader declaration), mainland China (ICP licence), Vietnam (local phone verification and licence for social networks), Indonesia (PSE registration), sanctioned countries. Set in Play Console → Production (and the closed-testing track) → Countries / regions.
 
 **Graphics to make:**
 

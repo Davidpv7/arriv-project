@@ -31,7 +31,7 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 - [x] Upload `screenshots/apple-6.3/` in order (1 → 6); the iPhone slot now asks for 1206×2622
 - [x] Add the reviewer login and notes (App Review Information); release set to manual
 - [x] Build 1.0.0 (3), from `main` after the legal fixes
-- [ ] Availability: Australia only. Price: free. **Revisit (9 Dec 2026):** people still planning the move are abroad and can only use the web app unless more countries are added (non-EU countries avoid the EU trader declaration).
+- [ ] Availability: Australia plus 24 countries where most visa holders come from (list and exclusions in [submission.md](submission.md), section 4), on both stores. Price: free.
 - [ ] Submit for review
 
 **Google Play (Play Console)**

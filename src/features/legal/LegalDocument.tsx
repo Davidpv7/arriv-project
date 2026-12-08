@@ -9,7 +9,7 @@ export type LegalDoc = 'privacy' | 'terms' | 'guidelines' | 'deleteAccount' | 'c
 type Section = { heading: string; body: string[] };
 
 /** When the documents last changed. Update with every edit to their text. */
-export const LEGAL_UPDATED = '5 December 2026';
+export const LEGAL_UPDATED = '9 December 2026';
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
