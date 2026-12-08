@@ -10,14 +10,19 @@ import {
   ConfirmDialog,
   Divider,
   Header,
+  ListRow,
   Screen,
   Text,
 } from '@/components/ds';
 import { useUserId } from '@/features/auth/session';
 import {
+  isCrewAdmin,
+  useBanFromCommunity,
   useCommunity,
+  useCommunityBans,
   useCrewMembers,
   useJoinCommunity,
+  useLiftBan,
   useMyMemberships,
   useRemoveMember,
   useSetCommunityRole,
@@ -25,6 +30,8 @@ import {
   type MemberRole,
 } from '@/features/communities/api';
 import { PersonRow } from '@/features/profile/components/PersonRow';
+import { initials } from '@/features/profile/format';
+import { avatarUrl } from '@/lib/storage';
 import { colors, space } from '@/theme/tokens';
 
 /** What I may do to another member: the owner manages admins; admins remove members. */
@@ -42,7 +49,8 @@ function manageActions(myRole: MemberRole | undefined, theirRole: MemberRole) {
 /**
  * Who's on board a crew, for its members: owner and admins first, then everyone by
  * when they joined, each with Connect. The owner and admins get a "more" menu per person
- * (make or remove admin, remove from the crew). Phone and desktop: a centred column.
+ * (make or remove admin, remove or ban from the crew) and, below, the banned list with
+ * Lift ban. Phone and desktop: a centred column.
  */
 export default function CrewMembers() {
   const { t } = useTranslation();
@@ -53,12 +61,16 @@ export default function CrewMembers() {
   const join = useJoinCommunity();
   const setRole = useSetCommunityRole();
   const remove = useRemoveMember();
+  const ban = useBanFromCommunity();
+  const liftBan = useLiftBan();
   const [managing, setManaging] = useState<CrewMember | null>(null);
   const [removing, setRemoving] = useState<CrewMember | null>(null);
+  const [banning, setBanning] = useState<CrewMember | null>(null);
   const crew = community.data;
   const myRole = crew ? memberships.data?.get(crew.id) : undefined;
   const isMember = !!myRole;
   const members = useCrewMembers(isMember ? crew?.id : undefined);
+  const bans = useCommunityBans(isCrewAdmin(myRole) ? crew?.id : undefined);
   const goBack = () => (router.canGoBack() ? router.back() : router.replace(`/community/${slug}`));
 
   const loading = community.isPending || memberships.isPending || (isMember && members.isPending);
@@ -120,7 +132,7 @@ export default function CrewMembers() {
               variant="secondary"
               onPress={() => router.push(`/community/${crew.slug}/invite`)}
             />
-            {(setRole.error || remove.error) && (
+            {(setRole.error || remove.error || ban.error || liftBan.error) && (
               <Text variant="meta" color="rust">
                 {t('common.error')}
               </Text>
@@ -157,6 +169,49 @@ export default function CrewMembers() {
                 );
               })}
             </Card>
+            {(bans.data?.length ?? 0) > 0 && (
+              <>
+                <Text variant="label" color="rust" accessibilityRole="header">
+                  {t('communities.bans.title')}
+                </Text>
+                <Text variant="meta" color="muted">
+                  {t('communities.bans.hint')}
+                </Text>
+                <Card flush>
+                  {(bans.data ?? []).map((b, i) => (
+                    <View key={b.user_id}>
+                      {i > 0 && <Divider />}
+                      <View style={styles.row}>
+                        <View style={styles.flex}>
+                          <ListRow
+                            title={b.profile.display_name}
+                            meta={`@${b.profile.handle}`}
+                            avatar={{
+                              initials: initials(b.profile.display_name),
+                              uri: avatarUrl(b.profile.avatar_path),
+                            }}
+                            right={<></>}
+                            onPress={() => router.push(`/profile/${b.profile.handle}`)}
+                          />
+                        </View>
+                        <Button
+                          label={t('communities.bans.lift')}
+                          variant="secondary"
+                          accessibilityLabel={t('communities.bans.liftA11y', {
+                            name: b.profile.display_name,
+                          })}
+                          loading={liftBan.isPending && liftBan.variables?.userId === b.user_id}
+                          disabled={liftBan.isPending}
+                          onPress={() =>
+                            liftBan.mutate({ communityId: crew.id, userId: b.user_id })
+                          }
+                        />
+                      </View>
+                    </View>
+                  ))}
+                </Card>
+              </>
+            )}
           </>
         )}
       </View>
@@ -178,6 +233,14 @@ export default function CrewMembers() {
                         destructive: true,
                         onPress: () => {
                           setRemoving(managing);
+                          setManaging(null);
+                        },
+                      },
+                      {
+                        label: t('communities.bans.action'),
+                        destructive: true,
+                        onPress: () => {
+                          setBanning(managing);
                           setManaging(null);
                         },
                       },
@@ -210,10 +273,38 @@ export default function CrewMembers() {
           )
         }
       />
+      <ConfirmDialog
+        visible={!!banning}
+        title={t('communities.bans.confirmTitle', {
+          name: banning?.profile.display_name ?? '',
+          crew: crew?.name ?? '',
+        })}
+        body={t('communities.bans.confirmBody')}
+        confirmLabel={t('communities.bans.action')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        loading={ban.isPending}
+        onCancel={() => setBanning(null)}
+        onConfirm={() =>
+          crew &&
+          banning &&
+          ban.mutate(
+            { communityId: crew.id, userId: banning.user_id },
+            { onSuccess: () => setBanning(null) },
+          )
+        }
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   stack: { gap: space[4] },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight: space[4],
+    backgroundColor: colors.card,
+  },
+  flex: { flex: 1 },
 });

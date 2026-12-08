@@ -23,9 +23,11 @@ describe('start-a-crew wizard rules', () => {
   });
 
   it('reset clears every answer', () => {
-    useNewCrew.getState().set({ name: 'Bike Crew', kind: 'interest', stampColor: 'sky' });
+    useNewCrew
+      .getState()
+      .set({ name: 'Bike Crew', kind: 'interest', stampColor: 'sky', isPrivate: true });
     useNewCrew.getState().reset();
     const s = useNewCrew.getState();
-    expect([s.name, s.kind, s.stampColor]).toEqual(['', 'city', 'tangerine']);
+    expect([s.name, s.kind, s.stampColor, s.isPrivate]).toEqual(['', 'city', 'tangerine', false]);
   });
 });

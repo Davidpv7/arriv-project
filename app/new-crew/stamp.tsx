@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Chip, Input, Notice, Text } from '@/components/ds';
+import { Card, Chip, Input, Notice, SwitchRow, Text } from '@/components/ds';
 import { useCreateCommunity } from '@/features/communities/api';
 import { CrewBoardPreview, CrewStamp } from '@/features/communities/components/CrewPreview';
 import {
@@ -26,7 +26,10 @@ import { space } from '@/theme/tokens';
 
 type CodeMode = 'letters' | 'flag';
 
-/** Last step: the stamp's code (letters or a flag) and colour, the board preview, create. */
+/**
+ * Last step: the stamp's code (letters or a flag) and colour, the board preview, public or
+ * private, create.
+ */
 export default function CrewStampStep() {
   const { t } = useTranslation();
   const crew = useNewCrew();
@@ -58,6 +61,7 @@ export default function CrewStampStep() {
         tags: [],
         stamp_color: crew.stampColor,
         stamp_code: crew.stampCode || null,
+        is_private: crew.isPrivate,
       },
       {
         onSuccess: (slug) => {
@@ -141,6 +145,16 @@ export default function CrewStampStep() {
         </View>
       </View>
       <CrewBoardPreview name={crew.name} city={crew.city} />
+      <View style={styles.group}>
+        <Card flush>
+          <SwitchRow
+            label={t('communities.private.switch')}
+            description={t('communities.private.switchHint')}
+            value={crew.isPrivate}
+            onValueChange={(isPrivate) => crew.set({ isPrivate })}
+          />
+        </Card>
+      </View>
       <Notice eyebrow={t('notice.customsEyebrow')} body={t('communities.create.note')} tone="sky" />
     </StepLayout>
   );
