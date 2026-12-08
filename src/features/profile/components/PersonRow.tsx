@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, ListRow } from '@/components/ds';
+import { Button, IconButton, ListRow } from '@/components/ds';
 import { avatarUrl } from '@/lib/storage';
 import { colors, space } from '@/theme/tokens';
 
@@ -20,10 +20,12 @@ export type PersonRowProps = {
   badge?: string;
   /** A sent request offers Cancel instead of a disabled "Requested". */
   allowCancel?: boolean;
+  /** A "more" button after the connect action (e.g. crew admin actions). */
+  more?: { accessibilityLabel: string; onPress: () => void };
 };
 
 /** A person with their next connection step beside them; the row opens their profile. */
-export function PersonRow({ person, badge, allowCancel }: PersonRowProps) {
+export function PersonRow({ person, badge, allowCancel, more }: PersonRowProps) {
   const action = useConnectAction(person.id, { allowCancel });
   const status = useConnectionStatusLabel(person.id);
   // A pending request says so on its own (it would be cut off after the handle on phones).
@@ -52,6 +54,15 @@ export function PersonRow({ person, badge, allowCancel }: PersonRowProps) {
           onPress={action.onPress}
         />
       )}
+      {more && (
+        <View style={styles.more}>
+          <IconButton
+            icon="more"
+            accessibilityLabel={more.accessibilityLabel}
+            onPress={more.onPress}
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -64,4 +75,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   flex: { flex: 1 },
+  more: { marginLeft: space[2] },
 });

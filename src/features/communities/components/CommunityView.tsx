@@ -109,11 +109,20 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const role = memberships.data?.get(community.id);
   const room = useCommunityConversationId(role ? community.id : undefined);
 
-  // Owners can't leave (they hand over first) and don't report their own crew.
+  // Owner and admins edit the crew. Owners can't leave (they hand over first) and don't
+  // report their own crew.
+  const editAction = {
+    label: t('communities.edit.action'),
+    onPress: () => {
+      setMenu(false);
+      router.push(`/community/${community.slug}/edit`);
+    },
+  };
   const menuActions =
     role === 'owner'
-      ? []
+      ? [editAction]
       : [
+          ...(role === 'moderator' ? [editAction] : []),
           ...(role
             ? [
                 {
@@ -171,9 +180,9 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             <Text variant="title" color="onNavy" accessibilityRole="header">
               {community.name}
             </Text>
-            {role === 'owner' && (
+            {(role === 'owner' || role === 'moderator') && (
               <Text variant="label" color="onNavyMuted">
-                {t('communities.owner')}
+                {role === 'owner' ? t('communities.owner') : t('communities.admin')}
               </Text>
             )}
           </View>
