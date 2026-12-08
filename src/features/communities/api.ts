@@ -389,3 +389,78 @@ export function useUpdateCommunity() {
     onSuccess: invalidate,
   });
 }
+
+// ---------------------------------------------------------------------------
+// Invites (decided 9 Dec 2026): members invite their connections; the invitee
+// accepts (joins) or declines. Inviting sends a notification.
+// ---------------------------------------------------------------------------
+
+/** Who has a pending invite to a crew (members can see them). */
+export function useCommunityInvites(communityId: string | undefined) {
+  return useQuery({
+    queryKey: ['communities', 'invites', communityId ?? ''],
+    enabled: !!communityId,
+    queryFn: async (): Promise<string[]> => {
+      const { data, error } = await supabase
+        .from('community_invites')
+        .select('invitee_id')
+        .eq('community_id', communityId ?? '');
+      if (error) throw error;
+      return data.map((i) => i.invitee_id);
+    },
+  });
+}
+
+export type MyCommunityInvite = {
+  inviter: Pick<Tables<'profiles'>, 'display_name' | 'handle'> | null;
+};
+
+/** My pending invite to a crew, if I have one (null otherwise). */
+export function useMyCommunityInvite(communityId: string | undefined) {
+  const me = useUserId();
+  return useQuery({
+    queryKey: ['communities', 'my-invite', communityId ?? '', me],
+    enabled: !!communityId,
+    queryFn: async (): Promise<MyCommunityInvite | null> => {
+      const { data, error } = await supabase
+        .from('community_invites')
+        .select('inviter:profiles!community_invites_invited_by_fkey(display_name, handle)')
+        .eq('community_id', communityId ?? '')
+        .eq('invitee_id', me)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+/** Invite some of my connections to a crew. Resolves to how many were invited. */
+export function useInviteToCommunity(communityId: string) {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async (userIds: string[]) => {
+      const { data, error } = await supabase.rpc('invite_to_community', {
+        p_community: communityId,
+        p_user_ids: userIds,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Accept (join the crew) or decline an invite. */
+export function useRespondToCommunityInvite() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async ({ communityId, accept }: { communityId: string; accept: boolean }) => {
+      const { error } = await supabase.rpc('respond_to_community_invite', {
+        p_community: communityId,
+        p_accept: accept,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}

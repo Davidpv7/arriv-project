@@ -91,7 +91,13 @@ export function useNotificationsRealtime() {
 
 export type PushSettings = Pick<
   Tables<'notification_settings'>,
-  'messages' | 'comments' | 'likes' | 'connections' | 'community_joins' | 'reminders'
+  | 'messages'
+  | 'comments'
+  | 'likes'
+  | 'connections'
+  | 'community_joins'
+  | 'community_invites'
+  | 'reminders'
 >;
 export const PUSH_KINDS: (keyof PushSettings)[] = [
   'messages',
@@ -99,6 +105,7 @@ export const PUSH_KINDS: (keyof PushSettings)[] = [
   'likes',
   'connections',
   'community_joins',
+  'community_invites',
   'reminders',
 ];
 const ALL_ON: PushSettings = {
@@ -107,6 +114,7 @@ const ALL_ON: PushSettings = {
   likes: true,
   connections: true,
   community_joins: true,
+  community_invites: true,
   reminders: true,
 };
 
@@ -118,7 +126,9 @@ export function usePushSettings() {
     queryFn: async (): Promise<PushSettings> => {
       const { data, error } = await supabase
         .from('notification_settings')
-        .select('messages, comments, likes, connections, community_joins, reminders')
+        .select(
+          'messages, comments, likes, connections, community_joins, community_invites, reminders',
+        )
         .maybeSingle();
       if (error) throw error;
       return data ?? ALL_ON;

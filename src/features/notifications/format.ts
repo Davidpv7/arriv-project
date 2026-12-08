@@ -9,6 +9,7 @@ export type NotificationType =
   | 'connection_request'
   | 'connection_accepted'
   | 'community_join'
+  | 'community_invite'
   | 'milestone_reminder'
   | 'message';
 
@@ -20,6 +21,7 @@ export const LIST_TYPES: NotificationType[] = [
   'connection_request',
   'connection_accepted',
   'community_join',
+  'community_invite',
   'milestone_reminder',
 ];
 
@@ -44,6 +46,7 @@ export function destination(n: {
     case 'connection_accepted':
       return n.actor ? { kind: 'href', href: `/profile/${n.actor.handle}` } : null;
     case 'community_join':
+    case 'community_invite':
       return n.entity_id ? { kind: 'community', id: n.entity_id } : null;
     case 'milestone_reminder':
       return n.entity_id ? { kind: 'href', href: `/journey/${n.entity_id}` } : null;

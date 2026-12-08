@@ -493,6 +493,20 @@
       "title": "Edit crew",
       "nameHint": "3–40 characters. The crew's link stays the same."
     },
+    "invite": {
+      "action": "Invite people",
+      "title": "Invite people",
+      "hint": "Pick connections to invite. They get a notification and can accept or decline.",
+      "send": "Send invites",
+      "selected_one": "{{count}} picked",
+      "selected_other": "{{count}} picked",
+      "sent_one": "Invite sent.",
+      "sent_other": "{{count}} invites sent.",
+      "none": "Everyone you picked is already on board or invited.",
+      "youreInvited": "{{name}} invited you to this crew.",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
     "members": {
       "open": "Who's on board",
       "eyebrow": "On board",
@@ -1135,7 +1149,7 @@
     "open": "Notifications",
     "openUnread_one": "Notifications, {{count}} unread",
     "openUnread_other": "Notifications, {{count}} unread",
-    "empty": "Nothing new yet. Comments, likes, connection requests and Journey reminders show up here.",
+    "empty": "Nothing new yet. Comments, likes, connection requests, crew invites and Journey reminders show up here.",
     "someone": "Someone",
     "gone": "This is no longer available.",
     "settingsLink": "Push settings",
@@ -1146,6 +1160,7 @@
       "connection_request": "{{name}} wants to connect",
       "connection_accepted": "{{name}} accepted your connection request",
       "community_join": "{{name}} joined {{community}}",
+      "community_invite": "{{name}} invited you to {{community}}",
       "milestone_reminder": "Reminder: {{title}}"
     },
     "unreadA11y": "unread",
@@ -1175,6 +1190,10 @@
         "community_joins": {
           "label": "New crew members",
           "hint": "When someone joins a crew you own."
+        },
+        "community_invites": {
+          "label": "Crew invites",
+          "hint": "When a connection invites you to a crew."
         },
         "reminders": {
           "label": "Journey reminders",
