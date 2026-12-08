@@ -154,6 +154,7 @@ export type NewCommunity = Pick<
   | 'tags'
   | 'stamp_color'
   | 'stamp_code'
+  | 'is_private'
 >;
 
 /** Anyone can create a community (decided 25 Nov 2026); the creator becomes owner. */
@@ -561,6 +562,88 @@ export function useRespondToJoinRequest() {
         p_accept: input.accept,
       });
       if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Bans (decided 9 Dec 2026): removed and kept out (no join, request or invite) until
+// an admin lifts the ban. Admins ban members; the owner also bans admins.
+// ---------------------------------------------------------------------------
+
+/** Remove someone and keep them out. */
+export function useBanFromCommunity() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async ({ communityId, userId }: { communityId: string; userId: string }) => {
+      const { error } = await supabase.rpc('ban_from_community', {
+        p_community: communityId,
+        p_user: userId,
+      });
+      if (error) throw error;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export type CrewBan = {
+  user_id: string;
+  profile: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path' | 'city'>;
+};
+
+/** A crew's banned list (owner and admins; empty for everyone else). */
+export function useCommunityBans(communityId: string | undefined) {
+  return useQuery({
+    queryKey: ['communities', 'bans', communityId ?? ''],
+    enabled: !!communityId,
+    queryFn: async (): Promise<CrewBan[]> => {
+      const { data, error } = await supabase
+        .from('community_bans')
+        .select(
+          'user_id, profile:profiles!community_bans_user_id_fkey(id, handle, display_name, avatar_path, city)',
+        )
+        .eq('community_id', communityId ?? '')
+        .order('created_at', { ascending: false })
+        .limit(200);
+      if (error) throw error;
+      return data.flatMap((b) => (b.profile ? [{ ...b, profile: b.profile }] : []));
+    },
+  });
+}
+
+/** Whether I'm banned from a crew. */
+export function useMyBan(communityId: string | undefined) {
+  const me = useUserId();
+  return useQuery({
+    queryKey: ['communities', 'my-ban', communityId ?? '', me],
+    enabled: !!communityId,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('community_bans')
+        .select('created_at')
+        .eq('community_id', communityId ?? '')
+        .eq('user_id', me)
+        .maybeSingle();
+      if (error) throw error;
+      return !!data;
+    },
+  });
+}
+
+/** Owner or admin: lift a ban (they can join again). */
+export function useLiftBan() {
+  const invalidate = useInvalidateCommunities();
+  return useMutation({
+    mutationFn: async ({ communityId, userId }: { communityId: string; userId: string }) => {
+      const { data, error } = await supabase
+        .from('community_bans')
+        .delete()
+        .eq('community_id', communityId)
+        .eq('user_id', userId)
+        .select('user_id');
+      if (error) throw error;
+      if (data.length === 0) throw new Error('Ban not lifted');
     },
     onSuccess: invalidate,
   });

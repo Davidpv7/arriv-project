@@ -121,6 +121,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_bans": {
+                  Row: {
+                    "banned_by": string | null,"community_id": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "banned_by"?: string | null,"community_id": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "banned_by"?: string | null,"community_id"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_bans_banned_by_fkey"
+      columns: ["banned_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_bans_community_id_fkey"
+      columns: ["community_id"]
+isOneToOne: false
+      referencedRelation: "communities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_bans_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_invites": {
                   Row: {
                     "community_id": string,"created_at": string,"invited_by": string | null,"invitee_id": string
@@ -645,6 +677,9 @@ isOneToOne: false
 { Args: { "p_user": string }; Returns: {
               "bucket_id": string,"name": string
             }[]
+                           },
+"ban_from_community":
+{ Args: { "p_community": string,"p_user": string }; Returns: undefined
                            },
 "connection_count":
 { Args: { "p_user": string }; Returns: number

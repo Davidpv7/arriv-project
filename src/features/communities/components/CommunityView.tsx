@@ -22,6 +22,7 @@ import {
   useJoinCommunity,
   useJoinRequests,
   useLeaveCommunity,
+  useMyBan,
   useMyCommunityInvite,
   useMyJoinRequest,
   useMyMemberships,
@@ -122,6 +123,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const myInvite = useMyCommunityInvite(memberships.isSuccess && !role ? community.id : undefined);
   const respond = useRespondToCommunityInvite();
   const outsider = memberships.isSuccess && !role;
+  const myBan = useMyBan(outsider ? community.id : undefined);
   const myRequest = useMyJoinRequest(outsider && community.is_private ? community.id : undefined);
   const requestToJoin = useRequestToJoin();
   const withdraw = useWithdrawJoinRequest();
@@ -276,6 +278,15 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
                 onPress={() => router.push(`/community/${community.slug}/requests`)}
               />
             )}
+          </View>
+        ) : myBan.data ? (
+          <View style={styles.actions}>
+            <Text variant="body" color="onNavy">
+              {t('communities.bans.youreBanned')}
+            </Text>
+            <Text variant="label" color="onNavyMuted">
+              {t('communities.onBoard', { count: community.member_count })}
+            </Text>
           </View>
         ) : myInvite.data ? (
           <View style={styles.actions}>

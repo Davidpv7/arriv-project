@@ -18,6 +18,8 @@ type NewCrewState = {
   stampColor: StampColor;
   /** Chosen stamp code: up to 3 capitals/digits or a flag. Empty = worked out automatically. */
   stampCode: string;
+  /** Private: findable, but posts, members and chat are for members; people ask to join. */
+  isPrivate: boolean;
   set: (patch: Partial<Omit<NewCrewState, 'set' | 'reset'>>) => void;
   reset: () => void;
 };
@@ -31,6 +33,7 @@ const initial = {
   description: '',
   stampColor: 'tangerine' as StampColor,
   stampCode: '',
+  isPrivate: false,
 };
 
 export const useNewCrew = create<NewCrewState>((set) => ({

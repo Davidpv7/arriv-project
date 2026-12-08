@@ -531,6 +531,16 @@
       "approveA11y": "Approve {{name}}",
       "declineA11y": "Decline {{name}}"
     },
+    "bans": {
+      "action": "Ban from crew",
+      "confirmTitle": "Ban {{name}} from {{crew}}?",
+      "confirmBody": "They'll leave the crew and its chat, and can't join, ask to join or be invited again until an admin lifts the ban.",
+      "title": "Banned",
+      "hint": "Banned people can't join, ask to join or be invited.",
+      "lift": "Lift ban",
+      "liftA11y": "Lift the ban on {{name}}",
+      "youreBanned": "You can't join this crew."
+    },
     "members": {
       "open": "Who's on board",
       "eyebrow": "On board",
@@ -549,7 +559,7 @@
         "removeAdmin": "Remove as admin",
         "remove": "Remove from crew",
         "removeTitle": "Remove {{name}} from {{crew}}?",
-        "removeBody": "They'll leave the crew and its chat. They can join again later."
+        "removeBody": "They'll leave the crew and its chat. They can join again later; to keep them out, ban them instead."
       }
     },
     "about": "About",
