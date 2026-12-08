@@ -153,6 +153,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_join_requests": {
+                  Row: {
+                    "community_id": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "community_id": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "community_id"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_join_requests_community_id_fkey"
+      columns: ["community_id"]
+isOneToOne: false
+      referencedRelation: "communities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_join_requests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_members": {
                   Row: {
                     "community_id": string,"joined_at": string,"role": Database["public"]['Enums']["member_role"],"user_id": string
@@ -717,6 +743,9 @@ isOneToOne: false
                            },
 "respond_to_group_invite":
 { Args: { "p_accept": boolean,"p_conversation": string }; Returns: undefined
+                           },
+"respond_to_join_request":
+{ Args: { "p_accept": boolean,"p_community": string,"p_user": string }; Returns: undefined
                            },
 "set_community_role":
 { Args: { "p_community": string,"p_role": Database["public"]['Enums']["member_role"],"p_user": string }; Returns: undefined

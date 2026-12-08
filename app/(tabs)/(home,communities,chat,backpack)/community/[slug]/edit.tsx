@@ -5,7 +5,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 
-import { Button, Chip, Header, Input, Screen, Text } from '@/components/ds';
+import { Button, Card, Chip, Header, Input, Screen, SwitchRow, Text } from '@/components/ds';
 import {
   isCrewAdmin,
   useCommunity,
@@ -79,6 +79,7 @@ function EditCrewForm({ crew }: { crew: Community }) {
       city: crew.city ?? '',
       stampCode: crew.stamp_code ?? '',
       stampColor: asStampColor(crew.stamp_color),
+      isPrivate: crew.is_private,
     },
   });
   const errors = formState.errors;
@@ -107,6 +108,7 @@ function EditCrewForm({ crew }: { crew: Community }) {
         city: v.city || null,
         stamp_code: v.stampCode || null,
         stamp_color: v.stampColor,
+        is_private: v.isPrivate,
       },
       { onSuccess: () => goBack(crew.slug) },
     ),
@@ -241,6 +243,21 @@ function EditCrewForm({ crew }: { crew: Community }) {
               ))}
             </View>
           </View>
+
+          <Controller
+            control={control}
+            name="isPrivate"
+            render={({ field }) => (
+              <Card flush>
+                <SwitchRow
+                  label={t('communities.private.switch')}
+                  description={t('communities.private.switchHint')}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                />
+              </Card>
+            )}
+          />
 
           {update.error ? (
             <Text variant="meta" color="rust" accessibilityLiveRegion="polite">

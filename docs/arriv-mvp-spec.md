@@ -126,7 +126,7 @@ Conventions: `snake_case`; `id uuid primary key default gen_random_uuid()` unles
 | visa_subclass | text null | for visa crews |
 | tags | text[] | |
 | stamp_color | text | design token name (`tangerine`, `sky`, …) |
-| is_private | boolean | default false (v1 UI: public only) |
+| is_private | boolean | default false. Private (9 Dec 2026): findable, but posts, members and chat are for members; people ask to join (`community_join_requests`) or are invited |
 | member_count | int | maintained by trigger |
 | created_by | uuid → profiles | null once the creator's account is deleted. Who is in charge is the `owner` member, not `created_by` |
 | created_at | timestamptz | |

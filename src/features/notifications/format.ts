@@ -10,6 +10,8 @@ export type NotificationType =
   | 'connection_accepted'
   | 'community_join'
   | 'community_invite'
+  | 'community_join_request'
+  | 'community_request_accepted'
   | 'milestone_reminder'
   | 'message';
 
@@ -22,13 +24,15 @@ export const LIST_TYPES: NotificationType[] = [
   'connection_accepted',
   'community_join',
   'community_invite',
+  'community_join_request',
+  'community_request_accepted',
   'milestone_reminder',
 ];
 
 export type Destination =
   | { kind: 'href'; href: Href }
   /** Communities are opened by slug, which the app looks up from the id. */
-  | { kind: 'community'; id: string }
+  | { kind: 'community'; id: string; page?: 'requests' }
   | null;
 
 export function destination(n: {
@@ -47,7 +51,10 @@ export function destination(n: {
       return n.actor ? { kind: 'href', href: `/profile/${n.actor.handle}` } : null;
     case 'community_join':
     case 'community_invite':
+    case 'community_request_accepted':
       return n.entity_id ? { kind: 'community', id: n.entity_id } : null;
+    case 'community_join_request':
+      return n.entity_id ? { kind: 'community', id: n.entity_id, page: 'requests' } : null;
     case 'milestone_reminder':
       return n.entity_id ? { kind: 'href', href: `/journey/${n.entity_id}` } : null;
     default:

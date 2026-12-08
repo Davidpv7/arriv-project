@@ -36,7 +36,8 @@
     "gate": "Gate",
     "status": "Status",
     "joined": "Joined",
-    "boardAction": "Board"
+    "boardAction": "Board",
+    "private": "Private"
   },
   "postcard": {
     "likes_one": "{{count}}",
@@ -506,6 +507,29 @@
       "youreInvited": "{{name}} invited you to this crew.",
       "accept": "Accept",
       "decline": "Decline"
+    },
+    "private": {
+      "label": "Private",
+      "switch": "Private crew",
+      "switchHint": "Anyone can find it, but only members see its posts, members and chat. People ask to join and you or an admin approve.",
+      "about": "This crew is private. Ask to join and an admin will let you know.",
+      "request": "Request to join",
+      "requested": "Request sent. You'll get a notification when an admin lets you in.",
+      "withdraw": "Withdraw request",
+      "postsLocked": "Postcards in this crew are for members.",
+      "membersLocked": "This crew is private. Ask to join from the crew page to see who's on board.",
+      "leaveBody": "You'll leave the crew and its chat. It's private, so you'd need to ask again to come back."
+    },
+    "requests": {
+      "open_one": "Join requests ({{count}})",
+      "open_other": "Join requests ({{count}})",
+      "title": "Join requests",
+      "empty": "No one is waiting to join.",
+      "publicNote": "This crew is public now, so people can join without asking.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "approveA11y": "Approve {{name}}",
+      "declineA11y": "Decline {{name}}"
     },
     "members": {
       "open": "Who's on board",
@@ -1161,6 +1185,8 @@
       "connection_accepted": "{{name}} accepted your connection request",
       "community_join": "{{name}} joined {{community}}",
       "community_invite": "{{name}} invited you to {{community}}",
+      "community_join_request": "{{name}} asked to join {{community}}",
+      "community_request_accepted": "You're in! {{community}} accepted your request",
       "milestone_reminder": "Reminder: {{title}}"
     },
     "unreadA11y": "unread",
@@ -1189,11 +1215,11 @@
         },
         "community_joins": {
           "label": "New crew members",
-          "hint": "When someone joins a crew you own."
+          "hint": "When someone joins or asks to join a crew you run."
         },
         "community_invites": {
           "label": "Crew invites",
-          "hint": "When a connection invites you to a crew."
+          "hint": "When a connection invites you to a crew, or a private crew lets you in."
         },
         "reminders": {
           "label": "Journey reminders",
