@@ -121,6 +121,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"community_invites": {
+                  Row: {
+                    "community_id": string,"created_at": string,"invited_by": string | null,"invitee_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "community_id": string,"created_at"?: string,"invited_by"?: string | null,"invitee_id": string
+                  }
+                  Update: {
+                    "community_id"?: string,"created_at"?: string,"invited_by"?: string | null,"invitee_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_invites_community_id_fkey"
+      columns: ["community_id"]
+isOneToOne: false
+      referencedRelation: "communities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_invites_invited_by_fkey"
+      columns: ["invited_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_invites_invitee_id_fkey"
+      columns: ["invitee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"community_members": {
                   Row: {
                     "community_id": string,"joined_at": string,"role": Database["public"]['Enums']["member_role"],"user_id": string
@@ -369,14 +401,14 @@ isOneToOne: false
                   ]
                 },"notification_settings": {
                   Row: {
-                    "comments": boolean,"community_joins": boolean,"connections": boolean,"likes": boolean,"messages": boolean,"reminders": boolean,"updated_at": string,"user_id": string
+                    "comments": boolean,"community_invites": boolean,"community_joins": boolean,"connections": boolean,"likes": boolean,"messages": boolean,"reminders": boolean,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "comments"?: boolean,"community_joins"?: boolean,"connections"?: boolean,"likes"?: boolean,"messages"?: boolean,"reminders"?: boolean,"updated_at"?: string,"user_id": string
+                    "comments"?: boolean,"community_invites"?: boolean,"community_joins"?: boolean,"connections"?: boolean,"likes"?: boolean,"messages"?: boolean,"reminders"?: boolean,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "comments"?: boolean,"community_joins"?: boolean,"connections"?: boolean,"likes"?: boolean,"messages"?: boolean,"reminders"?: boolean,"updated_at"?: string,"user_id"?: string
+                    "comments"?: boolean,"community_invites"?: boolean,"community_joins"?: boolean,"connections"?: boolean,"likes"?: boolean,"messages"?: boolean,"reminders"?: boolean,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -663,6 +695,9 @@ isOneToOne: false
 "get_visa_stats":
 { Args: { "p_subclass": string }; Returns: Json
                            },
+"invite_to_community":
+{ Args: { "p_community": string,"p_user_ids": (string)[] }; Returns: number
+                           },
 "invite_to_group":
 { Args: { "p_conversation": string,"p_user_ids": (string)[] }; Returns: number
                            },
@@ -676,6 +711,9 @@ isOneToOne: false
                            },
 "resolve_report":
 { Args: { "p_remove": boolean,"p_report": string }; Returns: undefined
+                           },
+"respond_to_community_invite":
+{ Args: { "p_accept": boolean,"p_community": string }; Returns: undefined
                            },
 "respond_to_group_invite":
 { Args: { "p_accept": boolean,"p_conversation": string }; Returns: undefined

@@ -90,8 +90,8 @@ function NotificationRow({ notification: n }: { notification: AppNotification })
   const { t } = useTranslation();
   const name = n.actor?.display_name ?? t('notifications.someone');
   const text =
-    n.type === 'community_join'
-      ? t('notifications.types.community_join', { name, community: n.preview ?? '' })
+    n.type === 'community_join' || n.type === 'community_invite'
+      ? t(`notifications.types.${n.type}`, { name, community: n.preview ?? '' })
       : n.type === 'milestone_reminder'
         ? t('notifications.types.milestone_reminder', { title: n.preview ?? '' })
         : t(`notifications.types.${n.type as 'comment'}`, { name });

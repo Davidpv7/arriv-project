@@ -108,6 +108,12 @@ export default function CrewMembers() {
             <Text variant="meta" color="muted">
               {t('communities.members.hint', { count: members.data?.length ?? 0 })}
             </Text>
+            <Button
+              label={t('communities.invite.action')}
+              icon="plus"
+              variant="secondary"
+              onPress={() => router.push(`/community/${crew.slug}/invite`)}
+            />
             {(setRole.error || remove.error) && (
               <Text variant="meta" color="rust">
                 {t('common.error')}

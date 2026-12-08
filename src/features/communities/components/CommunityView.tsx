@@ -20,7 +20,9 @@ import {
   useCommunity,
   useJoinCommunity,
   useLeaveCommunity,
+  useMyCommunityInvite,
   useMyMemberships,
+  useRespondToCommunityInvite,
   type Community,
 } from '@/features/communities/api';
 import { useCommunityConversationId } from '@/features/chat/api';
@@ -108,9 +110,18 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const [reporting, setReporting] = useState(false);
   const role = memberships.data?.get(community.id);
   const room = useCommunityConversationId(role ? community.id : undefined);
+  const myInvite = useMyCommunityInvite(memberships.isSuccess && !role ? community.id : undefined);
+  const respond = useRespondToCommunityInvite();
 
-  // Owner and admins edit the crew. Owners can't leave (they hand over first) and don't
-  // report their own crew.
+  // Any member invites. Owner and admins edit the crew. Owners can't leave (they hand
+  // over first) and don't report their own crew.
+  const inviteAction = {
+    label: t('communities.invite.action'),
+    onPress: () => {
+      setMenu(false);
+      router.push(`/community/${community.slug}/invite`);
+    },
+  };
   const editAction = {
     label: t('communities.edit.action'),
     onPress: () => {
@@ -120,8 +131,9 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   };
   const menuActions =
     role === 'owner'
-      ? [editAction]
+      ? [inviteAction, editAction]
       : [
+          ...(role ? [inviteAction] : []),
           ...(role === 'moderator' ? [editAction] : []),
           ...(role
             ? [
@@ -234,6 +246,36 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
               )}
             </View>
           </View>
+        ) : myInvite.data ? (
+          <View style={styles.actions}>
+            <Text variant="body" color="onNavy">
+              {t('communities.invite.youreInvited', {
+                name: myInvite.data.inviter?.display_name ?? t('notifications.someone'),
+              })}
+            </Text>
+            <Text variant="label" color="onNavyMuted">
+              {t('communities.onBoard', { count: community.member_count })}
+            </Text>
+            <View style={styles.pair}>
+              <View style={styles.flex}>
+                <Button
+                  label={t('communities.invite.decline')}
+                  variant="onNavy"
+                  fullWidth
+                  disabled={respond.isPending}
+                  onPress={() => respond.mutate({ communityId: community.id, accept: false })}
+                />
+              </View>
+              <View style={styles.flex}>
+                <Button
+                  label={t('communities.invite.accept')}
+                  fullWidth
+                  loading={respond.isPending}
+                  onPress={() => respond.mutate({ communityId: community.id, accept: true })}
+                />
+              </View>
+            </View>
+          </View>
         ) : (
           <View style={styles.actions}>
             <Text variant="label" color="onNavyMuted">
@@ -247,7 +289,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             />
           </View>
         )}
-        {(join.error || leave.error) && (
+        {(join.error || leave.error || respond.error) && (
           <Text variant="meta" color="sunshine">
             {t('common.error')}
           </Text>
