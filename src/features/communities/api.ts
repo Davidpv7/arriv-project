@@ -7,7 +7,7 @@ import type { Tables, TablesInsert } from '@/types/database';
 export type Community = Tables<'communities'>;
 export type MemberRole = Tables<'community_members'>['role'];
 
-export type CommunityFilter = 'all' | 'near' | 'visa' | 'joined';
+export type CommunityFilter = 'all' | 'near' | 'mine' | 'joined';
 
 export const communityKeys = {
   all: ['communities'] as const,
@@ -34,18 +34,18 @@ export function useMyMemberships() {
   });
 }
 
-/** Departures board: search by name, filter by my city / visa / joined. */
+/** Departures board: search by name, filter by my city / crews I run (owner or admin) / joined. */
 export function useCommunities(
   search: string,
   filter: CommunityFilter,
-  context: { city: string | null; visa: string | null; joinedIds: string[] },
+  context: { city: string | null; ownedIds: string[]; joinedIds: string[] },
 ) {
   const me = useUserId();
   return useQuery({
     queryKey: [
       ...communityKeys.list(search, filter, me),
       context.city,
-      context.visa,
+      context.ownedIds.length,
       context.joinedIds.length,
     ],
     queryFn: async (): Promise<Community[]> => {
@@ -62,9 +62,9 @@ export function useCommunities(
           ? query.or(`city.ilike.${context.city},city.is.null`)
           : query.is('city', null);
       }
-      if (filter === 'visa') {
-        if (!context.visa) return [];
-        query = query.eq('visa_subclass', context.visa);
+      if (filter === 'mine') {
+        if (context.ownedIds.length === 0) return [];
+        query = query.in('id', context.ownedIds);
       }
       if (filter === 'joined') {
         if (context.joinedIds.length === 0) return [];

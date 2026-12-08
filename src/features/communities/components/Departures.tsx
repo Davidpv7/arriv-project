@@ -20,7 +20,7 @@ import { useMyProfile } from '@/features/profile/api';
 import { useTabReselect } from '@/lib/useTabReselect';
 import { colors, space } from '@/theme/tokens';
 
-const FILTERS: CommunityFilter[] = ['all', 'near', 'visa', 'joined'];
+const FILTERS: CommunityFilter[] = ['all', 'near', 'mine', 'joined'];
 
 type Props = {
   /** Opens a crew: push on phones, show beside the board on desktop. */
@@ -38,9 +38,13 @@ export function Departures({ onOpen, selectedSlug }: Props) {
   const profile = useMyProfile();
   const memberships = useMyMemberships();
   const joinedIds = [...(memberships.data?.keys() ?? [])];
+  // "My crews": the ones I own or am an admin of.
+  const ownedIds = [...(memberships.data?.entries() ?? [])]
+    .filter(([, role]) => role === 'owner' || role === 'moderator')
+    .map(([id]) => id);
   const list = useCommunities(search, filter, {
     city: profile.data?.city ?? null,
-    visa: profile.data?.visa?.visa_subclass ?? null,
+    ownedIds,
     joinedIds,
   });
   const top = useTabReselect<ScrollViewInstance>(() => {
@@ -102,8 +106,8 @@ export function Departures({ onOpen, selectedSlug }: Props) {
         ) : list.data.length === 0 ? (
           <Card>
             <Text variant="body" color="muted">
-              {filter === 'visa' && !profile.data?.visa?.visa_subclass
-                ? t('communities.emptyVisa')
+              {filter === 'mine' && ownedIds.length === 0
+                ? t('communities.emptyMine')
                 : t('communities.empty')}
             </Text>
           </Card>

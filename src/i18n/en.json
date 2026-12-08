@@ -471,12 +471,12 @@
     "filters": {
       "all": "All",
       "near": "Near me",
-      "visa": "My visa",
+      "mine": "My crews",
       "joined": "Joined"
     },
     "boardLabel": "Communities departures board",
     "empty": "No crews match. Why not start one?",
-    "emptyVisa": "Add your visa subclass to your profile to see visa crews.",
+    "emptyMine": "You don't run any crews yet. Start one with New crew, or ask an owner to make you an admin.",
     "gate": "Gate {{code}}",
     "onBoard_one": "{{count}} on board",
     "onBoard_other": "{{count}} on board",
