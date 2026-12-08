@@ -26,6 +26,7 @@
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
+    "expo-updates": "~58.0.23",
     "expo-web-browser": "~58.1.0",
     "i18next": "^27.2.4",
     "react": "19.3.0",
@@ -77,7 +78,8 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > src/types/database.ts",
     "store:capture": "node store/screenshot-tools/capture.js",
-    "store:frame": "node store/screenshot-tools/frame.js"
+    "store:frame": "node store/screenshot-tools/frame.js",
+    "update:production": "bash scripts/ota-update.sh"
   },
   "private": true,
   "jest": {

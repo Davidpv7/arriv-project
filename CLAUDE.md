@@ -18,6 +18,7 @@ Expo (React Native) + Expo Router, TypeScript strict · Supabase (Postgres, Auth
 - `npx supabase db reset`: rebuild local DB from migrations + seed
 - `npx supabase gen types typescript --local > src/types/database.ts`: regenerate types after every migration
 - `npm run lint`, `npm run typecheck`, `npm test`
+- `npm run update:production -- "message"`: ship a JS-only fix over the air (from an up-to-date `main`). Native changes need a store build and a `version` bump instead; see `store/README.md` → "Shipping fixes"
 
 ## Rules
 - **Security lives in the database.** Every new table gets RLS enabled and policies in the same migration, plus a test that a non-owner is denied.
