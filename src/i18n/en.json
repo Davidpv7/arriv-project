@@ -1231,7 +1231,7 @@
       "eyebrow": "Settings",
       "title": "Push notifications",
       "intro": "Choose what Arriv sends to your phone. Everything still appears in your notifications list. To silence one chat, mute it in the chat's details.",
-      "off": "Notifications are off for Arriv on this phone. Turn them on in your phone's Settings to get these.",
+      "off": "Notifications are blocked for Arriv on this phone. Turn them on in your phone's settings.",
       "unavailable": "Push notifications arrive in the Arriv app on your phone.",
       "kinds": {
         "messages": {
@@ -1262,7 +1262,19 @@
           "label": "Journey reminders",
           "hint": "At 9am on the day you picked."
         }
-      }
+      },
+      "on": "On for this phone.",
+      "ask": "Notifications aren't on for this phone yet. Turn them on to hear about replies, messages, invites and reminders.",
+      "turnOn": "Turn on notifications",
+      "openSettings": "Open phone settings",
+      "failed": "Notifications are allowed, but this phone couldn't connect to them. Try again; if it keeps failing, contact us with the message below.",
+      "failedDetail": "Details: {{error}}"
+    },
+    "prompt": {
+      "title": "Turn on notifications?",
+      "body": "Get a ping when someone replies, messages you, invites you to a crew or wants to connect.",
+      "turnOn": "Turn on",
+      "notNow": "Not now"
     }
   },
   "deleteAccount": {

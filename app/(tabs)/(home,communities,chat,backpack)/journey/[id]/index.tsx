@@ -36,7 +36,7 @@ import {
 } from '@/features/journey/rules';
 import { todayIso } from '@/features/profile/places';
 import { useSetShareStats } from '@/features/visa-stats/api';
-import { pushStatus } from '@/lib/notifications';
+import { pushState } from '@/lib/notifications';
 import { colors, space } from '@/theme/tokens';
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/journey'));
@@ -335,7 +335,7 @@ function Upcoming({
   marking: boolean;
 }) {
   const { t } = useTranslation();
-  const push = useQuery({ queryKey: ['push-status'], queryFn: pushStatus });
+  const push = useQuery({ queryKey: ['push-status'], queryFn: pushState });
   const due = m.due_on ?? '';
   const days = daysUntil(due);
   const when =
@@ -360,7 +360,7 @@ function Upcoming({
           </>
         )}
       </Card>
-      {waiting && push.data === 'denied' && (
+      {waiting && (push.data === 'ask' || push.data === 'blocked' || push.data === 'failed') && (
         <Notice eyebrow={t('journey.detail.reminder')} body={t('journey.detail.pushOff')} />
       )}
       {waiting && push.data === 'unavailable' && (
