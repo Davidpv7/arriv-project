@@ -5,7 +5,7 @@ import type { Visibility, VisaStatus } from '@/features/profile/schemas';
 /** In Australia already, or not yet (planning, or applied offshore). */
 export type Landed = 'here' | 'notYet';
 
-export const ONBOARDING_STEPS = 5;
+export const ONBOARDING_STEPS = 6;
 
 /** Answers collected across the onboarding steps, saved together at the end. */
 type OnboardingState = {
@@ -45,7 +45,7 @@ export const useOnboarding = create<OnboardingState>((set) => ({
   reset: () => set(initial),
 }));
 
-/** Step 2 is answered: here with a date, or not yet with a date or "Not sure yet". */
+/** Step 3 is answered: here with a date, or not yet with a date or "Not sure yet". */
 export function arrivalAnswered(
   s: Pick<OnboardingState, 'landed' | 'arrivedOn' | 'arrivalUnsure'>,
 ): boolean {
@@ -54,7 +54,7 @@ export function arrivalAnswered(
   return false;
 }
 
-/** Step 4 is answered: a city, or (not here yet) "Not sure yet". */
+/** Step 5 is answered: a city, or (not here yet) "Not sure yet". */
 export function cityAnswered(s: Pick<OnboardingState, 'landed' | 'city' | 'cityUnsure'>): boolean {
   return !!s.city.trim() || (s.landed === 'notYet' && s.cityUnsure);
 }

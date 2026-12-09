@@ -32,7 +32,7 @@ export default function VisaStep() {
   return (
     <StepLayout
       total={ONBOARDING_STEPS}
-      step={3}
+      step={4}
       title={t('onboarding.visa.title')}
       body={landed === 'notYet' ? t('onboarding.visa.bodyNotYet') : t('onboarding.visa.body')}
       primary={{ label: t('common.continue'), onPress: next }}

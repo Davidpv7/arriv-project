@@ -13,7 +13,7 @@ export default function OriginStep() {
   return (
     <StepLayout
       total={ONBOARDING_STEPS}
-      step={1}
+      step={2}
       title={t('onboarding.origin.title')}
       body={t('onboarding.origin.body')}
       primary={{

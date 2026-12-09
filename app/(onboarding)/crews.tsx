@@ -16,7 +16,7 @@ import { StepLayout } from '@/features/shared/StepLayout';
 import { useSaveProfile } from '@/features/profile/api';
 import { colors, space } from '@/theme/tokens';
 
-/** Step 5: suggested crews, then finish onboarding (sets onboarded_at → Home). */
+/** Step 6: suggested crews, then finish onboarding (sets onboarded_at → Home). */
 export default function CrewsStep() {
   const { t } = useTranslation();
   const reset = useOnboarding((s) => s.reset);
@@ -41,7 +41,7 @@ export default function CrewsStep() {
   return (
     <StepLayout
       total={ONBOARDING_STEPS}
-      step={5}
+      step={6}
       title={t('onboarding.crews.title')}
       body={t('onboarding.crews.body')}
       primary={{ label: t('onboarding.finish'), loading: save.isPending, onPress: finish }}

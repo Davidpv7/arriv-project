@@ -1,18 +1,21 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 
 import { Button, DateField, Header, Input, Screen, Text } from '@/components/ds';
 import {
-  isUniqueViolation,
+  useHandleStatus,
   useMyProfile,
   useSaveProfile,
   type ProfileWithVisa,
 } from '@/features/profile/api';
 import { CityField } from '@/features/profile/components/CityField';
 import { CountryField } from '@/features/profile/components/CountryField';
+import { HandleField } from '@/features/profile/components/HandleField';
+import { dayMonthYear } from '@/features/profile/format';
+import { handleSaveErrorKey, nextHandleChange } from '@/features/profile/handles';
 import { VisaFields } from '@/features/profile/components/VisaFields';
 import { profileFormSchema, type ProfileFormValues } from '@/features/profile/schemas';
 import { useErrorText } from '@/i18n/useErrorText';
@@ -52,6 +55,9 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
     },
   });
   const errors = formState.errors;
+  const handleStatus = useHandleStatus(useWatch({ control, name: 'handle' }), profile.handle);
+  // Changed in the last 30 days: show the date it unlocks instead of letting them try.
+  const handleLockedUntil = nextHandleChange(profile.handle_changed_at);
 
   const onSubmit = handleSubmit((v) =>
     save.mutate(
@@ -74,7 +80,8 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
       {
         onSuccess: () => router.replace(`/profile/${v.handle}`),
         onError: (e) => {
-          if (isUniqueViolation(e)) setError('handle', { message: 'profile.errors.handleTaken' });
+          const key = handleSaveErrorKey(e);
+          if (key) setError('handle', { message: key });
         },
       },
     ),
@@ -110,16 +117,18 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
             control={control}
             name="handle"
             render={({ field }) => (
-              <Input
-                label={t('profile.fields.handle')}
-                hint={t('profile.fields.handleHint')}
+              <HandleField
                 value={field.value}
-                onChangeText={(v) => field.onChange(v.toLowerCase())}
+                onChange={field.onChange}
                 onBlur={field.onBlur}
+                status={handleLockedUntil ? 'same' : handleStatus}
+                hint={
+                  handleLockedUntil
+                    ? t('profile.fields.handleLocked', { date: dayMonthYear(handleLockedUntil) })
+                    : t('profile.fields.handleHint')
+                }
                 error={errorText(errors.handle?.message)}
-                autoCapitalize="none"
-                autoCorrect={false}
-                maxLength={20}
+                editable={!handleLockedUntil}
               />
             )}
           />
@@ -192,7 +201,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
               />
             )}
           />
-          {save.error && !isUniqueViolation(save.error) ? (
+          {save.error && !handleSaveErrorKey(save.error) ? (
             <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
               {t('common.error')}
             </Text>
@@ -202,6 +211,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
             size="lg"
             fullWidth
             loading={save.isPending}
+            disabled={handleStatus === 'taken'}
             onPress={() => void onSubmit()}
           />
         </View>

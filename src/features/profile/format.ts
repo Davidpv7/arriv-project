@@ -19,6 +19,11 @@ export function monthYear(iso: string | null | undefined): string | null {
   return y && month ? `${month} ${y}` : null;
 }
 
+/** "9 JAN 2027" from a Date (local time), with the same fixed months. */
+export function dayMonthYear(date: Date): string {
+  return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
 /** Text for a visa the viewer is allowed to see, e.g. "500" or "Student visa". */
 export function visaText(visa: ProfileWithVisa['visa']): string | null {
   if (!visa) return null;

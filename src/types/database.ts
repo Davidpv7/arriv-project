@@ -603,14 +603,14 @@ isOneToOne: true
                   ]
                 },"profiles": {
                   Row: {
-                    "arrived_on": string | null,"avatar_path": string | null,"bio": string | null,"city": string | null,"created_at": string,"display_name": string,"handle": string,"id": string,"locale": string,"onboarded_at": string | null,"origin_country": string | null,"role": Database["public"]['Enums']["user_role"],"tier": Database["public"]['Enums']["tier"],"updated_at": string
+                    "arrived_on": string | null,"avatar_path": string | null,"bio": string | null,"city": string | null,"created_at": string,"display_name": string,"handle": string,"handle_changed_at": string | null,"id": string,"locale": string,"onboarded_at": string | null,"origin_country": string | null,"role": Database["public"]['Enums']["user_role"],"tier": Database["public"]['Enums']["tier"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "arrived_on"?: string | null,"avatar_path"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name": string,"handle": string,"id": string,"locale"?: string,"onboarded_at"?: string | null,"origin_country"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                    "arrived_on"?: string | null,"avatar_path"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name": string,"handle": string,"handle_changed_at"?: string | null,"id": string,"locale"?: string,"onboarded_at"?: string | null,"origin_country"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
                   }
                   Update: {
-                    "arrived_on"?: string | null,"avatar_path"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name"?: string,"handle"?: string,"id"?: string,"locale"?: string,"onboarded_at"?: string | null,"origin_country"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
+                    "arrived_on"?: string | null,"avatar_path"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name"?: string,"handle"?: string,"handle_changed_at"?: string | null,"id"?: string,"locale"?: string,"onboarded_at"?: string | null,"origin_country"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"tier"?: Database["public"]['Enums']["tier"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -755,6 +755,9 @@ isOneToOne: false
                            },
 "get_visa_stats":
 { Args: { "p_subclass": string }; Returns: Json
+                           },
+"handle_available":
+{ Args: { "candidate": string }; Returns: boolean
                            },
 "invite_to_community":
 { Args: { "p_community": string,"p_user_ids": (string)[] }; Returns: number

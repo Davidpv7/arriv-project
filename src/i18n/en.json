@@ -300,6 +300,11 @@
   },
   "onboarding": {
     "step": "Step {{current}} of {{total}}",
+    "handle": {
+      "title": "Pick your handle",
+      "body": "Your @name on Arriv. People can find you by it. We made one from your name; keep it or pick your own.",
+      "hint": "3–20 lowercase letters, numbers or _. You can change it later, once every 30 days."
+    },
     "origin": {
       "title": "Where are you flying from?",
       "body": "Your home country. It shows on your boarding pass.",
@@ -425,13 +430,14 @@
     "fields": {
       "name": "Name",
       "handle": "Handle",
-      "handleHint": "3–20 lowercase letters, numbers or _.",
+      "handleHint": "3–20 lowercase letters, numbers or _. You can change it once every 30 days.",
       "bio": "Bio",
       "bioHint": "Up to 300 characters.",
       "origin": "Home country",
       "city": "City",
       "arrived": "Arrival date",
-      "arrivedHint": "Not in Australia yet? Use the date you plan to arrive, or leave it empty."
+      "arrivedHint": "Not in Australia yet? Use the date you plan to arrive, or leave it empty.",
+      "handleLocked": "You changed your handle recently. You can change it again on {{date}}."
     },
     "saved": "Saved",
     "errors": {
@@ -445,7 +451,9 @@
       "bioTooLong": "Use 300 characters or fewer.",
       "origin": "Choose a country.",
       "datePast": "Pick a date after today, or tap Not sure yet.",
-      "dateTooFar": "Pick a date within the next 5 years."
+      "dateTooFar": "Pick a date within the next 5 years.",
+      "handleReserved": "That handle is reserved. Try another.",
+      "handleCooldown": "You can only change your handle once every 30 days."
     },
     "crews": "Crews",
     "seeJourney": "See {{name}}'s Journey",
@@ -453,6 +461,11 @@
     "visaStages": {
       "applied": "applied",
       "planning": "planning to apply"
+    },
+    "handle": {
+      "checking": "Checking…",
+      "available": "@{{handle}} is available",
+      "taken": "@{{handle}} is taken. Try another."
     }
   },
   "connections": {
