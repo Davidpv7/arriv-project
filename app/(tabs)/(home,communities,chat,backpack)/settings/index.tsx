@@ -6,6 +6,7 @@ import { Button, Card, Divider, Header, ListRow, Notice, Screen, Text } from '@/
 import { useSignOut } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
 import { useIsAdmin, useOpenReportCount } from '@/features/safety/api';
+import { currentVersionLine } from '@/lib/appVersion';
 import { space } from '@/theme/tokens';
 
 export default function Settings() {
@@ -14,6 +15,7 @@ export default function Settings() {
   const signOut = useSignOut();
   const isAdmin = useIsAdmin();
   const openReports = useOpenReportCount();
+  const version = currentVersionLine();
 
   return (
     <Screen scroll>
@@ -132,6 +134,10 @@ export default function Settings() {
             onPress={() => router.push('/settings/delete')}
           />
         </View>
+
+        <Text variant="label" color="muted" align="center" selectable>
+          {t(version.key, version.params)}
+        </Text>
       </View>
     </Screen>
   );
