@@ -30,7 +30,7 @@ export { PhotoGrid, type Photo, type PhotoGridProps } from './PhotoGrid';
 export { Postcard, type PostcardProps } from './Postcard';
 export { Postmark, type PostmarkProps } from './Postmark';
 export { PromptDialog, type PromptDialogProps } from './PromptDialog';
-export { ListScreen, Screen, type ListScreenProps } from './Screen';
+export { ListScreen, Screen, useRevealOnFocus, type ListScreenProps } from './Screen';
 export { Sidebar, type SidebarProps } from './Sidebar';
 export { Stamp, type StampProps } from './Stamp';
 export { SwitchRow, type SwitchRowProps } from './SwitchRow';

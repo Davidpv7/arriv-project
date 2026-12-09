@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   Button,
@@ -79,146 +79,141 @@ export default function Compose() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <Screen scroll edges={['top', 'bottom']}>
-        <View style={styles.stack}>
-          <View style={styles.top}>
-            <Header eyebrow={t('compose.eyebrow')} title={t('compose.title')} />
-            <IconButton icon="close" accessibilityLabel={t('compose.close')} onPress={close} />
-          </View>
+    <Screen scroll edges={['top', 'bottom']}>
+      <View style={styles.stack}>
+        <View style={styles.top}>
+          <Header eyebrow={t('compose.eyebrow')} title={t('compose.title')} />
+          <IconButton icon="close" accessibilityLabel={t('compose.close')} onPress={close} />
+        </View>
 
+        <View style={styles.group}>
+          <Text variant="label" color="muted">
+            {t('compose.kind')}
+          </Text>
+          <View style={styles.chips} accessibilityRole="radiogroup">
+            {KINDS.map((k) => (
+              <Chip
+                key={k}
+                label={t(`compose.kinds.${k}`)}
+                selected={kind === k}
+                onPress={() => setKind(k)}
+              />
+            ))}
+          </View>
+        </View>
+
+        {kind === 'journey_update' && (
           <View style={styles.group}>
             <Text variant="label" color="muted">
-              {t('compose.kind')}
+              {t('compose.stamp')}
             </Text>
-            <View style={styles.chips} accessibilityRole="radiogroup">
-              {KINDS.map((k) => (
-                <Chip
-                  key={k}
-                  label={t(`compose.kinds.${k}`)}
-                  selected={kind === k}
-                  onPress={() => setKind(k)}
-                />
-              ))}
-            </View>
-          </View>
-
-          {kind === 'journey_update' && (
-            <View style={styles.group}>
-              <Text variant="label" color="muted">
-                {t('compose.stamp')}
-              </Text>
-              {stamps.length === 0 ? (
-                <Text variant="meta" color="muted">
-                  {t('compose.noStamps')}
-                </Text>
-              ) : (
-                <View style={styles.chips} accessibilityRole="radiogroup">
-                  {stamps.map((m) => (
-                    <Chip
-                      key={m.id}
-                      label={m.title}
-                      selected={milestoneId === m.id}
-                      onPress={() => setMilestoneId(m.id)}
-                    />
-                  ))}
-                </View>
-              )}
+            {stamps.length === 0 ? (
               <Text variant="meta" color="muted">
-                {t('compose.stampHint')}
+                {t('compose.noStamps')}
               </Text>
-            </View>
-          )}
-
-          <View style={styles.where}>
-            <Icon name={communityId ? 'communities' : 'globe'} size={18} color="teal" />
-            <Text variant="meta" color="muted" style={styles.flex}>
-              {communityId
-                ? t('compose.postingIn', { name: crew?.name ?? '…' })
-                : t('compose.postingProfile')}
-            </Text>
-          </View>
-
-          {!communityId && (
-            <View style={styles.group}>
-              <Text variant="label" color="muted">
-                {t('compose.audience')}
-              </Text>
+            ) : (
               <View style={styles.chips} accessibilityRole="radiogroup">
-                {AUDIENCES.map((a) => (
+                {stamps.map((m) => (
                   <Chip
-                    key={a}
-                    label={t(`compose.audiences.${a}`)}
-                    selected={audience === a}
-                    onPress={() => setAudience(a)}
+                    key={m.id}
+                    label={m.title}
+                    selected={milestoneId === m.id}
+                    onPress={() => setMilestoneId(m.id)}
                   />
                 ))}
               </View>
-              <Text variant="meta" color="muted">
-                {t(`compose.audienceHints.${audience}`)}
-              </Text>
-            </View>
-          )}
-
-          <Input
-            label={t('compose.body')}
-            placeholder={
-              kind === 'question'
-                ? t('compose.questionPlaceholder')
-                : kind === 'journey_update'
-                  ? t('compose.journeyPlaceholder')
-                  : communityId
-                    ? t('compose.crewPlaceholder')
-                    : t('compose.profilePlaceholder')
-            }
-            value={body}
-            onChangeText={setBody}
-            multiline
-            maxLength={MAX_BODY}
-            hint={remaining < 200 ? t('compose.remaining', { count: remaining }) : undefined}
-          />
-
-          <PhotoGrid
-            photos={images.map((img, i) => ({ id: `${i}-${img.uri}`, uri: img.uri }))}
-            labelFor={(n, total) => t('feed.imageA11y', { n: n + 1, total })}
-            onRemove={(n) => setImages((current) => current.filter((_, i) => i !== n))}
-            removeLabel={(n) => t('compose.removePhoto', { n: n + 1 })}
-          />
-          {images.length < MAX_IMAGES && (
-            <View style={styles.group}>
-              <Button
-                label={t('compose.addPhotos')}
-                variant="secondary"
-                icon="plus"
-                onPress={() => void addPhotos()}
-              />
-              <Text variant="meta" color="muted">
-                {t('compose.photosHint')}
-              </Text>
-            </View>
-          )}
-
-          <Notice eyebrow={t('notice.eyebrow')} body={t('compose.notice')} tone="sky" />
-          {error ? (
-            <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
-              {error}
+            )}
+            <Text variant="meta" color="muted">
+              {t('compose.stampHint')}
             </Text>
-          ) : null}
-          <Button
-            label={create.isPending ? t('compose.sending') : t('compose.send')}
-            icon="send"
-            iconPosition="end"
-            size="lg"
-            fullWidth
-            loading={create.isPending}
-            onPress={send}
-          />
+          </View>
+        )}
+
+        <View style={styles.where}>
+          <Icon name={communityId ? 'communities' : 'globe'} size={18} color="teal" />
+          <Text variant="meta" color="muted" style={styles.flex}>
+            {communityId
+              ? t('compose.postingIn', { name: crew?.name ?? '…' })
+              : t('compose.postingProfile')}
+          </Text>
         </View>
-      </Screen>
-    </KeyboardAvoidingView>
+
+        {!communityId && (
+          <View style={styles.group}>
+            <Text variant="label" color="muted">
+              {t('compose.audience')}
+            </Text>
+            <View style={styles.chips} accessibilityRole="radiogroup">
+              {AUDIENCES.map((a) => (
+                <Chip
+                  key={a}
+                  label={t(`compose.audiences.${a}`)}
+                  selected={audience === a}
+                  onPress={() => setAudience(a)}
+                />
+              ))}
+            </View>
+            <Text variant="meta" color="muted">
+              {t(`compose.audienceHints.${audience}`)}
+            </Text>
+          </View>
+        )}
+
+        <Input
+          label={t('compose.body')}
+          placeholder={
+            kind === 'question'
+              ? t('compose.questionPlaceholder')
+              : kind === 'journey_update'
+                ? t('compose.journeyPlaceholder')
+                : communityId
+                  ? t('compose.crewPlaceholder')
+                  : t('compose.profilePlaceholder')
+          }
+          value={body}
+          onChangeText={setBody}
+          multiline
+          maxLength={MAX_BODY}
+          hint={remaining < 200 ? t('compose.remaining', { count: remaining }) : undefined}
+        />
+
+        <PhotoGrid
+          photos={images.map((img, i) => ({ id: `${i}-${img.uri}`, uri: img.uri }))}
+          labelFor={(n, total) => t('feed.imageA11y', { n: n + 1, total })}
+          onRemove={(n) => setImages((current) => current.filter((_, i) => i !== n))}
+          removeLabel={(n) => t('compose.removePhoto', { n: n + 1 })}
+        />
+        {images.length < MAX_IMAGES && (
+          <View style={styles.group}>
+            <Button
+              label={t('compose.addPhotos')}
+              variant="secondary"
+              icon="plus"
+              onPress={() => void addPhotos()}
+            />
+            <Text variant="meta" color="muted">
+              {t('compose.photosHint')}
+            </Text>
+          </View>
+        )}
+
+        <Notice eyebrow={t('notice.eyebrow')} body={t('compose.notice')} tone="sky" />
+        {error ? (
+          <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
+            {error}
+          </Text>
+        ) : null}
+        <Button
+          label={create.isPending ? t('compose.sending') : t('compose.send')}
+          icon="send"
+          iconPosition="end"
+          size="lg"
+          fullWidth
+          loading={create.isPending}
+          onPress={send}
+        />
+      </View>
+    </Screen>
   );
 }
 
