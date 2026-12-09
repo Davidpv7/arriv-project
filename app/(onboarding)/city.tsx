@@ -14,7 +14,7 @@ import { CityField } from '@/features/profile/components/CityField';
 import { StepLayout } from '@/features/shared/StepLayout';
 
 /**
- * Step 4: where you're based, or (not here yet) where you're heading, which can be "Not
+ * Step 5: where you're based, or (not here yet) where you're heading, which can be "Not
  * sure yet". Saves everything collected so far (without finishing onboarding), so the
  * next step can suggest crews from the saved city, visa and home country.
  */
@@ -43,7 +43,7 @@ export default function CityStep() {
   return (
     <StepLayout
       total={ONBOARDING_STEPS}
-      step={4}
+      step={5}
       title={notYet ? t('onboarding.city.titleNotYet') : t('onboarding.city.title')}
       body={notYet ? t('onboarding.city.bodyNotYet') : t('onboarding.city.body')}
       primary={{

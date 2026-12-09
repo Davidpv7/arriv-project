@@ -62,6 +62,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="(auth)/forgot-password" />
       </Stack.Protected>
       <Stack.Protected guard={signedIn && !onboarded}>
+        <Stack.Screen name="(onboarding)/handle" />
         <Stack.Screen name="(onboarding)/origin" />
         <Stack.Screen name="(onboarding)/arrival" />
         <Stack.Screen name="(onboarding)/visa" />

@@ -2,8 +2,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useSession, useUserId } from '@/features/auth/session';
 import { supabase } from '@/lib/supabase';
+import { useDebouncedValue } from '@/lib/useDebouncedValue';
 import type { Tables, TablesUpdate } from '@/types/database';
 
+import { isWellFormedHandle } from './handles';
 import type { Visibility, VisaStatus } from './schemas';
 
 export type Profile = Tables<'profiles'>;
@@ -21,11 +23,6 @@ export const profileKeys = {
   connections: (me: string) => ['connections', me] as const,
   blocks: (me: string) => ['blocks', me] as const,
 };
-
-/** Postgres error codes we turn into field errors. */
-export function isUniqueViolation(error: unknown) {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === '23505';
-}
 
 /** The signed-in user's profile and visa. Enabled whenever there is a session. */
 export function useMyProfile() {
@@ -235,4 +232,32 @@ export function usePeopleSearch(query: string) {
       return data;
     },
   });
+}
+
+/**
+ * Live check while someone types a handle. `current` is the handle they have now
+ * (always theirs to keep). "taken" also covers reserved words like "support".
+ */
+export type HandleStatus = 'same' | 'invalid' | 'checking' | 'available' | 'taken' | 'unknown';
+
+export function useHandleStatus(value: string, current: string): HandleStatus {
+  const typed = value.trim();
+  const debounced = useDebouncedValue(typed, 400);
+  const wellFormed = isWellFormedHandle(typed);
+  const check = useQuery({
+    queryKey: ['profile', 'handleAvailable', debounced],
+    enabled: isWellFormedHandle(debounced) && debounced !== current,
+    staleTime: 10_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('handle_available', { candidate: debounced });
+      if (error) throw error;
+      return data;
+    },
+  });
+  if (typed === current) return 'same';
+  if (!wellFormed) return 'invalid';
+  if (debounced !== typed || check.isPending) return 'checking';
+  // Offline or the check failed: say nothing; saving still checks.
+  if (check.isError) return 'unknown';
+  return check.data ? 'available' : 'taken';
 }

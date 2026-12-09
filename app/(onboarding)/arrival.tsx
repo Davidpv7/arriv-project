@@ -16,7 +16,7 @@ import { useErrorText } from '@/i18n/useErrorText';
 import { space } from '@/theme/tokens';
 
 /**
- * Step 2: in Australia already (the day you landed) or not yet (the day you plan to, or
+ * Step 3: in Australia already (the day you landed) or not yet (the day you plan to, or
  * "Not sure yet"). A planned date counts down on the boarding pass and becomes Day 1.
  */
 export default function ArrivalStep() {
@@ -57,7 +57,7 @@ export default function ArrivalStep() {
   return (
     <StepLayout
       total={ONBOARDING_STEPS}
-      step={2}
+      step={3}
       title={t('onboarding.arrival.title')}
       body={t('onboarding.arrival.body')}
       primary={{ label: t('common.continue'), disabled: !arrivalAnswered(state), onPress: next }}

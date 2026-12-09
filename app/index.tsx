@@ -10,6 +10,6 @@ export default function Index() {
 
   if (!session) return <Redirect href="/welcome" />;
   if (!profile.data) return null; // root layout keeps the splash up until this loads
-  if (!profile.data.onboarded_at) return <Redirect href="/origin" />;
+  if (!profile.data.onboarded_at) return <Redirect href="/handle" />;
   return <Redirect href="/home" />;
 }
