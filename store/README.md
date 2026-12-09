@@ -46,7 +46,7 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 
 **Over-the-air updates (EAS Update)**
 
-- [ ] New production build on both stores that includes `expo-updates` (Apple: replace build 1.0.0 (3) before submitting for review; Google: next closed-testing build). Builds without it can never receive an update.
+- [ ] New production build on both stores that includes `expo-updates`: **1.0.1** (9 Dec 2026). Apple closed the 1.0.0 train once 1.0.0 (3) was approved (ITMS-90186 / ITMS-90062), so every new upload needs a higher `version`. On Apple, create version 1.0.1 in App Store Connect to submit it for review; on Google it's the next closed-testing build. Builds without `expo-updates` can never receive an update.
 - [ ] Google Play service account for `eas submit` (steps below)
 
 ## Shipping fixes
