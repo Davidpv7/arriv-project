@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, type ComponentRef, type Ref } from 'react';
 import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colors, fonts, radius, space, touchTarget } from '@/theme/tokens';
 
 import { KEYBOARD_DONE_ID } from './KeyboardDoneBar';
+import { useRevealOnFocus } from './Screen';
 import { Text } from './Text';
 
 export type InputProps = TextInputProps & {
@@ -14,6 +15,8 @@ export type InputProps = TextInputProps & {
   hideLabel?: boolean;
   /** iPhone: show the "Done" bar above the keyboard (off for the chat composer). */
   doneBar?: boolean;
+  /** The text field, e.g. to focus it when someone taps Reply. */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
 /** Text field: DM Mono label above, card fill, pill radius. Never rotated. */
@@ -27,9 +30,11 @@ export function Input({
   multiline,
   hideLabel = false,
   doneBar = true,
+  ref,
   ...rest
 }: InputProps) {
   const [focused, setFocused] = useState(false);
+  const reveal = useRevealOnFocus();
   const borderColor = error ? colors.rust : focused ? colors.navy : colors.rule;
 
   return (
@@ -44,6 +49,7 @@ export function Input({
         </Text>
       )}
       <TextInput
+        ref={ref}
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={colors.muted}
@@ -52,6 +58,7 @@ export function Input({
         style={[styles.field, multiline && styles.multiline, { borderColor }, style]}
         onFocus={(e) => {
           setFocused(true);
+          reveal();
           onFocus?.(e);
         }}
         onBlur={(e) => {

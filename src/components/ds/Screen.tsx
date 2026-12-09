@@ -1,9 +1,22 @@
-import type { ReactNode, RefObject } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  type ComponentRef,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import {
   FlatList,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   RefreshControl,
   ScrollView,
   StyleSheet,
+  TextInput,
   View,
   type FlatListProps,
   type ScrollViewInstance,
@@ -24,9 +37,37 @@ export type ScreenProps = {
   scrollRef?: RefObject<ScrollViewInstance | null>;
   onScroll?: ScrollViewProps['onScroll'];
   scrollEventThrottle?: number;
+  /**
+   * With `scroll`: a bar pinned under the scrolling content (a comment box). It stays
+   * in view and rides up with the keyboard.
+   */
+  footer?: ReactNode;
 };
 
-/** Screen container: paper ground, safe areas, 20px side padding, max width for wide web. */
+/** Space kept between a focused field and the keyboard. */
+const REVEAL_MARGIN = space[4];
+const CONTENT_PAD = space[6];
+
+const RevealContext = createContext<() => void>(() => {});
+
+/**
+ * For fields: call on focus. If the keyboard is already open (moving from one field
+ * to the next), scroll the screen so the newly focused field sits above it. When the
+ * keyboard opens, Screen does this itself.
+ */
+export function useRevealOnFocus() {
+  const reveal = useContext(RevealContext);
+  return useCallback(() => {
+    if (Platform.OS !== 'web' && Keyboard.isVisible()) setTimeout(reveal, 60);
+  }, [reveal]);
+}
+
+/**
+ * Screen container: paper ground, safe areas, 20px side padding, max width for wide web.
+ * Keyboard: the screen shrinks to the space above the keyboard (iOS; Android resizes
+ * the window itself), and a scrolling screen scrolls the focused field into view. So
+ * screens don't wrap themselves in a KeyboardAvoidingView (two of them double the gap).
+ */
 export function Screen({
   children,
   scroll = false,
@@ -36,30 +77,87 @@ export function Screen({
   scrollRef,
   onScroll,
   scrollEventThrottle,
+  footer,
 }: ScreenProps) {
   const bg = { backgroundColor: colors[background] };
   const cap = maxWidth ? { maxWidth } : null;
+  const scroller = useRef<ScrollViewInstance | null>(null);
+  const inner = useRef<ComponentRef<typeof View>>(null);
+  const offset = useRef(0);
+  const viewport = useRef(0);
+
+  const reveal = useCallback(() => {
+    const input = TextInput.State.currentlyFocusedInput();
+    const content = inner.current;
+    const view = scroller.current;
+    if (!input || !content || !view) return;
+    // Fails (and does nothing) for a field outside the scrolling content, like a footer.
+    input.measureLayout(
+      content,
+      (_x, y, _w, h) => {
+        const top = y + CONTENT_PAD;
+        const bottom = top + h;
+        const visible = viewport.current;
+        if (bottom + REVEAL_MARGIN > offset.current + visible) {
+          view.scrollTo({ y: bottom + REVEAL_MARGIN - visible, animated: true });
+        } else if (top - REVEAL_MARGIN < offset.current) {
+          view.scrollTo({ y: Math.max(0, top - REVEAL_MARGIN), animated: true });
+        }
+      },
+      () => {},
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!scroll || Platform.OS === 'web') return;
+    const sub = Keyboard.addListener('keyboardDidShow', reveal);
+    return () => sub.remove();
+  }, [scroll, reveal]);
+
   return (
-    <SafeAreaView style={[styles.flex, bg]} edges={edges}>
-      {scroll ? (
-        <ScrollView
-          ref={scrollRef}
-          onScroll={onScroll}
-          scrollEventThrottle={scrollEventThrottle}
-          // Scrolling hides the keyboard; taps on buttons still work while it's open.
-          keyboardDismissMode="on-drag"
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.content}
-          style={styles.flex}
-        >
-          <View style={[styles.inner, cap]}>{children}</View>
-        </ScrollView>
-      ) : (
-        <View style={[styles.flex, styles.content]}>
-          <View style={[styles.inner, cap, styles.flex]}>{children}</View>
-        </View>
-      )}
-    </SafeAreaView>
+    <KeyboardAvoidingView
+      style={[styles.flex, bg]}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <SafeAreaView style={[styles.flex, bg]} edges={edges}>
+        <RevealContext.Provider value={reveal}>
+          {scroll ? (
+            <ScrollView
+              ref={(node) => {
+                scroller.current = node;
+                if (scrollRef) scrollRef.current = node;
+              }}
+              onScroll={(e) => {
+                offset.current = e.nativeEvent.contentOffset.y;
+                onScroll?.(e);
+              }}
+              scrollEventThrottle={scrollEventThrottle ?? 32}
+              onLayout={(e) => {
+                viewport.current = e.nativeEvent.layout.height;
+              }}
+              // Scrolling hides the keyboard; taps on buttons still work while it's open.
+              keyboardDismissMode="on-drag"
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={styles.content}
+              style={styles.flex}
+            >
+              <View ref={inner} style={[styles.inner, cap]}>
+                {children}
+              </View>
+            </ScrollView>
+          ) : (
+            <View style={[styles.flex, styles.content]}>
+              <View style={[styles.inner, cap, styles.flex]}>{children}</View>
+            </View>
+          )}
+          {scroll && footer ? (
+            <View style={[styles.footer, bg]}>
+              <View style={[styles.inner, cap]}>{footer}</View>
+            </View>
+          ) : null}
+        </RevealContext.Provider>
+      </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -113,6 +211,12 @@ const styles = StyleSheet.create({
   listContent: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   gap: { height: space[4] },
   flex: { flex: 1 },
-  content: { paddingHorizontal: space[5], paddingVertical: space[6] },
+  content: { paddingHorizontal: space[5], paddingVertical: CONTENT_PAD },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center' },
+  footer: {
+    paddingHorizontal: space[5],
+    paddingVertical: space[3],
+    borderTopWidth: 1,
+    borderTopColor: colors.rule,
+  },
 });

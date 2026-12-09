@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Chip, Header, Input, Screen, SwitchRow, Text } from '@/components/ds';
 import {
@@ -115,170 +115,164 @@ function EditCrewForm({ crew }: { crew: Community }) {
   );
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <Screen scroll>
-        <View style={styles.stack}>
-          <Header
-            onBack={() => goBack(crew.slug)}
-            backLabel={t('common.back')}
-            eyebrow={crew.name}
-            title={t('communities.edit.title')}
-          />
-          <CrewStamp crew={stampSource} color={values.stampColor ?? 'tangerine'} />
+    <Screen scroll>
+      <View style={styles.stack}>
+        <Header
+          onBack={() => goBack(crew.slug)}
+          backLabel={t('common.back')}
+          eyebrow={crew.name}
+          title={t('communities.edit.title')}
+        />
+        <CrewStamp crew={stampSource} color={values.stampColor ?? 'tangerine'} />
 
-          <Controller
-            control={control}
-            name="name"
-            render={({ field }) => (
-              <Input
-                label={t('communities.wizard.name.label')}
-                hint={t('communities.edit.nameHint')}
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                error={errorText(errors.name?.message)}
-                maxLength={40}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="description"
-            render={({ field }) => (
-              <Input
-                label={t('communities.wizard.about.label')}
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                error={errorText(errors.description?.message)}
-                multiline
-                maxLength={500}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="city"
-            render={({ field }) => (
-              <View style={styles.group}>
-                <Text variant="label" color="muted">
-                  {t('communities.wizard.details.gate')}
-                </Text>
-                {crew.kind !== 'city' && (
-                  <Chip
-                    label={t('communities.create.australiaWide')}
-                    selected={!field.value}
-                    onPress={() => field.onChange('')}
-                  />
-                )}
-                <CityField
-                  value={field.value}
-                  onChange={field.onChange}
-                  error={errorText(errors.city?.message)}
-                />
-              </View>
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="stampCode"
-            render={({ field }) => (
-              <View style={styles.group}>
-                <Text variant="label" color="muted">
-                  {t('communities.wizard.stamp.code')}
-                </Text>
-                <View style={styles.chips} accessibilityRole="radiogroup">
-                  {(['letters', 'flag'] as const).map((m) => (
-                    <Chip
-                      key={m}
-                      label={t(`communities.wizard.stamp.${m}`)}
-                      selected={mode === m}
-                      onPress={() => {
-                        if (m === mode) return;
-                        setMode(m);
-                        field.onChange('');
-                      }}
-                    />
-                  ))}
-                </View>
-                {mode === 'letters' ? (
-                  <Input
-                    label={t('communities.wizard.stamp.lettersLabel')}
-                    value={field.value}
-                    placeholder={auto}
-                    onChangeText={(v) => field.onChange(cleanStampCode(v))}
-                    autoCapitalize="characters"
-                    autoCorrect={false}
-                    maxLength={STAMP_CODE_MAX}
-                    hint={t('communities.wizard.stamp.lettersHint', { code: auto })}
-                    error={errorText(errors.stampCode?.message)}
-                  />
-                ) : (
-                  <CountryField
-                    label={t('communities.wizard.stamp.flagLabel')}
-                    value={countryOfFlag(field.value)}
-                    onChange={(alpha2) => field.onChange(alpha2 ? flagFor(alpha2) : '')}
-                  />
-                )}
-              </View>
-            )}
-          />
-
-          <View style={styles.group}>
-            <Text variant="label" color="muted">
-              {t('communities.wizard.stamp.colour')}
-            </Text>
-            <View style={styles.chips} accessibilityRole="radiogroup">
-              {STAMP_COLORS.map((c) => (
+        <Controller
+          control={control}
+          name="name"
+          render={({ field }) => (
+            <Input
+              label={t('communities.wizard.name.label')}
+              hint={t('communities.edit.nameHint')}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={errorText(errors.name?.message)}
+              maxLength={40}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="description"
+          render={({ field }) => (
+            <Input
+              label={t('communities.wizard.about.label')}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              error={errorText(errors.description?.message)}
+              multiline
+              maxLength={500}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="city"
+          render={({ field }) => (
+            <View style={styles.group}>
+              <Text variant="label" color="muted">
+                {t('communities.wizard.details.gate')}
+              </Text>
+              {crew.kind !== 'city' && (
                 <Chip
-                  key={c}
-                  label={t(`communities.colors.${c}`)}
-                  selected={values.stampColor === c}
-                  onPress={() => setValue('stampColor', c, { shouldDirty: true })}
+                  label={t('communities.create.australiaWide')}
+                  selected={!field.value}
+                  onPress={() => field.onChange('')}
                 />
-              ))}
+              )}
+              <CityField
+                value={field.value}
+                onChange={field.onChange}
+                error={errorText(errors.city?.message)}
+              />
             </View>
-          </View>
+          )}
+        />
 
-          <Controller
-            control={control}
-            name="isPrivate"
-            render={({ field }) => (
-              <Card flush>
-                <SwitchRow
-                  label={t('communities.private.switch')}
-                  description={t('communities.private.switchHint')}
+        <Controller
+          control={control}
+          name="stampCode"
+          render={({ field }) => (
+            <View style={styles.group}>
+              <Text variant="label" color="muted">
+                {t('communities.wizard.stamp.code')}
+              </Text>
+              <View style={styles.chips} accessibilityRole="radiogroup">
+                {(['letters', 'flag'] as const).map((m) => (
+                  <Chip
+                    key={m}
+                    label={t(`communities.wizard.stamp.${m}`)}
+                    selected={mode === m}
+                    onPress={() => {
+                      if (m === mode) return;
+                      setMode(m);
+                      field.onChange('');
+                    }}
+                  />
+                ))}
+              </View>
+              {mode === 'letters' ? (
+                <Input
+                  label={t('communities.wizard.stamp.lettersLabel')}
                   value={field.value}
-                  onValueChange={field.onChange}
+                  placeholder={auto}
+                  onChangeText={(v) => field.onChange(cleanStampCode(v))}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                  maxLength={STAMP_CODE_MAX}
+                  hint={t('communities.wizard.stamp.lettersHint', { code: auto })}
+                  error={errorText(errors.stampCode?.message)}
                 />
-              </Card>
-            )}
-          />
+              ) : (
+                <CountryField
+                  label={t('communities.wizard.stamp.flagLabel')}
+                  value={countryOfFlag(field.value)}
+                  onChange={(alpha2) => field.onChange(alpha2 ? flagFor(alpha2) : '')}
+                />
+              )}
+            </View>
+          )}
+        />
 
-          {update.error ? (
-            <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
-              {t('common.error')}
-            </Text>
-          ) : null}
-          <Button
-            label={t('common.save')}
-            size="lg"
-            fullWidth
-            loading={update.isPending}
-            onPress={() => void onSubmit()}
-          />
+        <View style={styles.group}>
+          <Text variant="label" color="muted">
+            {t('communities.wizard.stamp.colour')}
+          </Text>
+          <View style={styles.chips} accessibilityRole="radiogroup">
+            {STAMP_COLORS.map((c) => (
+              <Chip
+                key={c}
+                label={t(`communities.colors.${c}`)}
+                selected={values.stampColor === c}
+                onPress={() => setValue('stampColor', c, { shouldDirty: true })}
+              />
+            ))}
+          </View>
         </View>
-      </Screen>
-    </KeyboardAvoidingView>
+
+        <Controller
+          control={control}
+          name="isPrivate"
+          render={({ field }) => (
+            <Card flush>
+              <SwitchRow
+                label={t('communities.private.switch')}
+                description={t('communities.private.switchHint')}
+                value={field.value}
+                onValueChange={field.onChange}
+              />
+            </Card>
+          )}
+        />
+
+        {update.error ? (
+          <Text variant="meta" color="rust" accessibilityLiveRegion="polite">
+            {t('common.error')}
+          </Text>
+        ) : null}
+        <Button
+          label={t('common.save')}
+          size="lg"
+          fullWidth
+          loading={update.isPending}
+          onPress={() => void onSubmit()}
+        />
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
   stack: { gap: space[4] },
   group: { gap: space[2], alignSelf: 'stretch' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },

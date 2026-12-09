@@ -4,6 +4,7 @@ import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { colors, fonts, radius, space, touchTarget } from '@/theme/tokens';
 
 import { KEYBOARD_DONE_ID } from './KeyboardDoneBar';
+import { useRevealOnFocus } from './Screen';
 import { Text } from './Text';
 
 /** iPhone: the number pad has no return key, so each part shows the "Done" bar. */
@@ -34,6 +35,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
   const [state, setState] = useState(() => split(value));
   const monthRef = useRef<ComponentRef<typeof TextInput>>(null);
   const yearRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const reveal = useRevealOnFocus();
 
   // Follow a new date coming from outside (e.g. form defaults). While the person is
   // typing, `value` is null for an incomplete date, so their partial input is kept.
@@ -64,6 +66,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
       <View style={styles.row}>
         <TextInput
           inputAccessoryViewID={doneBar}
+          onFocus={reveal}
           value={state.d}
           onChangeText={(v) => {
             const d = digits(v, 2);
@@ -79,6 +82,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
         />
         <TextInput
           inputAccessoryViewID={doneBar}
+          onFocus={reveal}
           ref={monthRef}
           value={state.m}
           onChangeText={(v) => {
@@ -95,6 +99,7 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
         />
         <TextInput
           inputAccessoryViewID={doneBar}
+          onFocus={reveal}
           ref={yearRef}
           value={state.y}
           onChangeText={(v) => update({ y: digits(v, 4) })}
