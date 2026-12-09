@@ -21,10 +21,18 @@ export type DateFieldProps = {
   hint?: string;
 };
 
-const split = (v: string | null) => {
+type Parts = { d: string; m: string; y: string };
+
+const split = (v: string | null): Parts => {
   const [y = '', m = '', d = ''] = v?.split('-') ?? [];
   return { d, m, y };
 };
+
+/** The ISO date the typed parts make, or null while a part is missing. */
+const toIso = ({ d, m, y }: Parts) =>
+  d.length && m.length && y.length === 4
+    ? `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+    : null;
 
 /**
  * Date as three short number fields (DD / MM / YYYY). Works the same on iOS,
@@ -35,22 +43,20 @@ export function DateField({ label, value, onChange, parts, error, hint }: DateFi
   const monthRef = useRef<ComponentRef<typeof TextInput>>(null);
   const yearRef = useRef<ComponentRef<typeof TextInput>>(null);
 
-  // Follow a new date coming from outside (e.g. form defaults). While the person is
-  // typing, `value` is null for an incomplete date, so their partial input is kept.
+  // Follow a new date coming from outside (e.g. form defaults). Our own date coming
+  // back is ignored: re-splitting it would pad what's being typed ("2" → "02") and
+  // block the next digit, so 20 could never be typed. An incomplete date is null,
+  // so partial input is kept too.
   const [prevValue, setPrevValue] = useState(value);
   if (value !== prevValue) {
     setPrevValue(value);
-    if (value !== null) setState(split(value));
+    if (value !== null && value !== toIso(state)) setState(split(value));
   }
 
-  const update = (patch: Partial<typeof state>) => {
+  const update = (patch: Partial<Parts>) => {
     const next = { ...state, ...patch };
     setState(next);
-    if (next.d.length && next.m.length && next.y.length === 4) {
-      onChange(`${next.y}-${next.m.padStart(2, '0')}-${next.d.padStart(2, '0')}`);
-    } else {
-      onChange(null);
-    }
+    onChange(toIso(next));
   };
 
   const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max);
