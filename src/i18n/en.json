@@ -495,7 +495,10 @@
     "admin": "Admin",
     "notifications": "Push notifications",
     "about": "About",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "version": "Version {{version}}",
+    "versionBuiltIn": "Version {{version}} · No updates yet",
+    "versionUpdate": "Version {{version}} · Update {{date}} ({{id}})"
   },
   "time": {
     "now": "Now",
