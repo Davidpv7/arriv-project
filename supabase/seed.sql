@@ -162,3 +162,6 @@ begin
   values ('11111111-1111-4111-8111-111111111111', 'profile', '22222222-2222-4222-8222-222222222222', 'other');
   perform set_config('request.jwt.claims', '', true);
 end $$;
+
+-- The Arriv Admin demo account shows the Founder badge.
+update public.profiles set badges = '{founder,founding_member}' where id = '44444444-4444-4444-8444-444444444444';

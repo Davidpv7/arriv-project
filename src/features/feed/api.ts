@@ -17,14 +17,17 @@ const PAGE = 20;
 /** One select shape for every post list, so cards render the same everywhere. */
 const POST_SELECT = `
   *,
-  author:profiles!posts_author_id_fkey(id, handle, display_name, avatar_path),
+  author:profiles!posts_author_id_fkey(id, handle, display_name, avatar_path, badges),
   community:communities(id, slug, name, stamp_color, kind, city, language, visa_subclass, stamp_code),
   media:post_media(id, storage_path, width, height, position),
   my_like:post_likes(user_id)
 ` as const;
 
 type PostRow = Tables<'posts'> & {
-  author: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path'> | null;
+  author: Pick<
+    Tables<'profiles'>,
+    'id' | 'handle' | 'display_name' | 'avatar_path' | 'badges'
+  > | null;
   community: Pick<
     Tables<'communities'>,
     | 'id'
@@ -47,7 +50,10 @@ export type FeedPost = Omit<PostRow, 'media' | 'my_like'> & {
 };
 
 export type Comment = Tables<'comments'> & {
-  author: Pick<Tables<'profiles'>, 'id' | 'handle' | 'display_name' | 'avatar_path'> | null;
+  author: Pick<
+    Tables<'profiles'>,
+    'id' | 'handle' | 'display_name' | 'avatar_path' | 'badges'
+  > | null;
 };
 
 export const feedKeys = {
@@ -191,7 +197,9 @@ export function useComments(postId: string) {
     queryFn: async (): Promise<Comment[]> => {
       const { data, error } = await supabase
         .from('comments')
-        .select('*, author:profiles!comments_author_id_fkey(id, handle, display_name, avatar_path)')
+        .select(
+          '*, author:profiles!comments_author_id_fkey(id, handle, display_name, avatar_path, badges)',
+        )
         .eq('post_id', postId)
         .order('created_at', { ascending: true })
         .limit(200);

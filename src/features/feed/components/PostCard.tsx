@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { PhotoGrid, Postcard } from '@/components/ds';
 import { parseStamp, stampInk, stampLines } from '@/features/journey/rules';
 import { useConnectAction } from '@/features/profile/useConnectAction';
+import { nameBadge } from '@/features/profile/badges';
 import { initials } from '@/features/profile/format';
 import { avatarUrl } from '@/lib/storage';
 
@@ -28,6 +29,7 @@ export const PostCard = memo(function PostCard({
   const { t } = useTranslation();
   const like = useToggleLike();
   const author = post.author;
+  const badge = nameBadge(author?.badges);
   const connect = useConnectAction(showConnect ? post.author_id : null);
   const where =
     post.community?.name ??
@@ -42,9 +44,13 @@ export const PostCard = memo(function PostCard({
         initials: initials(author?.display_name ?? '?'),
         avatarUri: avatarUrl(author?.avatar_path),
         avatarFill: 'sky',
+        badge: badge ? t(`profile.badges.${badge}`) : undefined,
         onPress: author ? () => router.push(`/profile/${author.handle}`) : undefined,
         accessibilityLabel: author
-          ? t('feed.openAuthor', { name: author.display_name })
+          ? t(badge ? 'feed.openAuthorBadge' : 'feed.openAuthor', {
+              name: author.display_name,
+              badge: badge ? t(`profile.badges.${badge}`) : '',
+            })
           : undefined,
       }}
       action={connect}

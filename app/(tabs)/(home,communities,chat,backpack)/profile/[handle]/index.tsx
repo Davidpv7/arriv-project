@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import {
   ActionSheet,
+  BadgeStamp,
   Button,
   Card,
   ConfirmDialog,
@@ -36,6 +37,7 @@ import {
   useRequestConnection,
   type ProfileWithVisa,
 } from '@/features/profile/api';
+import { passportBadges } from '@/features/profile/badges';
 import { initials, monthYear, visaStage, visaText } from '@/features/profile/format';
 import { daysUntil, findCountry } from '@/features/profile/places';
 import { useBlockUser } from '@/features/safety/api';
@@ -74,6 +76,7 @@ export default function ProfileScreen() {
 
   const p = profile.data;
   const isMe = p.id === me;
+  const badges = passportBadges(p.badges);
 
   const identity = (
     <>
@@ -112,6 +115,19 @@ export default function ProfileScreen() {
         }
         bio={p.bio}
       >
+        {badges.length > 0 ? (
+          <View style={styles.badges}>
+            {badges.map(({ badge, icon, fill }, i) => (
+              <BadgeStamp
+                key={badge}
+                label={t(`profile.badges.${badge}`)}
+                icon={icon}
+                fill={fill}
+                direction={i % 2 ? 1 : -1}
+              />
+            ))}
+          </View>
+        ) : null}
         {isMe ? (
           <Button
             label={t('profile.edit')}
@@ -472,6 +488,7 @@ function OtherMenu({ profile }: { profile: ProfileWithVisa }) {
 }
 
 const styles = StyleSheet.create({
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: space[3] },
   stack: { gap: space[5] },
   columns: { flexDirection: 'row', alignItems: 'flex-start', gap: space[6] + space[2] },
   left: { width: 400 },

@@ -397,6 +397,7 @@
   },
   "profile": {
     "eyebrow": "Passport · Arriv",
+    "badges": { "founder": "Founder", "founding_member": "Founding member" },
     "since": "Since {{date}}",
     "route": "{{from}} → AUS",
     "visa": "Visa",
@@ -724,6 +725,7 @@
     "profilePost": "Profile postcard",
     "connectionsPost": "Connections only",
     "openAuthor": "Open {{name}}'s profile",
+    "openAuthorBadge": "Open {{name}}'s profile, {{badge}}",
     "tabs": {
       "label": "Feed",
       "discover": "Discover",
