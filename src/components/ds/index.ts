@@ -1,6 +1,7 @@
 export { ActionSheet, type ActionSheetAction, type ActionSheetProps } from './ActionSheet';
 export { AirmailStripe } from './AirmailStripe';
 export { Avatar, type AvatarProps } from './Avatar';
+export { BadgeStamp, NameTag, type BadgeStampProps } from './BadgeStamp';
 export { BoardingPass, type BoardingPassProps } from './BoardingPass';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, Divider } from './Card';

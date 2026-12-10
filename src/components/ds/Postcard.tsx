@@ -5,6 +5,7 @@ import { colors, fonts, radius, space, touchTarget, type FillColor } from '@/the
 
 import { AirmailStripe } from './AirmailStripe';
 import { Avatar } from './Avatar';
+import { NameTag } from './BadgeStamp';
 import { Button } from './Button';
 import { Icon } from './Icon';
 import { Postmark, type PostmarkProps } from './Postmark';
@@ -17,6 +18,8 @@ export type PostcardProps = {
     initials: string;
     avatarUri?: string | null;
     avatarFill?: FillColor;
+    /** A small tag beside the name, e.g. "Founder". */
+    badge?: string;
     /** Opens the author. Only used when the card itself isn't pressable (no nested buttons). */
     onPress?: () => void;
     accessibilityLabel?: string;
@@ -76,9 +79,7 @@ export function Postcard({
             >
               <Avatar initials={author.initials} uri={author.avatarUri} fill={author.avatarFill} />
               <View style={styles.who}>
-                <Text style={styles.name} numberOfLines={1}>
-                  {author.name}
-                </Text>
+                <AuthorName name={author.name} badge={author.badge} />
                 <Text variant="label" color="muted" style={styles.meta} numberOfLines={1}>
                   {meta}
                 </Text>
@@ -88,9 +89,7 @@ export function Postcard({
             <>
               <Avatar initials={author.initials} uri={author.avatarUri} fill={author.avatarFill} />
               <View style={styles.who}>
-                <Text style={styles.name} numberOfLines={1}>
-                  {author.name}
-                </Text>
+                <AuthorName name={author.name} badge={author.badge} />
                 <Text variant="label" color="muted" style={styles.meta} numberOfLines={1}>
                   {meta}
                 </Text>
@@ -160,6 +159,17 @@ export function Postcard({
   );
 }
 
+function AuthorName({ name, badge }: { name: string; badge?: string }) {
+  return (
+    <View style={styles.nameRow}>
+      <Text style={styles.name} numberOfLines={1}>
+        {name}
+      </Text>
+      {badge ? <NameTag label={badge} /> : null}
+    </View>
+  );
+}
+
 /** The card body: a link to the post in lists, a plain view on the post's own page. */
 function Content({ onPress, children }: { onPress?: () => void; children: ReactNode }) {
   if (!onPress) return <View style={styles.content}>{children}</View>;
@@ -181,7 +191,8 @@ const styles = StyleSheet.create({
   authorLink: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
   pressed: { opacity: 0.8 },
   who: { flex: 1 },
-  name: { fontFamily: fonts.sans800, fontSize: 16, lineHeight: 20 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  name: { flexShrink: 1, fontFamily: fonts.sans800, fontSize: 16, lineHeight: 20 },
   meta: { fontSize: 12 },
   tag: {
     alignSelf: 'flex-start',

@@ -13,6 +13,7 @@ import {
   Input,
   Screen,
   Text,
+  NameTag,
 } from '@/components/ds';
 import { useUserId } from '@/features/auth/session';
 import { useMyMemberships } from '@/features/communities/api';
@@ -26,6 +27,7 @@ import {
 } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
 import { relativeTime } from '@/features/feed/format';
+import { nameBadge } from '@/features/profile/badges';
 import { initials } from '@/features/profile/format';
 import { ReportDialog } from '@/features/safety/components/ReportDialog';
 import { avatarUrl } from '@/lib/storage';
@@ -271,12 +273,17 @@ function Comments({
         />
       </Pressable>
       <View style={styles.commentBody}>
-        <Text variant="meta">
-          {c.author?.display_name}
-          <Text variant="label" color="muted">
-            {`  ${relativeTime(t, c.created_at)}`}
+        <View style={styles.commentHead}>
+          <Text variant="meta" style={styles.commentName}>
+            {c.author?.display_name}
           </Text>
-        </Text>
+          {nameBadge(c.author?.badges) ? (
+            <NameTag label={t(`profile.badges.${nameBadge(c.author?.badges)!}`)} />
+          ) : null}
+          <Text variant="label" color="muted">
+            {relativeTime(t, c.created_at)}
+          </Text>
+        </View>
         <Text variant="body">{c.body}</Text>
         <View style={styles.commentActions}>
           {!isReply && (
@@ -364,6 +371,8 @@ function Comments({
 }
 
 const styles = StyleSheet.create({
+  commentHead: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  commentName: { flexShrink: 1 },
   flex: { flex: 1 },
   stack: { gap: space[5] },
   section: { gap: space[3] },
