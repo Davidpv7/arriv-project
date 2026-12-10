@@ -101,7 +101,8 @@ export function useSignOut() {
   return useMutation({
     mutationFn: async () => {
       await unregisterPush();
-      const { error } = await supabase.auth.signOut();
+      // This device only. The default signs them out of every phone and browser.
+      const { error } = await supabase.auth.signOut({ scope: 'local' });
       if (error) throw error;
     },
   });

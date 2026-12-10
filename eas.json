@@ -14,6 +14,10 @@
       "distribution": "internal",
       "environment": "preview",
       "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_AUTH_GOOGLE": "true",
+        "EXPO_PUBLIC_AUTH_APPLE": "true"
+      },
       "android": {
         "buildType": "apk"
       }

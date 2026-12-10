@@ -1190,6 +1190,51 @@
     "thanksTitle": "Thanks for telling us",
     "thanksBody": "An admin will review it. If someone is bothering you, you can also block them from their profile."
   },
+  "dashboard": {
+    "title": "Dashboard",
+    "rowMeta": "Members and activity",
+    "eyebrow": "Admin · Totals only",
+    "updated": "Updated {{time}}. The store reviewer isn't counted.",
+    "joining": "People joining",
+    "total": "Members",
+    "today": "Today",
+    "week": "Last 7 days",
+    "month": "Last 30 days",
+    "signups": "Sign-ups per day",
+    "signupsA11y": "Sign-ups per day over the last 30 days. {{total}} in total.",
+    "signupsOn_one": "{{count}} sign-up on {{day}}",
+    "signupsOn_other": "{{count}} sign-ups on {{day}}",
+    "onboarded": "Finished joining",
+    "notOnboarded": "Stopped partway",
+    "methods": "How they joined",
+    "email": "Email",
+    "google": "Google",
+    "apple": "Apple",
+    "using": "People using Arriv",
+    "lastDay": "Last 24 hours",
+    "activeNote": "An estimate, from when the app last refreshed someone's sign-in. People who signed out aren't counted.",
+    "dailyActive": "Active people per day",
+    "dailyActiveA11y": "Active people per day. {{count}} today so far.",
+    "activeOn_one": "{{count}} person on {{day}}",
+    "activeOn_other": "{{count}} people on {{day}}",
+    "noFigure": "No figure for {{day}}",
+    "dailyActiveSoon": "The daily chart starts once there are two days of figures.",
+    "push": "Members with notifications on",
+    "ios": "iPhone",
+    "android": "Android",
+    "activity": "What's happening",
+    "posts": "Posts",
+    "comments": "Comments",
+    "newCrews": "New crews",
+    "messages": "Chat messages",
+    "weekBefore": "Week before",
+    "topCrews": "Most active crews",
+    "topCrewsNote": "Posts and comments in the last 30 days.",
+    "places": "Where members are from",
+    "countries": "Home countries",
+    "cities": "Cities",
+    "empty": "Nothing yet."
+  },
   "admin": {
     "reports": "Reports",
     "reportsMeta_one": "{{count}} open",
@@ -1358,15 +1403,16 @@
         {
           "heading": "What we collect",
           "body": [
-            "• Account: your email address and password (stored securely by our sign-in provider), or your name and email from Google or Apple if you sign in with them.",
+            "• Account: your email address and password (stored securely by our sign-in provider), or, if you sign in with Google or Apple, the name and email address they send us. Apple lets you hide your email address. Google also sends a link to your profile picture, which we don't use.",
             "• Profile: your name, handle, photo, bio, home country, city, the date you arrived and, if you add it, your visa subclass or visa name.",
             "• What you share: posts, questions, journey updates, comments, likes, photos, chat messages and the files you send. We remove location data from photos before they are uploaded.",
             "• Backpack: the documents and photos you upload, with their names and folders.",
             "• Journey: your milestones, their dates, notes, reminders and the Backpack documents you link to them.",
             "• Activity: communities you join or create, your connections, people you block, reports you make and your notification settings.",
             "• Device: if you allow notifications, a push notification token for your device and its platform (iOS or Android).",
+            "• Sign-ins: when you joined, how you sign in, and when the app last refreshed your sign-in.",
             "• Technical: our hosting providers keep standard logs, such as IP addresses and the time of requests, for security and reliability.",
-            "We don't use advertising, tracking or analytics tools."
+            "We don't use advertising or tracking, or analytics tools from other companies."
           ]
         },
         {
@@ -1381,6 +1427,7 @@
           "body": [
             "• To run Arriv: show your profile and posts to the people you choose, deliver your messages, store your documents, and send the reminders and notifications you've turned on.",
             "• To keep Arriv safe: review reports, remove content that breaks our rules, and prevent abuse and fraud.",
+            "• To understand how Arriv is growing: we count totals from information we already have, such as how many people joined or used Arriv in a day, how many posts were made, and which countries and cities members come from. Only Arriv's admins see these totals, and they don't show who did what.",
             "• To answer your questions and requests, and to meet our legal obligations.",
             "We don't sell your personal information and we don't use it for advertising."
           ]
@@ -1609,13 +1656,14 @@
             "• Open Arriv on your phone, or sign in at arrivsocial.com.",
             "• Go to Settings, then Delete account.",
             "• If you own a community, hand it over to another member or delete it.",
-            "• Confirm. Your account is deleted straight away and you are signed out."
+            "• Confirm. Your account is deleted straight away and you are signed out.",
+            "• If you sign in with Apple, the iPhone app also disconnects Arriv from your Apple Account. Anywhere else, remove Arriv yourself under Sign in with Apple in your Apple Account settings."
           ]
         },
         {
           "heading": "If you can't sign in",
           "body": [
-            "Tap \"Forgot your password?\" on the sign-in screen to reset your password, then sign in and delete your account in Settings.",
+            "Tap \"Forgot your password?\" on the sign-in screen to reset your password, then sign in and delete your account in Settings. If you joined with Google or Apple, sign in the same way again.",
             "If you can no longer get into the email address on your account, email hello@arrivsocial.com and we'll help."
           ]
         },

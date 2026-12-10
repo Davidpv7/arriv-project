@@ -14,6 +14,7 @@ export {
   type SegmentedControlProps,
 } from './Choice';
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
+export { DayBars, type DayBarsProps } from './DayBars';
 export { DashedLine } from './DashedLine';
 export { DateField, type DateFieldProps } from './DateField';
 export { DepartureBoard, DepartureRow, type DepartureRowProps } from './DepartureBoard';

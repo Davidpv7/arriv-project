@@ -1,11 +1,13 @@
 # Store submission: privacy answers and listing text
 
-Drafted 3 Dec 2026 from the database schema, `app.json` and the privacy policy (`/privacy`). Copy these into App Store Connect and Google Play Console. If the app starts collecting something new (analytics, crash reports, location, payments), update this file, the privacy policy and both store forms together.
+Drafted 3 Dec 2026, updated 10 Dec 2026 for version 1.0.2 (Google and Apple sign-in, owner dashboard), from the database schema, `app.json` and the privacy policy (`/privacy`). Copy these into App Store Connect and Google Play Console. If the app starts collecting something new (analytics, crash reports, location, payments), update this file, the privacy policy and both store forms together.
 
 What the answers are based on:
 
-- Production sign-in is **email and password only** (no Google or Apple buttons), so Sign in with Apple isn't required.
-- **No** analytics, crash reporting, advertising or tracking SDKs. No location permission. Camera and photos are used only when the person picks a photo or document.
+- Sign-in is by email and password, Google or Apple. All three are on iPhone, Android and web, so the app meets Apple's rule about offering a private option next to Google.
+- Google and Apple send a name and email address. Google also sends a profile picture link, which Arriv doesn't use.
+- The owner dashboard counts totals (people joining, people active, top home countries and cities) from records we already keep. That is why **Analytics** is a purpose for a few types below. Nothing goes to another company.
+- **No** third-party analytics, crash reporting, advertising or tracking SDKs. No location permission. Camera and photos are used only when the person picks a photo or document.
 - Location data (EXIF) is removed from photos before upload.
 - Data is stored by Supabase in Sydney. Expo, Apple and Google deliver push notifications. These are service providers, not "sharing" or "third parties" in the store forms' terms.
 - People can delete their account in Settings.
@@ -20,11 +22,11 @@ For every type below:
 
 - **Linked to the user's identity:** Yes
 - **Used for tracking:** No
-- **Purpose:** App Functionality only
+- **Purpose:** App Functionality. For **User ID** and **Other User Content**, tick **Analytics** too (new in 1.0.2).
 
 | Apple category | Data type           | What it is in Arriv                                                                                                                              |
 | -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Contact Info   | Email Address       | Sign-in email                                                                                                                                    |
+| Contact Info   | Email Address       | Sign-in email, typed or sent by Google or Apple                                                                                                  |
 | Contact Info   | Name                | Display name on the profile                                                                                                                      |
 | User Content   | Photos or Videos    | Profile photo, post photos, photos in chats and in the Backpack                                                                                  |
 | User Content   | Other User Content  | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass |
@@ -37,7 +39,8 @@ For every type below:
 
 - **Location:** the app never reads device location. The city is typed or picked by the person, so it's covered under Other User Content.
 - **Sensitive Info:** Apple's list (ethnicity, health, religion, sexual orientation and so on) doesn't include nationality or visa status.
-- **Usage Data, Diagnostics, Purchases, Financial Info, Health, Contacts, Browsing/Search History:** none collected.
+- **Usage Data:** the app doesn't record what people tap or view. The dashboard only counts accounts, sign-ins and posts that already exist.
+- **Diagnostics, Purchases, Financial Info, Health, Contacts, Browsing/Search History:** none collected.
 
 **Privacy policy URL:** https://arrivsocial.com/privacy
 
@@ -68,12 +71,13 @@ For every type below:
 - **Purposes:**
   - App functionality: every type
   - Account management: email, name, user IDs
+  - Analytics: user IDs and other info (new in 1.0.2: the owner's totals of people joining and active, and of countries and cities)
   - Fraud prevention, security and compliance: email, user IDs, messages, other user-generated content (used to review reports)
 
 | Google section      | Data type                    | What it is in Arriv                                |
 | ------------------- | ---------------------------- | -------------------------------------------------- |
 | Personal info       | Name                         | Display name                                       |
-| Personal info       | Email address                | Sign-in email                                      |
+| Personal info       | Email address                | Sign-in email, typed or sent by Google or Apple    |
 | Personal info       | User IDs                     | Account ID and @handle                             |
 | Personal info       | Other info                   | Home country, city, arrival date, visa subclass    |
 | Photos and videos   | Photos                       | Profile, post, chat and Backpack photos            |
@@ -124,6 +128,7 @@ Required for social apps (Publishing overview → Child safety standards).
 - **Government app:** No
 - **Financial features:** None
 - **Health:** None
+- **Account creation methods (in Data safety):** username and password, and OAuth (Google and Apple).
 - **App access:** "All or some functionality is restricted". Give the reviewer demo login: review@arrivsocial.com and its password (see section 6 and `store/review-account/`).
 
 ---
@@ -227,8 +232,10 @@ Paste into App Store Connect → App Review Information → Notes. On Google Pla
 >
 > User-generated content: people agree to the terms and community guidelines (arrivsocial.com/terms, /guidelines) when they sign up. Any post, comment, message, profile or community can be reported from its menu, and any person can be blocked, which hides their content immediately. Reports are reviewed by the developer within 24 hours, and content or accounts that break the rules are removed.
 >
-> Account deletion: Settings → Delete account.
+> Sign-in: email and password, Google, or Apple. Please use the demo account above to see the app with content. Signing in with Google or Apple creates a new, empty account and starts the short setup. People who use Apple can hide their email address, and setup only asks them to confirm their name and choose a handle.
 >
-> The app asks for camera and photo access only when you add a photo or document, and for notification permission only when you set a Journey reminder.
+> Account deletion: Settings → Delete account. For people who use Sign in with Apple, the iPhone app asks Apple to confirm and then revokes Arriv's access to their Apple Account.
+>
+> The app asks for camera and photo access only when you add a photo or document, and for notification permission only when you choose to turn notifications on or set a Journey reminder.
 
 What's left before submitting is in the launch checklist in [README.md](README.md).

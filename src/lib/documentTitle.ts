@@ -18,6 +18,7 @@ const TITLES: [prefix: string, key: ParseKeys][] = [
   ['/journey', 'journey.title'],
   ['/new-stamp', 'journey.title'],
   ['/notifications', 'notifications.title'],
+  ['/settings/dashboard', 'dashboard.title'],
   ['/settings', 'settings.title'],
   ['/connections', 'profile.viewConnections'],
   ['/profile', 'web.profileTitle'],

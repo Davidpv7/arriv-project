@@ -106,6 +106,13 @@ export default function Settings() {
             </Text>
             <Card flush>
               <ListRow
+                icon="globe"
+                title={t('dashboard.title')}
+                meta={t('dashboard.rowMeta')}
+                onPress={() => router.push('/settings/dashboard')}
+              />
+              <Divider />
+              <ListRow
                 icon="settings"
                 title={t('admin.reports')}
                 meta={
