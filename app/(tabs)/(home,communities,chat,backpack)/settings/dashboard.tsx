@@ -175,15 +175,14 @@ function Using({ d }: { d: Dashboard }) {
 function Activity({ d }: { d: Dashboard }) {
   const { t } = useTranslation();
   const a = d.activity;
-  const before = (n: number) => t('dashboard.before', { count: n });
   return (
     <Section title={t('dashboard.activity')}>
-      <Rows
+      <Compare
         rows={[
-          [t('dashboard.posts'), a.posts.week, before(a.posts.previous)],
-          [t('dashboard.comments'), a.comments.week, before(a.comments.previous)],
-          [t('dashboard.newCrews'), a.crews.week, before(a.crews.previous)],
-          [t('dashboard.messages'), a.messages.week, before(a.messages.previous)],
+          [t('dashboard.posts'), a.posts],
+          [t('dashboard.comments'), a.comments],
+          [t('dashboard.newCrews'), a.crews],
+          [t('dashboard.messages'), a.messages],
         ]}
       />
       <Rows
@@ -248,7 +247,45 @@ function Stats({ items }: { items: [label: string, value: number][] }) {
   );
 }
 
-/** A small table: name on the left, number (and an optional comparison) on the right. */
+/** This week next to the week before, with a heading over each column. */
+function Compare({ rows }: { rows: [label: string, trend: { week: number; previous: number }][] }) {
+  const { t } = useTranslation();
+  const now = t('dashboard.week');
+  const before = t('dashboard.weekBefore');
+  return (
+    <Card>
+      <View style={styles.row} aria-hidden>
+        <View style={styles.flex} />
+        <Text variant="meta" color="muted" style={styles.column}>
+          {before}
+        </Text>
+        <Text variant="meta" style={styles.column}>
+          {now}
+        </Text>
+      </View>
+      {rows.map(([label, trend]) => (
+        <View key={label} style={styles.rowWrap}>
+          <Divider />
+          <View
+            style={styles.row}
+            accessible
+            accessibilityLabel={`${label}. ${now}: ${trend.week}. ${before}: ${trend.previous}.`}
+          >
+            <Text variant="body" style={styles.flex} numberOfLines={1}>
+              {label}
+            </Text>
+            <Text variant="body" color="muted" style={styles.column}>
+              {trend.previous.toLocaleString()}
+            </Text>
+            <Text style={[styles.value, styles.column]}>{trend.week.toLocaleString()}</Text>
+          </View>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+/** A small table: name on the left, number on the right. */
 function Rows({
   title,
   note,
@@ -256,7 +293,7 @@ function Rows({
 }: {
   title?: string;
   note?: string;
-  rows: [label: string, value: number, extra?: string][];
+  rows: [label: string, value: number][];
 }) {
   const { t } = useTranslation();
   return (
@@ -267,22 +304,13 @@ function Rows({
           {t('dashboard.empty')}
         </Text>
       ) : (
-        rows.map(([label, value, extra], i) => (
+        rows.map(([label, value], i) => (
           <View key={label} style={styles.rowWrap}>
             {i > 0 ? <Divider /> : null}
-            <View
-              style={styles.row}
-              accessible
-              accessibilityLabel={[label, value, extra].filter((x) => x !== undefined).join(', ')}
-            >
+            <View style={styles.row} accessible accessibilityLabel={`${label}: ${value}`}>
               <Text variant="body" style={styles.flex} numberOfLines={1}>
                 {label}
               </Text>
-              {extra ? (
-                <Text variant="meta" color="muted">
-                  {extra}
-                </Text>
-              ) : null}
               <Text style={styles.value}>{value.toLocaleString()}</Text>
             </View>
           </View>
@@ -309,6 +337,7 @@ const styles = StyleSheet.create({
   number: { fontFamily: fonts.sans900, fontSize: 32, lineHeight: 38 },
   rowWrap: { gap: space[3] },
   row: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  column: { width: 80, textAlign: 'right' },
   value: {
     fontFamily: fonts.sans800,
     fontSize: 16,
