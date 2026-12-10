@@ -696,6 +696,9 @@ isOneToOne: false
 "delete_post":
 { Args: { "p_post": string }; Returns: undefined
                            },
+"get_admin_dashboard":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "get_discover_feed":
 { Args: { "p_cursor"?: string,"p_limit"?: number }; Returns: {
               "audience": Database["public"]['Enums']["post_audience"],
