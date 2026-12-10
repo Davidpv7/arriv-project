@@ -33,8 +33,9 @@ Merge only when we're ready to build: the app version goes to 1.0.2, and from th
 1. Supabase → Authentication → URL Configuration: check the redirect URLs include `arriv://**` and `https://arrivsocial.com/**`.
 2. Apply the `oauth_names` migration and deploy `delete-account`.
 3. Set `EXPO_PUBLIC_AUTH_GOOGLE` and `EXPO_PUBLIC_AUTH_APPLE` to `true` in EAS (preview and production) and in Vercel.
-4. Build 1.0.2 for both stores and run the checks below before releasing.
-5. Update `store/submission.md` and the reviewer notes, which say email and password only.
+4. To test before release: `npx eas-cli build --platform ios --profile testflight` switches both buttons on for that build only, and it gets no production updates. Never submit that build for App Store review.
+5. Build 1.0.2 for both stores and run the checks below before releasing.
+6. Update `store/submission.md` and the reviewer notes, which say email and password only.
 
 ## 4. Checks on real devices
 
