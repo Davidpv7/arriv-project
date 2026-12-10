@@ -21,9 +21,9 @@ select is((select count(*)::int from public.profile_visas where user_id in ('aaa
 select is(
   (select handle::text from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'),
   'testana', 'handle is derived from the display name');
-select is(
+select matches(
   (select handle::text from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000003'),
-  'lina', 'handle falls back to the email name');
+  '^traveller([0-9]{4})?$', 'without a name the handle is neutral, never from the email');
 insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('aaaaaaaa-0000-0000-0000-000000000004', 'ana2@test.dev', '{"display_name":"Test Ana"}', 'authenticated', 'authenticated');
 select matches(

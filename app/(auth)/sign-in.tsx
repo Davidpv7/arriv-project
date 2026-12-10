@@ -31,7 +31,7 @@ export default function SignIn() {
           eyebrow={t('auth.signIn.eyebrow')}
           title={t('auth.signIn.title')}
         />
-        <OAuthButtons />
+        <OAuthButtons showLegal />
         <Controller
           control={control}
           name="email"

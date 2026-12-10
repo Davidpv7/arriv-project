@@ -2,10 +2,13 @@
 // 1. Refuses while they own a community: the app first asks them to hand each one
 //    over or delete it (the database refuses too).
 // 2. Removes all their stored files (Backpack, avatar, post photos, chat attachments).
-// 3. Deletes the auth user; the database cascades the rest.
+// 3. If they use Sign in with Apple, disconnects Arriv from their Apple Account.
+// 4. Deletes the auth user; the database cascades the rest.
 // The service-role key exists only here, never in the app.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+
+import { revokeApple } from './apple.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -69,7 +72,15 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 3. The account (cascades to everything in the database).
+  // 3. Apple. The iPhone app sends a one-time code; other platforms can't, and older
+  //    versions send no body at all.
+  const body: { appleCode?: unknown } | null = await req.json().catch(() => null);
+  const appleUserId = who.user.identities?.find((i) => i.provider === 'apple')?.identity_data?.sub;
+  if (typeof body?.appleCode === 'string' && typeof appleUserId === 'string') {
+    await revokeApple(body.appleCode, appleUserId);
+  }
+
+  // 4. The account (cascades to everything in the database).
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
   if (deleteError) return json({ error: 'delete_failed' }, 500);
 

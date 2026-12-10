@@ -36,6 +36,13 @@ export function useSession() {
   return useContext(SessionContext);
 }
 
+/** The ways this person can sign in, e.g. ['email', 'apple']. */
+export function useSignInMethods(): string[] {
+  const { session } = useSession();
+  const providers: unknown = session?.user.app_metadata.providers;
+  return Array.isArray(providers) ? providers.filter((p) => typeof p === 'string') : [];
+}
+
 /** The signed-in user's id. Only call inside signed-in screens. */
 export function useUserId(): string {
   const { session } = useSession();
