@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 
 import { colors, fonts, radius, space, touchTarget, type ColorName } from '@/theme/tokens';
@@ -17,6 +18,8 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   size?: 'md' | 'lg';
   icon?: IconName;
   iconPosition?: 'start' | 'end';
+  /** Something that isn't in our icon set, such as a brand logo. Goes before the label. */
+  leading?: ReactNode;
   loading?: boolean;
   fullWidth?: boolean;
 };
@@ -38,6 +41,7 @@ export function Button({
   size = 'md',
   icon,
   iconPosition = 'start',
+  leading,
   loading = false,
   fullWidth = false,
   disabled,
@@ -71,6 +75,7 @@ export function Button({
         <ActivityIndicator color={colors[v.ink]} />
       ) : (
         <View style={styles.content}>
+          {leading}
           {iconPosition === 'start' && iconEl}
           <Text
             variant="body"

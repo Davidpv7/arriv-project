@@ -9,6 +9,8 @@ export const ONBOARDING_STEPS = 6;
 
 /** Answers collected across the onboarding steps, saved together at the end. */
 type OnboardingState = {
+  /** Given by Apple at sign-in, to prefill step 1. Apple only ever sends it once. */
+  name: string;
   origin: string | null;
   landed: Landed | null;
   /** Here: the day they landed. Not yet: the day they plan to, or null if not sure. */
@@ -27,6 +29,7 @@ type OnboardingState = {
 };
 
 const initial = {
+  name: '',
   origin: null,
   landed: null,
   arrivedOn: null,

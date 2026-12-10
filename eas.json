@@ -22,6 +22,14 @@
       "autoIncrement": true,
       "environment": "production",
       "channel": "production"
+    },
+    "testflight": {
+      "extends": "production",
+      "channel": "testflight",
+      "env": {
+        "EXPO_PUBLIC_AUTH_GOOGLE": "true",
+        "EXPO_PUBLIC_AUTH_APPLE": "true"
+      }
     }
   },
   "submit": {

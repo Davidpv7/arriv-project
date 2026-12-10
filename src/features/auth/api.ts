@@ -5,7 +5,9 @@ import { Platform } from 'react-native';
 
 import { unregisterPush } from '@/lib/notifications';
 import { env, supabase } from '@/lib/supabase';
+import { useOnboarding } from '@/features/onboarding/store';
 
+import { appleRevocationCode, hasNativeApple, signInWithAppleSheet } from './appleNative';
 import type {
   ForgotPasswordValues,
   NewPasswordValues,
@@ -105,8 +107,19 @@ export function useSignOut() {
   });
 }
 
-/** Exchanges the `code` from an email link or OAuth redirect for a session. */
-export async function exchangeAuthCode(code: string) {
+let exchanging: { code: string; done: Promise<void> } | null = null;
+
+/**
+ * Exchanges the `code` from an email link or OAuth redirect for a session. On Android the
+ * button and the callback screen can both receive the same code; it only works once, so
+ * the second caller waits for the first.
+ */
+export function exchangeAuthCode(code: string): Promise<void> {
+  if (exchanging?.code !== code) exchanging = { code, done: exchange(code) };
+  return exchanging.done;
+}
+
+async function exchange(code: string) {
   const { data } = await supabase.auth.getSession();
   if (data.session) return; // already exchanged (e.g. the link was delivered twice)
   const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -116,6 +129,14 @@ export async function exchangeAuthCode(code: string) {
 export function useOAuthSignIn() {
   return useMutation({
     mutationFn: async (provider: OAuthProvider) => {
+      if (provider === 'apple' && hasNativeApple) {
+        // Apple sends the name once, so a retry without one must not wipe it.
+        await signInWithAppleSheet((name) => {
+          if (name) useOnboarding.getState().set({ name });
+        });
+        return;
+      }
+      useOnboarding.getState().set({ name: '' }); // not a name from an abandoned Apple try
       const redirectTo = authRedirectUrl();
       if (Platform.OS === 'web') {
         // Full-page redirect; the client picks up the code on return.
@@ -142,16 +163,22 @@ export function useOAuthSignIn() {
 /**
  * Deletes my account through the delete-account Edge Function (it removes my files,
  * then the account; the database removes the rest). Refused while I own a community.
+ * People who use Apple confirm on Apple's sheet first (iPhone), so the server can also
+ * disconnect Arriv from their Apple Account. Resolves to false if they closed that sheet.
  */
 export function useDeleteAccount() {
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async ({ usesApple }: { usesApple: boolean }) => {
+      const appleCode = usesApple && hasNativeApple ? await appleRevocationCode() : null;
+      if (appleCode === 'cancelled') return false;
       const { data, error } = await supabase.functions.invoke<{ ok: boolean }>('delete-account', {
         method: 'POST',
+        body: { appleCode },
       });
       if (error || !data?.ok) throw error ?? new Error('Account not deleted');
       // The account no longer exists; clear the local session (the server one is gone).
       await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      return true;
     },
   });
 }

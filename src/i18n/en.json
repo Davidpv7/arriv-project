@@ -302,6 +302,10 @@
     "step": "Step {{current}} of {{total}}",
     "handle": {
       "title": "Pick your handle",
+      "signedInAs": "Signed in as {{email}}",
+      "signOut": "Already have an account? Sign out and use it",
+      "titleWithName": "Your name and handle",
+      "bodyWithName": "Check the name people will see, then pick your @name. People can find you by it.",
       "body": "Your @name on Arriv. People can find you by it. We made one from your name; keep it or pick your own.",
       "hint": "3–20 lowercase letters, numbers or _. You can change it later, once every 30 days."
     },
@@ -1306,6 +1310,8 @@
       "Your connections and notifications"
     ],
     "stays": "Group chats you were in stay for the other people, and communities you hand over stay too.",
+    "appleSheet": "You sign in with Apple, so Apple will ask you to confirm. That lets us disconnect Arriv from your Apple Account too.",
+    "appleElsewhere": "You sign in with Apple. To disconnect Arriv from your Apple Account too, delete your account in the iPhone app, or remove Arriv under Sign in with Apple in your Apple Account settings.",
     "ownedTitle": "Communities you own",
     "ownedBody": "Before you go, hand each one to another member or delete it.",
     "members_one": "{{count}} member",

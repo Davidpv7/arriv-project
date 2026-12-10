@@ -16,6 +16,8 @@ import {
   Text,
 } from '@/components/ds';
 import { useDeleteAccount } from '@/features/auth/api';
+import { hasNativeApple } from '@/features/auth/appleNative';
+import { useSignInMethods } from '@/features/auth/session';
 import {
   useDeleteCommunity,
   useOtherMembers,
@@ -37,6 +39,7 @@ export default function DeleteAccountScreen() {
   const queryClient = useQueryClient();
   const owned = useOwnedCommunities();
   const remove = useDeleteAccount();
+  const usesApple = useSignInMethods().includes('apple');
   const [typed, setTyped] = useState('');
   const [confirming, setConfirming] = useState(false);
 
@@ -67,6 +70,11 @@ export default function DeleteAccountScreen() {
           <Text variant="meta" color="muted">
             {t('deleteAccount.stays')}
           </Text>
+          {usesApple ? (
+            <Text variant="meta" color="muted">
+              {t(hasNativeApple ? 'deleteAccount.appleSheet' : 'deleteAccount.appleElsewhere')}
+            </Text>
+          ) : null}
         </View>
 
         {owned.isPending ? (
@@ -118,16 +126,20 @@ export default function DeleteAccountScreen() {
         loading={remove.isPending}
         onCancel={() => setConfirming(false)}
         onConfirm={() =>
-          remove.mutate(undefined, {
-            onSuccess: () => {
-              queryClient.clear();
-              router.replace('/welcome');
+          remove.mutate(
+            { usesApple },
+            {
+              onSuccess: (deleted) => {
+                if (!deleted) return setConfirming(false); // closed Apple's sheet
+                queryClient.clear();
+                router.replace('/welcome');
+              },
+              onError: () => {
+                setConfirming(false);
+                void owned.refetch(); // e.g. became an owner again meanwhile
+              },
             },
-            onError: () => {
-              setConfirming(false);
-              void owned.refetch(); // e.g. became an owner again meanwhile
-            },
-          })
+          )
         }
       />
     </Screen>
