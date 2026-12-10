@@ -302,6 +302,8 @@
     "step": "Step {{current}} of {{total}}",
     "handle": {
       "title": "Pick your handle",
+      "signedInAs": "Signed in as {{email}}",
+      "signOut": "Already have an account? Sign out and use it",
       "titleWithName": "Your name and handle",
       "bodyWithName": "Check the name people will see, then pick your @name. People can find you by it.",
       "body": "Your @name on Arriv. People can find you by it. We made one from your name; keep it or pick your own.",

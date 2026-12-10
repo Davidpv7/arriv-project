@@ -1,17 +1,18 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
-import { Input } from '@/components/ds';
-import { useSignInMethods } from '@/features/auth/session';
+import { Input, Text } from '@/components/ds';
+import { useSignOut } from '@/features/auth/api';
+import { useSession, useSignInMethods } from '@/features/auth/session';
 import { useErrorText } from '@/i18n/useErrorText';
 import { ONBOARDING_STEPS, useOnboarding } from '@/features/onboarding/store';
 import { useHandleStatus, useMyProfile, useSaveProfile } from '@/features/profile/api';
 import { HandleField } from '@/features/profile/components/HandleField';
 import { handleSaveErrorKey, isWellFormedHandle } from '@/features/profile/handles';
 import { StepLayout } from '@/features/shared/StepLayout';
-import { colors } from '@/theme/tokens';
+import { colors, space, touchTarget } from '@/theme/tokens';
 
 /** What the database calls a new account when Google or Apple didn't send a name. */
 const NO_NAME = 'Traveller';
@@ -89,6 +90,7 @@ function HandleForm({
         onPress: next,
       }}
       error={save.error && !saveError ? t('common.error') : undefined}
+      footer={<WrongAccount />}
     >
       {askName ? (
         <Input
@@ -121,3 +123,37 @@ function HandleForm({
     </StepLayout>
   );
 }
+
+/**
+ * The way out of a new account made by mistake, e.g. Apple with a hidden email when they
+ * already had an account with a password.
+ */
+function WrongAccount() {
+  const { t } = useTranslation();
+  const { session } = useSession();
+  const signOut = useSignOut();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={signOut.isPending}
+      onPress={() => signOut.mutate()}
+      style={styles.wrongAccount}
+    >
+      <Text variant="meta" color="muted" align="center">
+        {t('onboarding.handle.signedInAs', { email: session?.user.email ?? '' })}
+      </Text>
+      <Text variant="meta" color="rust" align="center">
+        {t('onboarding.handle.signOut')}
+      </Text>
+      {signOut.isError ? (
+        <Text variant="meta" color="rust" align="center" accessibilityLiveRegion="polite">
+          {t('common.error')}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrongAccount: { minHeight: touchTarget, justifyContent: 'center', paddingVertical: space[2] },
+});

@@ -17,6 +17,8 @@ export type StepLayoutProps = {
   primary: { label: string; onPress: () => void; disabled?: boolean; loading?: boolean };
   onSkip?: () => void;
   error?: string;
+  /** Small print or a link under the buttons. */
+  footer?: ReactNode;
 };
 
 /** Shared frame for step-by-step flows (onboarding, starting a crew): step count, question, content, actions. */
@@ -30,6 +32,7 @@ export function StepLayout({
   primary,
   onSkip,
   error,
+  footer,
 }: StepLayoutProps) {
   const { t } = useTranslation();
   return (
@@ -63,6 +66,7 @@ export function StepLayout({
             <Button label={t('common.skip')} variant="secondary" fullWidth onPress={onSkip} />
           )}
         </View>
+        {footer}
       </View>
     </Screen>
   );
