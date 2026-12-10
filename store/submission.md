@@ -6,7 +6,7 @@ What the answers are based on:
 
 - Sign-in is by email and password, Google or Apple. All three are on iPhone, Android and web, so the app meets Apple's rule about offering a private option next to Google.
 - Google and Apple send a name and email address. Google also sends a profile picture link, which Arriv doesn't use.
-- The owner dashboard counts totals (people joining, people active) from account and sign-in records we already keep. That is why **Analytics** is a purpose for User ID. Nothing goes to another company.
+- The owner dashboard counts totals (people joining, people active, top home countries and cities) from records we already keep. That is why **Analytics** is a purpose for a few types below. Nothing goes to another company.
 - **No** third-party analytics, crash reporting, advertising or tracking SDKs. No location permission. Camera and photos are used only when the person picks a photo or document.
 - Location data (EXIF) is removed from photos before upload.
 - Data is stored by Supabase in Sydney. Expo, Apple and Google deliver push notifications. These are service providers, not "sharing" or "third parties" in the store forms' terms.
@@ -22,7 +22,7 @@ For every type below:
 
 - **Linked to the user's identity:** Yes
 - **Used for tracking:** No
-- **Purpose:** App Functionality. For **User ID**, tick **Analytics** too (new in 1.0.2).
+- **Purpose:** App Functionality. For **User ID** and **Other User Content**, tick **Analytics** too (new in 1.0.2).
 
 | Apple category | Data type           | What it is in Arriv                                                                                                                              |
 | -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -71,7 +71,7 @@ For every type below:
 - **Purposes:**
   - App functionality: every type
   - Account management: email, name, user IDs
-  - Analytics: user IDs (new in 1.0.2: the owner's totals of people joining and active)
+  - Analytics: user IDs and other info (new in 1.0.2: the owner's totals of people joining and active, and of countries and cities)
   - Fraud prevention, security and compliance: email, user IDs, messages, other user-generated content (used to review reports)
 
 | Google section      | Data type                    | What it is in Arriv                                |
