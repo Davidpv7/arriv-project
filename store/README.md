@@ -30,16 +30,18 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 - [x] Paste the listing, App Privacy and age rating answers (5 Dec 2026; age rating overridden to 18+)
 - [x] Upload `screenshots/apple-6.3/` in order (1 → 6); the iPhone slot now asks for 1206×2622
 - [x] Add the reviewer login and notes (App Review Information); release set to manual
-- [x] Build 1.0.0 (3), from `main` after the legal fixes
+- [x] Build 1.0.0 (3), from `main` after the legal fixes. Released; 1.0.1 live since 10 Dec 2026
 - [ ] Availability: Australia plus 24 countries where most visa holders come from (list and exclusions in [submission.md](submission.md), section 4), on both stores. Price: free.
-- [ ] Submit for review
+- [ ] 1.0.2: update App Privacy and the reviewer notes ([submission.md](submission.md), sections 1 and 6), then submit for review
 
 **Google Play (Play Console)**
 
 - [x] Create the developer account (done by 3 Dec 2026)
 - [x] Verify access to an Android device (Play Console app, signed in on a real Android phone; an emulator doesn't count)
 - [x] Upload the first production build (`.aab`) by hand: 1.0.0 (2), sent to closed testing review 5 Dec 2026
-- [ ] Closed test: at least 12 testers for 14 days in a row (check Android push on a real phone here)
+- [x] Android push checked on a real phone (9 Dec 2026, internal testing)
+- [ ] 1.0.2: update Data safety ([submission.md](submission.md), section 2)
+- [ ] Closed test: at least 12 testers for 14 days in a row
 - [x] Paste the listing, Data safety and content rating answers; App access → reviewer login; child safety standards (`/child-safety`)
 - [ ] Upload `screenshots/google/`, `feature-graphic.png` and `icon-512.png` (re-upload the phone screenshots: the first set showed a dev-server button)
 - [ ] Apply for production access, then publish
