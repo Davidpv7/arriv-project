@@ -179,7 +179,6 @@ function Activity({ d }: { d: Dashboard }) {
   return (
     <Section title={t('dashboard.activity')}>
       <Rows
-        note={t('dashboard.activityNote')}
         rows={[
           [t('dashboard.posts'), a.posts.week, before(a.posts.previous)],
           [t('dashboard.comments'), a.comments.week, before(a.comments.previous)],

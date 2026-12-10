@@ -35,7 +35,7 @@ Merge only when we're ready to build: the app version goes to 1.0.2, and from th
 3. Set `EXPO_PUBLIC_AUTH_GOOGLE` and `EXPO_PUBLIC_AUTH_APPLE` to `true` in EAS (preview and production) and in Vercel.
 4. To test before release: `npx eas-cli build --platform ios --profile testflight` switches both buttons on for that build only, and it gets no production updates. Never submit that build for App Store review.
 5. Build 1.0.2 for both stores and run the checks below before releasing.
-6. Update `store/submission.md` and the reviewer notes, which say email and password only.
+6. Paste the new privacy answers and reviewer notes from `store/submission.md` into both stores when submitting 1.0.2.
 
 ## 4. Checks on real devices
 
