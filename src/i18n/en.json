@@ -1411,6 +1411,7 @@
             "• Activity: communities you join or create, your connections, people you block, reports you make and your notification settings.",
             "• Device: if you allow notifications, a push notification token for your device and its platform (iOS or Android).",
             "• Sign-ins: when you joined, how you sign in, and when the app last refreshed your sign-in.",
+            "• App updates: when the phone app checks for an update, it sends a random ID made for that installation, its version and, if the app recently failed to open, details of the failure. The ID isn't taken from your phone or your account.",
             "• Technical: our hosting providers keep standard logs, such as IP addresses and the time of requests, for security and reliability.",
             "We don't use advertising or tracking, or analytics tools from other companies."
           ]
@@ -1451,6 +1452,7 @@
             "We use trusted providers to run Arriv. They process information only to provide their services to us.",
             "• Supabase stores our database and files and handles sign-in. Your data is stored in Sydney, Australia.",
             "• Expo delivers push notifications. The text of a notification (for example, who commented and a short preview) and your device token pass through Expo's service in the United States.",
+            "• Expo also delivers app updates to the phone app. It receives the update information described above and your IP address, and uses them to send the right version and to count installs and failed updates.",
             "• Apple and Google deliver notifications to your device, and handle sign-in if you choose to sign in with them.",
             "• Vercel hosts the Arriv website and web app, and may process technical logs outside Australia.",
             "Because of this, some information may be handled in the United States and other countries where these providers operate."
