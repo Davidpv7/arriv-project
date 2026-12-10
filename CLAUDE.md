@@ -9,7 +9,7 @@ Mobile-first social network for people living in Australia on a visa, or plannin
 - Design: travel & passport style. Tokens live in `src/theme/tokens.ts`. Build screens only from `src/components/ds/`.
 
 ## Stack
-Expo (React Native) + Expo Router, TypeScript strict · Supabase (Postgres, Auth, Storage, Realtime, Edge Functions) · TanStack Query · Zustand (UI state only) · react-hook-form + zod · react-native-svg · i18next · Expo Notifications. One codebase for iOS, Android and web.
+Expo (React Native) + Expo Router, TypeScript strict · Supabase (Postgres, Auth, Storage, Realtime, Edge Functions) · TanStack Query · Zustand (UI state only) · react-hook-form + zod · react-native-svg · i18next · Expo Notifications · Sentry (crash reports). One codebase for iOS, Android and web.
 
 ## Commands
 - `npx expo start`: run the app (press i / a / w)
@@ -25,6 +25,7 @@ Expo (React Native) + Expo Router, TypeScript strict · Supabase (Postgres, Auth
 - **Grant table privileges explicitly.** The hosted project exposes nothing by default (local now matches): in the same migration, `grant` what `authenticated` needs (select/delete, plus column-level insert/update) and `grant select, insert, update, delete … to service_role`. RLS decides rows; grants decide whether the table is usable at all. `supabase/tests/100_api_privileges.test.sql` checks this.
 - **Backpack files are owner-only.** Never add a policy that lets another user read `documents` or the `backpack` bucket (lawyer sharing comes later via `document_shares`).
 - Never change an applied migration; add a new one.
+- **Crash reports carry no personal data.** Sentry sends only what `src/lib/crashScrub.ts` lists: no breadcrumbs, replay, tracing, logs or account IDs. If you change it, update the privacy policy and `store/submission.md` in the same PR.
 - Never put the Supabase service-role key in the app. It's only for Edge Functions.
 - Use generated types from `src/types/database.ts`; no `any`.
 - Data access goes in `src/features/<area>/api.ts` as TanStack Query hooks; screens don't call Supabase directly.

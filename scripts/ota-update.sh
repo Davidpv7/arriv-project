@@ -35,7 +35,7 @@ OUT=dist-update
 rm -rf "$OUT"
 echo "→ Bundling iOS + Android with the EAS production environment…"
 npx eas-cli env:exec production \
-  "npx expo export --platform ios --platform android --output-dir $OUT" \
+  "npx expo export --platform ios --platform android --source-maps external --output-dir $OUT" \
   --non-interactive
 
 for platform in ios android; do
@@ -52,8 +52,12 @@ for platform in ios android; do
     echo "✋ The $platform bundle has no hosted Supabase URL. Not publishing." >&2
     exit 1
   fi
+  if ! grep -aq 'ingest\.de\.sentry\.io' "$bundle"; then
+    echo "✋ The $platform bundle has no Sentry DSN, so crash reports would stop. Not publishing." >&2
+    exit 1
+  fi
 done
-echo "✓ Bundles point at hosted Supabase."
+echo "✓ Bundles point at hosted Supabase and send crash reports."
 
 npx eas-cli update \
   --channel production \
@@ -63,6 +67,10 @@ npx eas-cli update \
   --input-dir "$OUT" \
   --message "$MESSAGE" \
   --non-interactive
+
+# Crash reports from this update show our code, not the minified bundle.
+npx eas-cli env:exec production "npx sentry-expo-upload-sourcemaps $OUT" --non-interactive \
+  || echo "⚠️  Published, but the source maps weren't uploaded: crash reports will be hard to read." >&2
 
 rm -rf "$OUT"
 echo "✓ Published. Users get it the next time they fully reopen Arriv."

@@ -198,7 +198,7 @@ Open points:
 | Travel-theme visuals | **react-native-svg** + design-system tokens | Stamps, tags, perforations, postmarks |
 | App data & forms | TanStack Query, Zustand, react-hook-form + zod, i18next | |
 
-Web hosting: Vercel (decided 26 Nov 2026). Not yet decided: analytics, error monitoring, search (Postgres full-text to start).
+Web hosting: Vercel (decided 26 Nov 2026). Error monitoring: Sentry, data in Germany, crash reports only (decided 10 Dec 2026). Not yet decided: analytics, search (Postgres full-text to start).
 
 ## 9. Official information (Home Affairs)
 
@@ -240,7 +240,7 @@ Web hosting: Vercel (decided 26 Nov 2026). Not yet decided: analytics, error mon
 - Home Affairs automation after v1
 - Moderation tools, policy and first moderators
 - Secondary screens: notifications, settings, composer, community detail, onboarding steps
-- Analytics, error monitoring (web hosting decided 26 Nov 2026: Vercel; app icon decided: the stamp)
+- Analytics (error monitoring decided 10 Dec 2026: Sentry; web hosting decided 26 Nov 2026: Vercel; app icon decided: the stamp)
 
 ## 12. Next steps
 

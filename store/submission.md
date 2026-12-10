@@ -1,6 +1,6 @@
 # Store submission: privacy answers and listing text
 
-Drafted 3 Dec 2026, updated 10 Dec 2026 for version 1.0.2 (Google and Apple sign-in, owner dashboard) and to add what `expo-updates` sends (in the app since 1.0.1), from the database schema, `app.json` and the privacy policy (`/privacy`). Copy these into App Store Connect and Google Play Console. If the app starts collecting something new (analytics, crash reports, location, payments), update this file, the privacy policy and both store forms together.
+Drafted 3 Dec 2026, updated 10 Dec 2026 for version 1.0.2 (Google and Apple sign-in, owner dashboard) and to add what `expo-updates` sends (in the app since 1.0.1). Lines marked **1.0.3** are for crash reports (Sentry): add them when you submit that version, not before. Written from the database schema, `app.json` and the privacy policy (`/privacy`). Copy these into App Store Connect and Google Play Console. If the app starts collecting something new (analytics, crash reports, location, payments), update this file, the privacy policy and both store forms together.
 
 What the answers are based on:
 
@@ -8,9 +8,10 @@ What the answers are based on:
 - Google and Apple send a name and email address. Google also sends a profile picture link, which Arriv doesn't use.
 - The owner dashboard counts totals (people joining, people active, top home countries and cities) from records we already keep. That is why **Analytics** is a purpose for a few types below. Nothing goes to another company.
 - `expo-updates` (over-the-air fixes) sends Expo a random install ID each time it checks for an update and, if the app failed to launch, the error text and the IDs of the failed updates. Expo says to declare this as a device ID and crash data: https://docs.expo.dev/eas-update/store-privacy-declarations/
-- **No** third-party analytics, advertising or tracking SDKs, and no separate crash reporting tool. No location permission. Camera and photos are used only when the person picks a photo or document.
+- **No** third-party analytics, advertising or tracking SDKs, and no separate crash reporting tool before 1.0.3.
+- **1.0.3:** Sentry receives crash reports (iPhone, Android and web) and stores them in Germany. They hold the error, where it happened in our code, the device model, system and app version, technical details such as memory and battery, and, for crashes in native code, a random install ID and the app's permissions. They never hold the account, messages, documents, web addresses or screen contents, and Sentry is set not to store IP addresses or location. No advertising, replay, tap tracking or performance tracking. What is sent is decided in `src/lib/crashReporting.ts` and `src/lib/crashScrub.ts`. No location permission. Camera and photos are used only when the person picks a photo or document.
 - Location data (EXIF) is removed from photos before upload.
-- Data is stored by Supabase in Sydney. Expo, Apple and Google deliver push notifications, and Expo delivers app updates. These are service providers, not "sharing" or "third parties" in the store forms' terms.
+- Data is stored by Supabase in Sydney. Expo, Apple and Google deliver push notifications, and Expo delivers app updates. From 1.0.3, Sentry receives crash reports. These are service providers, not "sharing" or "third parties" in the store forms' terms.
 - People can delete their account in Settings.
 
 ---
@@ -21,28 +22,29 @@ What the answers are based on:
 
 For every type below:
 
-- **Linked to the user's identity:** Yes, except **Crash Data**: No
+- **Linked to the user's identity:** Yes, except **Crash Data** and **Other Diagnostic Data**: No
 - **Used for tracking:** No
 - **Purpose:** App Functionality. For **User ID** and **Other User Content**, tick **Analytics** too (new in 1.0.2). For **Device ID**, also tick **Analytics** (Expo counts installs per update).
 
-| Apple category | Data type           | What it is in Arriv                                                                                                                              |
-| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Contact Info   | Email Address       | Sign-in email, typed or sent by Google or Apple                                                                                                  |
-| Contact Info   | Name                | Display name on the profile                                                                                                                      |
-| User Content   | Photos or Videos    | Profile photo, post photos, photos in chats and in the Backpack                                                                                  |
-| User Content   | Other User Content  | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass |
-| User Content   | Customer Support    | Reports someone sends about content or people                                                                                                    |
-| Messages       | Other User Messages | Chat messages                                                                                                                                    |
-| Identifiers    | User ID             | Account ID and @handle                                                                                                                           |
-| Identifiers    | Device ID           | Push notification token (only if notifications are allowed), and the random install ID sent to Expo when checking for updates                    |
-| Diagnostics    | Crash Data          | Launch error text and failed update IDs sent to Expo. Purpose: App Functionality                                                                 |
+| Apple category | Data type             | What it is in Arriv                                                                                                                                                     |
+| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contact Info   | Email Address         | Sign-in email, typed or sent by Google or Apple                                                                                                                         |
+| Contact Info   | Name                  | Display name on the profile                                                                                                                                             |
+| User Content   | Photos or Videos      | Profile photo, post photos, photos in chats and in the Backpack                                                                                                         |
+| User Content   | Other User Content    | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass                        |
+| User Content   | Customer Support      | Reports someone sends about content or people                                                                                                                           |
+| Messages       | Other User Messages   | Chat messages                                                                                                                                                           |
+| Identifiers    | User ID               | Account ID and @handle                                                                                                                                                  |
+| Identifiers    | Device ID             | Push notification token (only if notifications are allowed), and the random install ID sent to Expo when checking for updates and, from 1.0.3, the one in crash reports |
+| Diagnostics    | Crash Data            | Launch error text and failed update IDs sent to Expo. **1.0.3:** crash reports sent to Sentry. Purpose: App Functionality                                               |
+| Diagnostics    | Other Diagnostic Data | **1.0.3:** device model, system version, memory and battery level in a crash report. Purpose: App Functionality                                                         |
 
 **Do not declare:**
 
 - **Location:** the app never reads device location. The city is typed or picked by the person, so it's covered under Other User Content.
 - **Sensitive Info:** Apple's list (ethnicity, health, religion, sexual orientation and so on) doesn't include nationality or visa status.
 - **Usage Data:** the app doesn't record what people tap or view. The dashboard only counts accounts, sign-ins and posts that already exist.
-- **Other Diagnostics (Performance Data, Other Diagnostic Data):** none collected.
+- **Performance Data:** none collected. Before 1.0.3, the same goes for Other Diagnostic Data.
 - **Purchases, Financial Info, Health, Contacts, Browsing/Search History:** none collected.
 
 **Privacy policy URL:** https://arrivsocial.com/privacy
@@ -69,29 +71,30 @@ For every type below:
 - **Collected:** Yes. **Shared:** No.
 - **Processed ephemerally:** No
 - **Required or optional:**
-  - Required: email, name, user IDs, device or other IDs, crash logs
+  - Required: email, name, user IDs, device or other IDs, crash logs, diagnostics (1.0.3)
   - Optional: everything else
 - **Purposes:**
-  - App functionality: every type except crash logs
+  - App functionality: every type except crash logs and diagnostics
   - Account management: email, name, user IDs
-  - Analytics: user IDs and other info (new in 1.0.2: the owner's totals of people joining and active, and of countries and cities), device or other IDs and crash logs (what Expo receives when the app checks for updates)
+  - Analytics: user IDs and other info (new in 1.0.2: the owner's totals of people joining and active, and of countries and cities), device or other IDs and crash logs (what Expo receives when the app checks for updates and, from 1.0.3, crash reports), diagnostics (1.0.3)
   - Fraud prevention, security and compliance: email, user IDs, messages, other user-generated content (used to review reports)
 
-| Google section           | Data type                    | What it is in Arriv                                                                       |
-| ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------- |
-| Personal info            | Name                         | Display name                                                                              |
-| Personal info            | Email address                | Sign-in email, typed or sent by Google or Apple                                           |
-| Personal info            | User IDs                     | Account ID and @handle                                                                    |
-| Personal info            | Other info                   | Home country, city, arrival date, visa subclass                                           |
-| Photos and videos        | Photos                       | Profile, post, chat and Backpack photos                                                   |
-| Files and docs           | Files and docs               | Backpack documents and files sent in chats                                                |
-| Messages                 | Other in-app messages        | Chat messages                                                                             |
-| App activity             | Other user-generated content | Posts, comments, Journey stamps and notes, reports                                        |
-| App activity             | Other actions                | Joining communities, connections, blocks, likes                                           |
-| Device or other IDs      | Device or other IDs          | Push notification token, and the random install ID sent to Expo when checking for updates |
-| App info and performance | Crash logs                   | Launch error text and failed update IDs sent to Expo                                      |
+| Google section           | Data type                    | What it is in Arriv                                                                                                                 |
+| ------------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Personal info            | Name                         | Display name                                                                                                                        |
+| Personal info            | Email address                | Sign-in email, typed or sent by Google or Apple                                                                                     |
+| Personal info            | User IDs                     | Account ID and @handle                                                                                                              |
+| Personal info            | Other info                   | Home country, city, arrival date, visa subclass                                                                                     |
+| Photos and videos        | Photos                       | Profile, post, chat and Backpack photos                                                                                             |
+| Files and docs           | Files and docs               | Backpack documents and files sent in chats                                                                                          |
+| Messages                 | Other in-app messages        | Chat messages                                                                                                                       |
+| App activity             | Other user-generated content | Posts, comments, Journey stamps and notes, reports                                                                                  |
+| App activity             | Other actions                | Joining communities, connections, blocks, likes                                                                                     |
+| Device or other IDs      | Device or other IDs          | Push notification token, and the random install ID sent to Expo when checking for updates and, from 1.0.3, the one in crash reports |
+| App info and performance | Crash logs                   | Launch error text and failed update IDs sent to Expo. **1.0.3:** crash reports sent to Sentry                                       |
+| App info and performance | Diagnostics                  | **1.0.3:** device model, system version, memory and battery level in a crash report                                                 |
 
-**Do not declare:** Location, Financial info, Health and fitness, Contacts, Calendar, Audio, Web browsing, Diagnostics (under App info and performance; only Crash logs is declared).
+**Do not declare:** Location, Financial info, Health and fitness, Contacts, Calendar, Audio, Web browsing, Diagnostics before 1.0.3.
 
 ---
 

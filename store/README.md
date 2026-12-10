@@ -65,7 +65,7 @@ First decide what kind of change it is:
 ### Over the air (JS-only fixes)
 
 1. Merge the PRs, then `git checkout main && git pull`.
-2. `npm run update:production -- "Fix crash when opening an empty chat"`. The script refuses to run off `main` or with local changes, bundles with the EAS **production** environment (the local `.env` points at local Supabase) and checks the bundle points at hosted Supabase before publishing.
+2. `npm run update:production -- "Fix crash when opening an empty chat"`. The script refuses to run off `main` or with local changes, bundles with the EAS **production** environment (the local `.env` points at local Supabase) and checks the bundle points at hosted Supabase and sends crash reports before publishing. Afterwards it uploads the source maps to Sentry.
 3. People get it the next time they fully close and reopen Arriv (it downloads in the background, then applies on the next launch).
 
 Updates go only to builds with the same `version` in `app.json` (`runtimeVersion` policy `appVersion`). That's what keeps a JS update from landing on a build that lacks a native package it needs, so **any native change must come with a version bump** (1.0.0 → 1.0.1). To roll back a bad update: `npx eas-cli update:rollback` (or republish the previous commit).
@@ -78,6 +78,15 @@ Apple allows over-the-air bug fixes and small changes, not changing what the app
 2. `npx eas-cli build --platform all --profile production` (≈15–30 min per platform, plus queue).
 3. `npx eas-cli submit --platform ios` → App Store Connect: new version, "What's New", pick the build, submit (review ≈ 24–48 h).
 4. `npx eas-cli submit --platform android` → goes to the closed-testing track (`alpha` in `eas.json`). Once Arriv is in production, change `track` to `production` (and use `"releaseStatus": "draft"` if you'd rather press Roll out yourself).
+
+### Crash reports (Sentry)
+
+Crashes from iPhone, Android and web arrive in the `arriv` project at https://jose-david-perez-vazquez.sentry.io, stored in Germany.
+
+- **What is sent** is decided in `src/lib/crashReporting.ts` (which parts of Sentry run) and `src/lib/crashScrub.ts` (which fields leave the device). If you change either, update the privacy policy and [submission.md](submission.md) too.
+- **Crashes in native code skip that filter.** The phone sends them itself, so Sentry removes the rest when they arrive. Keep these on in Sentry: Settings → Security & Privacy (data scrubber, default scrubbers, no IP addresses), and in the `arriv` project, Security & Privacy → Advanced Data Scrubbing (removes location, time zone, language, battery temperature, storage and network type, plus links and emails in messages).
+- **`EXPO_PUBLIC_SENTRY_DSN`** must be set in EAS (production and preview) and in Vercel. Without it, crash reports are off. It isn't a secret.
+- **`SENTRY_AUTH_TOKEN`** must be set in the same places, and is a secret. It uploads the source maps that make reports readable. Without it, EAS store builds fail; the web build still works, but its reports are hard to read. Use **sensitive** visibility in EAS, not secret, because over-the-air updates need to read it.
 
 ### Google Play service account (one-off, for `eas submit`)
 

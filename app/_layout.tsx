@@ -17,10 +17,12 @@ import { KeyboardDoneBar } from '@/components/ds';
 
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { useMyProfile } from '@/features/profile/api';
+import { startCrashReporting } from '@/lib/crashReporting';
 import { queryClient } from '@/lib/query-client';
 import { colors } from '@/theme/tokens';
 import { useDocumentTitle } from '@/lib/documentTitle';
 
+startCrashReporting();
 void SplashScreen.preventAutoHideAsync();
 
 // When a guard blocks a route, fall back to `index`, which sends the person to the right place.
