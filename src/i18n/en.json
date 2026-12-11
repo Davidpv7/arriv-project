@@ -1412,6 +1412,7 @@
             "• Device: if you allow notifications, a push notification token for your device and its platform (iOS or Android).",
             "• Sign-ins: when you joined, how you sign in, and when the app last refreshed your sign-in.",
             "• App updates: when the phone app checks for an update, it sends a random ID made for that installation, its version and, if the app recently failed to open, details of the failure. The ID isn't taken from your phone or your account.",
+            "• Crash reports: if Arriv crashes or something goes wrong, the app sends a report so we can fix it. It says what failed and where in our code, with your device model, system version, app version, technical details such as free memory and battery level, and, for some crashes, which permissions Arriv has and a random ID made for that installation. We don't add your name, account, messages or documents, and we filter out details such as links and email addresses.",
             "• Technical: our hosting providers keep standard logs, such as IP addresses and the time of requests, for security and reliability.",
             "We don't use advertising or tracking, or analytics tools from other companies."
           ]
@@ -1453,6 +1454,7 @@
             "• Supabase stores our database and files and handles sign-in. Your data is stored in Sydney, Australia.",
             "• Expo delivers push notifications. The text of a notification (for example, who commented and a short preview) and your device token pass through Expo's service in the United States.",
             "• Expo also delivers app updates to the phone app. It receives the update information described above and your IP address, and uses them to send the right version and to count installs and failed updates.",
+            "• Sentry receives crash reports and stores them in Germany for up to 90 days. We have set it not to store your IP address or location.",
             "• Apple and Google deliver notifications to your device, and handle sign-in if you choose to sign in with them.",
             "• Vercel hosts the Arriv website and web app, and may process technical logs outside Australia.",
             "Because of this, some information may be handled in the United States and other countries where these providers operate."
