@@ -1,16 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Button, ChoiceList, Input, Text } from '@/components/ds';
+import { Button, ChoiceList, Input, KEYBOARD_BEHAVIOR, Text } from '@/components/ds';
 import {
   REPORT_REASONS,
   useReport,
@@ -48,10 +40,7 @@ function ReportBody({
   const [details, setDetails] = useState('');
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <KeyboardAvoidingView style={styles.flex} behavior={KEYBOARD_BEHAVIOR}>
       <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel={t('common.cancel')}>
         <Pressable style={styles.card} accessibilityViewIsModal>
           {report.isSuccess ? (

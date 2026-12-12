@@ -44,6 +44,14 @@ export type ScreenProps = {
   footer?: ReactNode;
 };
 
+/**
+ * How screens and dialogs make room for the keyboard: by adding space below themselves,
+ * on iPhone and Android alike. Android used to shrink the whole app for the keyboard,
+ * but the app now draws edge to edge (behind the system bars), and then Android no
+ * longer does that, so fields near the bottom ended up behind the keyboard.
+ */
+export const KEYBOARD_BEHAVIOR = Platform.OS === 'web' ? undefined : ('padding' as const);
+
 /** Space kept between a focused field and the keyboard. */
 const REVEAL_MARGIN = space[4];
 const CONTENT_PAD = space[6];
@@ -64,9 +72,9 @@ export function useRevealOnFocus() {
 
 /**
  * Screen container: paper ground, safe areas, 20px side padding, max width for wide web.
- * Keyboard: the screen shrinks to the space above the keyboard (iOS; Android resizes
- * the window itself), and a scrolling screen scrolls the focused field into view. So
- * screens don't wrap themselves in a KeyboardAvoidingView (two of them double the gap).
+ * Keyboard: the screen shrinks to the space above the keyboard (KEYBOARD_BEHAVIOR), and a
+ * scrolling screen scrolls the focused field into view. So screens don't wrap themselves
+ * in a KeyboardAvoidingView (two of them double the gap).
  */
 export function Screen({
   children,
@@ -115,10 +123,7 @@ export function Screen({
   }, [scroll, reveal]);
 
   return (
-    <KeyboardAvoidingView
-      style={[styles.flex, bg]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <KeyboardAvoidingView style={[styles.flex, bg]} behavior={KEYBOARD_BEHAVIOR}>
       <SafeAreaView style={[styles.flex, bg]} edges={edges}>
         <RevealContext.Provider value={reveal}>
           {scroll ? (
@@ -134,6 +139,9 @@ export function Screen({
               scrollEventThrottle={scrollEventThrottle ?? 32}
               onLayout={(e) => {
                 viewport.current = e.nativeEvent.layout.height;
+                // The screen just made room for the keyboard: now the field can be
+                // scrolled above it (on Android this comes after the keyboard event).
+                if (Platform.OS !== 'web' && Keyboard.isVisible()) reveal();
               }}
               // Scrolling hides the keyboard; taps on buttons still work while it's open.
               keyboardDismissMode="on-drag"

@@ -5,7 +5,6 @@ import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -21,6 +20,7 @@ import {
   Screen,
   Text,
   type ActionSheetAction,
+  KEYBOARD_BEHAVIOR,
 } from '@/components/ds';
 import { useUserId } from '@/features/auth/session';
 import {
@@ -150,10 +150,7 @@ function Chat({ conversation, embedded }: { conversation: Conversation; embedded
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <KeyboardAvoidingView style={styles.flex} behavior={KEYBOARD_BEHAVIOR}>
       <SafeAreaView style={styles.flex} edges={embedded ? [] : ['top']}>
         <View style={styles.inner}>
           <ChatHeader conversation={conversation} title={title} other={other} embedded={embedded} />
