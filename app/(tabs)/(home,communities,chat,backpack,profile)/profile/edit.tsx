@@ -14,6 +14,7 @@ import {
 import { CityField } from '@/features/profile/components/CityField';
 import { CountryField } from '@/features/profile/components/CountryField';
 import { HandleField } from '@/features/profile/components/HandleField';
+import { ProfilePhotoField } from '@/features/profile/components/ProfilePhotoField';
 import { dayMonthYear } from '@/features/profile/format';
 import { handleSaveErrorKey, nextHandleChange } from '@/features/profile/handles';
 import { VisaFields } from '@/features/profile/components/VisaFields';
@@ -95,6 +96,7 @@ function EditProfileForm({ profile }: { profile: ProfileWithVisa }) {
           backLabel={t('common.back')}
           title={t('profile.editTitle')}
         />
+        <ProfilePhotoField profile={profile} />
         <Controller
           control={control}
           name="displayName"

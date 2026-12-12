@@ -90,12 +90,31 @@ describe('TabBar', () => {
       communities: 'Communities',
       create: 'Create',
       chat: 'Chat',
-      backpack: 'My Backpack',
+      profile: 'Profile',
     };
     await render(withSafeArea(<TabBar active="chat" labels={labels} onPress={onPress} />));
     await fireEvent.press(screen.getByLabelText('Create'));
     expect(onPress).toHaveBeenCalledWith('create');
     expect(screen.getByRole('tab', { name: 'Chat' })).toHaveProp('accessibilityState', {
+      selected: true,
+    });
+  });
+
+  it('shows your initials on the Profile tab', async () => {
+    const labels: Record<TabKey, string> = {
+      home: 'Home',
+      communities: 'Communities',
+      create: 'Create',
+      chat: 'Chat',
+      profile: 'Profile',
+    };
+    await render(
+      withSafeArea(
+        <TabBar active="profile" labels={labels} onPress={jest.fn()} me={{ initials: 'AC' }} />,
+      ),
+    );
+    expect(screen.getByText('AC', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Profile' })).toHaveProp('accessibilityState', {
       selected: true,
     });
   });

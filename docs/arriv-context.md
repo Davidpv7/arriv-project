@@ -59,7 +59,7 @@ The whole app uses the language of travel. The user's migration journey is a tri
 | My Journey | **Passport page** where milestones are stamps (arrival, visa granted, first job), plus a dashed "Next stamp?" placeholder |
 | Visa guide | Each visa is a **ticket**: subclass on the stub; processing, fee and stay in mono; "Official page" + "Ask the crew" |
 | Lawyers ("Trusted guides") | **ID badges** with a round "Verified" postmark, registration number, client reviews, specialties, Message button (after v1) |
-| Profile | **Passport cover** (navy, photo, name, BRA → AUS, since date), visa-visibility control, stats stub, tabs Postcards / Stamps / Crews |
+| Profile | **Passport cover** (navy, photo, name, BRA → AUS, since date) with visa and connections inside it; then a crews button (yours: My Backpack + My crews), up to 3 stamps with a link to the Journey, and postcards. Kept short on purpose (12 Dec 2026): the passport and postcards come first |
 | Shortcuts | Perforated **postage stamps** (Journey, Passport; Lawyers later) |
 
 All main screens are sketched and linked as a clickable prototype.
@@ -86,7 +86,7 @@ Rule: navy text on coloured fills. Never white text on orange.
 ### Shape and details
 - Stamps and stickers are slightly rotated (tilt tokens: 2°, 6°, 12° for postmarks); cards, lists, inputs and text stay straight.
 - Dotted borders for postage stamps, dashed lines for perforations, double borders for round postmarks.
-- Navy bottom tab bar: Home, Communities, centre ＋ (yellow, perforated), Chat, Backpack. Active tab is an orange pill.
+- Navy bottom tab bar: Home, Communities, centre ＋ (yellow, perforated), Chat, Profile (your photo or initials). Active tab is an orange pill. Profile replaced Backpack in the phone tab bar on 12 Dec 2026, so people can always find their account; the Backpack opens from a Home shortcut stamp and from the top of your profile, and stays in the desktop sidebar.
 - Touch targets at least 44px.
 
 ### Components (in the design system)
@@ -119,7 +119,8 @@ The original web mockups were a **guide only**. Mobile is the priority. v1 scope
 - Attachments, images; sharing from Backpack sends a copy after confirmation
 - Pinned "shared experience, not advice" notice in group chats
 
-### My Backpack (own tab)
+### My Backpack
+- Phones open it from Home (shortcut stamp) and from the top of your profile (12 Dec 2026); desktop keeps it in the sidebar
 - A **personal drive** for immigration documents, such as passports, police checks, visa grant letters, and (later) documents from a lawyer or agent
 - Folders/categories, upload, view, download
 - Journey events can link to Backpack files
@@ -230,7 +231,7 @@ Web hosting: Vercel (decided 26 Nov 2026). Error monitoring: Sentry, data in Ger
 - [x] **Sign-in v1:** email + password, Google, Apple
 - [x] **Anyone can create a community** in v1 (25 Nov 2026); reporting is the safety net
 - [x] **One chat room per community** in v1 (26 Nov 2026); topic threads maybe later
-- [x] **Tab bar stays on every screen** (26 Nov 2026), except full-screen tasks (composer, start-a-crew wizard, onboarding). Each tab keeps its own history; tapping the active tab goes back to its top. No separate Home button. Done 26 Nov 2026 (per-tab stacks in `app/(tabs)/(home,communities,chat,backpack)/`).
+- [x] **Tab bar stays on every screen** (26 Nov 2026), except full-screen tasks (composer, start-a-crew wizard, onboarding). Each tab keeps its own history; tapping the active tab goes back to its top. No separate Home button. Done 26 Nov 2026 (per-tab stacks; shared screens in `app/(tabs)/(home,communities,chat,backpack,profile)/` since 12 Dec 2026).
 
 ## 11. Still open
 

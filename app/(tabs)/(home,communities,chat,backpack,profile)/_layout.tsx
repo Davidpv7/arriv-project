@@ -13,6 +13,7 @@ export const unstable_settings = {
   communities: { anchor: 'communities' },
   chat: { anchor: 'chat' },
   backpack: { anchor: 'backpack' },
+  profile: { anchor: 'me' },
 };
 
 export default function TabStackLayout() {

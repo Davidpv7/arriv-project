@@ -55,7 +55,15 @@ export default function BackpackTab() {
       maxWidth={wide ? 1120 : undefined}
     >
       <View style={styles.stack}>
-        <Header eyebrow={t('backpack.eyebrow')} title={t('backpack.title')} />
+        <Header
+          // Phones open the Backpack from Home or Profile (desktop has it in the sidebar).
+          onBack={
+            wide ? undefined : () => (router.canGoBack() ? router.back() : router.navigate('/me'))
+          }
+          backLabel={t('common.back')}
+          eyebrow={t('backpack.eyebrow')}
+          title={t('backpack.title')}
+        />
         <View style={styles.privacy}>
           <Icon name="lock" size={18} color="teal" />
           <Text variant="meta" color="muted" style={styles.flex}>

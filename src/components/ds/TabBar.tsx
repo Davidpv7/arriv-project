@@ -4,18 +4,19 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { colors, radius, rotate } from '@/theme/tokens';
 
+import { Avatar } from './Avatar';
 import { Icon, type IconName } from './Icon';
 
-export type TabKey = 'home' | 'communities' | 'create' | 'chat' | 'backpack';
+export type TabKey = 'home' | 'communities' | 'create' | 'chat' | 'profile';
 
 const ICONS: Record<Exclude<TabKey, 'create'>, IconName> = {
   home: 'home',
   communities: 'communities',
   chat: 'chat',
-  backpack: 'backpack',
+  profile: 'person',
 };
 
-const ORDER: TabKey[] = ['home', 'communities', 'create', 'chat', 'backpack'];
+const ORDER: TabKey[] = ['home', 'communities', 'create', 'chat', 'profile'];
 
 export type TabBarProps = {
   active: Exclude<TabKey, 'create'>;
@@ -28,6 +29,8 @@ export type TabBarProps = {
   dots?: Partial<Record<Exclude<TabKey, 'create'>, boolean>>;
   /** Screen-reader suffix for a tab with a dot, e.g. "unread messages" (from i18n). */
   dotLabel?: string;
+  /** Your photo (or initials) as the Profile tab's icon. Without it: a person icon. */
+  me?: { initials: string; uri?: string | null };
 };
 
 const PLUS = 62;
@@ -40,6 +43,7 @@ export function TabBar({
   ignoreSafeArea = false,
   dots,
   dotLabel,
+  me,
 }: TabBarProps) {
   const insets = useSafeAreaInsets();
   const bottom = ignoreSafeArea ? 14 : Math.max(14, insets.bottom);
@@ -96,7 +100,13 @@ export function TabBar({
               pressed && styles.pressed,
             ]}
           >
-            <Icon name={ICONS[key]} size={26} color={isActive ? 'navy' : 'onNavy'} />
+            {key === 'profile' && me ? (
+              <View style={[styles.me, isActive && styles.meActive]}>
+                <Avatar initials={me.initials} uri={me.uri} size={30} fill="sky" />
+              </View>
+            ) : (
+              <Icon name={ICONS[key]} size={26} color={isActive ? 'navy' : 'onNavy'} />
+            )}
             {dot && <View style={styles.dot} />}
           </Pressable>
         );
@@ -135,5 +145,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.navy,
   },
+  me: { borderRadius: radius.pill, borderWidth: 2, borderColor: colors.onNavy },
+  meActive: { borderColor: colors.navy },
   pressed: { opacity: 0.85 },
 });
