@@ -397,7 +397,10 @@
   },
   "profile": {
     "eyebrow": "Passport · Arriv",
-    "badges": { "founder": "Founder", "founding_member": "Founding member" },
+    "badges": {
+      "founder": "Founder",
+      "founding_member": "Founding member"
+    },
     "since": "Since {{date}}",
     "route": "{{from}} → AUS",
     "visa": "Visa",
@@ -704,7 +707,71 @@
       "note": "Crews are for sharing experience, not giving immigration advice."
     },
     "pickTitle": "Pick a crew",
-    "pickBody": "Choose a community on the departures board to see its gate, postcards and chat."
+    "pickBody": "Choose a crew on the left to see its gate, postcards and chat.",
+    "yourCrews": "Your crews",
+    "seeAll": "See all",
+    "browseTitle": "Browse by type",
+    "trendingTitle": "Trending this week",
+    "searchResults": "Crews matching your search",
+    "nearMe": "Near me",
+    "crewCount_one": "{{count}} crew",
+    "crewCount_other": "{{count}} crews",
+    "browse": {
+      "eyebrow": "Browse · {{kind}}",
+      "titles": {
+        "visa": "Visa crews",
+        "city": "City crews",
+        "language": "Language crews",
+        "culture": "Culture crews",
+        "interest": "Interest crews",
+        "near": "Near me",
+        "joined": "Your crews"
+      },
+      "intro": {
+        "visa": "People on the same visa path.",
+        "city": "People living in the same place.",
+        "language": "People who speak the same language.",
+        "culture": "People who share a culture or home country.",
+        "interest": "Hobbies, jobs and stages of life.",
+        "near": "Crews based in {{city}}.",
+        "joined": "Crews you've joined, and crews you manage."
+      },
+      "placeIntro": "City crews based in {{city}}.",
+      "search": "Search these crews",
+      "popular": "Most popular",
+      "trending": "Trending this week",
+      "all": "All crews",
+      "more": "More crews",
+      "sortLabel": "Sort crews",
+      "sorts": {
+        "members": "Most members",
+        "newest": "Newest",
+        "az": "A–Z"
+      },
+      "showMore": "Show more",
+      "yourCity": "In your city: {{city}}",
+      "otherCities": "Other cities",
+      "seeCity": "See all crews in {{city}}",
+      "empty": "No crews here yet. Why not start one?",
+      "noCity": "Add your city to your profile to see crews near you.",
+      "joinedFilters": {
+        "joined": "Joined · {{count}}",
+        "mine": "Managing · {{count}}"
+      }
+    },
+    "yourCrewsMeta_one": "{{count}} joined · managing {{managing}}",
+    "yourCrewsMeta_other": "{{count}} joined · managing {{managing}}",
+    "yourCrewsJoined_one": "{{count}} joined",
+    "yourCrewsJoined_other": "{{count}} joined",
+    "yourCrewsNone": "You haven't joined a crew yet",
+    "popularTitle": "Popular crews",
+    "talkingColumn": "Talking",
+    "talking_one": "{{count}} talking",
+    "talking_other": "{{count}} talking",
+    "talkingSpoken_one": "{{count}} person talking this week",
+    "talkingSpoken_other": "{{count}} people talking this week",
+    "active": "Active",
+    "activeSpoken": "Active this week"
   },
   "feed": {
     "question": "Question",
