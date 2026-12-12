@@ -43,7 +43,7 @@ The app icon itself lives in `assets/images/icon.png` (source: `docs/design/app-
 - [ ] 1.0.2: update Data safety ([submission.md](submission.md), section 2)
 - [ ] Closed test: at least 12 testers for 14 days in a row
 - [x] Paste the listing, Data safety and content rating answers; App access → reviewer login; child safety standards (`/child-safety`)
-- [ ] Upload `screenshots/google/`, `feature-graphic.png` and `icon-512.png` (re-upload the phone screenshots: the first set showed a dev-server button)
+- [x] Upload `screenshots/google/`, `feature-graphic.png` and `icon-512.png` (phone screenshots re-uploaded with the Profile tab, 13 Dec 2026)
 - [ ] Apply for production access, then publish
 
 **Over-the-air updates (EAS Update)**
