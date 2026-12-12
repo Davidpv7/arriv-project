@@ -19,7 +19,7 @@ const SHOTS = [
   'convo=/chat>Messages>Perfect, see you there',
   'backpack=/backpack',
   'journey=/home>Journey',
-  'profile=/home>Passport',
+  'profile=/me',
 ];
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
