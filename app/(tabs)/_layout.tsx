@@ -111,7 +111,8 @@ function AppTabBar({ state, emitter, navigateToTab }: TabBarRenderProps) {
 
   return (
     <TabBar
-      // Phones reach the Backpack from Home and Profile; it belongs with Profile.
+      // Phones open the Backpack inside Home or Profile. If a link lands on the
+      // Backpack section itself, show it under Profile, where it belongs.
       active={current === 'backpack' ? 'profile' : current}
       labels={{
         home: t('tabs.home'),
@@ -142,7 +143,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <AppTabBar {...props} />}
-      // Back from the Backpack (opened from Home or Profile) returns to where you were.
+      // Back after switching sections returns to the section you were in.
       backBehavior="history"
       screenOptions={{
         headerShown: false,

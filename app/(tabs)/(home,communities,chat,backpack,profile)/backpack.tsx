@@ -56,7 +56,8 @@ export default function BackpackTab() {
     >
       <View style={styles.stack}>
         <Header
-          // Phones open the Backpack from Home or Profile (desktop has it in the sidebar).
+          // Phones open the Backpack inside Home or Profile, so swiping back works;
+          // desktop has it as a sidebar section, with no back arrow.
           onBack={
             wide ? undefined : () => (router.canGoBack() ? router.back() : router.navigate('/me'))
           }
