@@ -4,10 +4,10 @@ import { colors, fonts, radius, space } from '@/theme/tokens';
 
 import { Avatar } from './Avatar';
 import { Icon, type IconName } from './Icon';
-import type { TabKey } from './TabBar';
 import { Text } from './Text';
 
-type NavKey = Exclude<TabKey, 'create'>;
+/** Desktop sections. Your profile is the "me" row at the bottom. */
+type NavKey = 'home' | 'communities' | 'chat' | 'backpack';
 
 const ICONS: Record<NavKey, IconName> = {
   home: 'home',

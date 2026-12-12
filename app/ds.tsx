@@ -75,7 +75,7 @@ export default function DesignSystemScreen() {
     communities: t('tabs.communities'),
     create: t('tabs.create'),
     chat: t('tabs.chat'),
-    backpack: t('tabs.backpack'),
+    profile: t('tabs.profile'),
   };
 
   return (

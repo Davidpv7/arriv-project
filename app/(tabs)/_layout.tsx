@@ -13,7 +13,7 @@ import { usePushNotifications } from '@/lib/notifications';
 import { colors } from '@/theme/tokens';
 
 type TabBarRenderProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
-type StackTab = Exclude<TabKey, 'create'>;
+type StackTab = Exclude<TabKey, 'create'> | 'backpack';
 
 // Each tab is a group with its own stack: (home,communities,chat,backpack)/_layout.tsx.
 const ROUTE_TO_TAB: Record<string, StackTab> = {
@@ -21,12 +21,14 @@ const ROUTE_TO_TAB: Record<string, StackTab> = {
   '(communities)': 'communities',
   '(chat)': 'chat',
   '(backpack)': 'backpack',
+  '(profile)': 'profile',
 };
 const TAB_TO_ROUTE: Record<StackTab, string> = {
   home: '(home)',
   communities: '(communities)',
   chat: '(chat)',
   backpack: '(backpack)',
+  profile: '(profile)',
 };
 
 /** Android resizes the window for the keyboard, which would lift the bar above it. */
@@ -71,7 +73,8 @@ function AppTabBar({ state, emitter, navigateToTab }: TabBarRenderProps) {
   if (wide) {
     return (
       <Sidebar
-        active={current}
+        // Your profile is the "me" row at the bottom, not a section.
+        active={current === 'profile' ? null : current}
         appName={t('common.appName')}
         logo={require('@/assets/images/icon.png') as number}
         labels={{
@@ -98,7 +101,7 @@ function AppTabBar({ state, emitter, navigateToTab }: TabBarRenderProps) {
                 handle: me.handle,
                 initials: initials(me.display_name),
                 avatarUri: avatarUrl(me.avatar_path),
-                onPress: () => router.push(`/profile/${me.handle}`),
+                onPress: () => goToTab('profile'),
               }
             : undefined
         }
@@ -108,14 +111,16 @@ function AppTabBar({ state, emitter, navigateToTab }: TabBarRenderProps) {
 
   return (
     <TabBar
-      active={current}
+      // Phones reach the Backpack from Home and Profile; it belongs with Profile.
+      active={current === 'backpack' ? 'profile' : current}
       labels={{
         home: t('tabs.home'),
         communities: t('tabs.communities'),
         create: t('tabs.create'),
         chat: t('tabs.chat'),
-        backpack: t('tabs.backpack'),
+        profile: t('tabs.profile'),
       }}
+      me={me ? { initials: initials(me.display_name), uri: avatarUrl(me.avatar_path) } : undefined}
       dots={{ chat: chatDot }}
       dotLabel={t('tabs.unreadDot')}
       onPress={(key) => {
@@ -137,6 +142,8 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <AppTabBar {...props} />}
+      // Back from the Backpack (opened from Home or Profile) returns to where you were.
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.paper },
@@ -149,6 +156,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="create" />
       <Tabs.Screen name="(chat)" />
       <Tabs.Screen name="(backpack)" />
+      <Tabs.Screen name="(profile)" />
     </Tabs>
   );
 }

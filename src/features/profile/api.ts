@@ -6,6 +6,7 @@ import { useDebouncedValue } from '@/lib/useDebouncedValue';
 import type { Tables, TablesUpdate } from '@/types/database';
 
 import { isWellFormedHandle } from './handles';
+import { deleteProfilePhoto, uploadProfilePhoto, type PickedPhoto } from './photo';
 import type { Visibility, VisaStatus } from './schemas';
 
 export type Profile = Tables<'profiles'>;
@@ -120,6 +121,34 @@ export function useSaveProfile() {
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['profile'] }),
+  });
+}
+
+/**
+ * Sets or removes my profile photo. The new file is uploaded first and the profile then
+ * points at it; the old file is removed last, so a failure never leaves a broken photo.
+ */
+export function useSetProfilePhoto() {
+  const me = useUserId();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      photo,
+      previous,
+    }: {
+      photo: PickedPhoto | null;
+      previous: string | null;
+    }) => {
+      const path = photo ? await uploadProfilePhoto(me, photo) : null;
+      const { error } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', me);
+      if (error) {
+        await deleteProfilePhoto(me, path);
+        throw error;
+      }
+      await deleteProfilePhoto(me, previous);
+    },
+    // Photos show on posts, chats, members and more: refresh everything.
+    onSuccess: () => queryClient.invalidateQueries(),
   });
 }
 

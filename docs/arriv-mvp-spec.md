@@ -373,7 +373,7 @@ arriv/
 │  ├─ (onboarding)/
 │  │  ├─ origin.tsx · arrival.tsx · visa.tsx · city.tsx · communities.tsx
 │  ├─ (tabs)/
-│  │  ├─ _layout.tsx              # TabBar: Home, Communities, ＋, Chat, Backpack
+│  │  ├─ _layout.tsx              # TabBar: Home, Communities, ＋, Chat, Profile (desktop sidebar: + Backpack)
 │  │  ├─ index.tsx                # Home feed + boarding pass
 │  │  ├─ communities.tsx          # Departures board
 │  │  ├─ create.tsx               # opens the composer modal

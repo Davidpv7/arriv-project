@@ -21,7 +21,8 @@
     "chat": "Chat",
     "backpack": "My Backpack",
     "unreadDot": "unread messages",
-    "newPostcard": "New postcard"
+    "newPostcard": "New postcard",
+    "profile": "Profile"
   },
   "boardingPass": {
     "eyebrow": "Boarding pass",
@@ -145,7 +146,7 @@
       "title": "Send a document",
       "body": "Pick a document. A copy is sent; the original stays private.",
       "confirmTitle": "Send “{{name}}”?",
-      "empty": "Your Backpack is empty. Pack documents from the Backpack tab."
+      "empty": "Your Backpack is empty. Pack documents in My Backpack first: it's on Home and on your profile."
     }
   },
   "notice": {
@@ -385,11 +386,11 @@
     "noDay": "—",
     "journey": "Journey",
     "journeyA11y": "My Journey: your stamps and reminders",
-    "passport": "Passport",
-    "passportA11y": "Your passport: your profile",
     "crewsForYou": "Crews for you",
     "visaStats": "Visa stats",
-    "visaStatsA11y": "Visa stats: how long members are waiting"
+    "visaStatsA11y": "Visa stats: how long members are waiting",
+    "backpack": "Backpack",
+    "backpackA11y": "Your Backpack: your documents"
   },
   "tabsPlaceholder": {
     "chat": "Chat",
@@ -429,7 +430,6 @@
     "viewConnections": "Connections and requests",
     "stamps": "Stamps",
     "stampsEmpty": "No stamps to show yet.",
-    "myJourney": "Open my Journey",
     "postcards": "Postcards",
     "postcardsEmpty": "No postcards yet.",
     "notFound": "This passport isn't available.",
@@ -464,7 +464,7 @@
       "handleCooldown": "You can only change your handle once every 30 days."
     },
     "crews": "Crews",
-    "seeJourney": "See {{name}}'s Journey",
+    "seeJourney": "See {{name}}'s Journey ›",
     "arriving": "Arriving {{date}}",
     "visaStages": {
       "applied": "applied",
@@ -474,6 +474,31 @@
       "checking": "Checking…",
       "available": "@{{handle}} is available",
       "taken": "@{{handle}} is taken. Try another."
+    },
+    "photo": {
+      "add": "Add a photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "yours": "Your profile photo",
+      "none": "No profile photo yet",
+      "failed": "Your photo couldn't be saved. Please try again."
+    },
+    "tab": {
+      "eyebrow": "Your account",
+      "title": "Profile",
+      "backpack": "My Backpack"
+    },
+    "seeMyJourney": "See my Journey ›",
+    "stampsEmptyMine": "Stamps mark your milestones: your visa, landing, a first job.",
+    "addFirstStamp": "Add your first stamp",
+    "myCrews": "My crews",
+    "theirCrews": "{{name}}'s crews",
+    "connectionsLabel": "Connections",
+    "crewsPage": {
+      "eyebrow": "Passport · Crews",
+      "mine": "Your crews",
+      "theirs": "{{name}}'s crews",
+      "empty": "No crews yet."
     }
   },
   "connections": {
@@ -1088,7 +1113,7 @@
       "eyebrow": "From your Backpack",
       "title": "Link a document",
       "body": "Pick documents that go with this milestone, like a grant letter. Linking doesn't share them with anyone.",
-      "empty": "Your Backpack is empty. Pack documents from the Backpack tab first.",
+      "empty": "Your Backpack is empty. Pack documents in My Backpack first: it's on Home and on your profile.",
       "linked": "Linked"
     },
     "errors": {

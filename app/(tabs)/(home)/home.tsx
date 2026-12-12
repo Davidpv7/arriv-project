@@ -193,19 +193,7 @@ function Greeting({ profile, compact }: { profile: ProfileWithVisa; compact: boo
             }
             onPress={() => router.push('/notifications')}
           />
-          <Pressable
-            onPress={() => router.push(`/profile/${profile.handle}`)}
-            accessibilityRole="link"
-            accessibilityLabel={t('home.profileA11y')}
-            hitSlop={8}
-          >
-            <Avatar
-              initials={initials(profile.display_name)}
-              uri={avatarUrl(profile.avatar_path)}
-              size={44}
-              fill="sky"
-            />
-          </Pressable>
+          {/* Your profile is the Profile tab (phones) or the sidebar (desktop). */}
         </>
       )}
     </View>
@@ -291,11 +279,11 @@ function PassAndShortcuts({ profile }: { profile: ProfileWithVisa }) {
         />
         <Stamp
           size="lg"
-          label={t('home.passport')}
-          icon="globe"
+          label={t('home.backpack')}
+          icon="backpack"
           fill="sky"
-          accessibilityLabel={t('home.passportA11y')}
-          onPress={openProfile}
+          accessibilityLabel={t('home.backpackA11y')}
+          onPress={() => router.push('/backpack')}
         />
         <Stamp
           size="lg"

@@ -1,7 +1,7 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import {
   ActionSheet,
@@ -9,14 +9,14 @@ import {
   Button,
   Card,
   ConfirmDialog,
-  Divider,
+  DashedLine,
   Header,
+  Icon,
   IconButton,
-  ListRow,
   PassportCover,
   Screen,
-  Stamp,
   Text,
+  type IconName,
   useIsWide,
 } from '@/components/ds';
 import { useUserId } from '@/features/auth/session';
@@ -24,7 +24,6 @@ import { useStartDirect } from '@/features/chat/api';
 import { useJoinedCommunities } from '@/features/communities/api';
 import { usePostList } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
-import { asStampColor, communityCode } from '@/features/feed/format';
 import { useStamps } from '@/features/journey/api';
 import { StampTile } from '@/features/journey/components/StampTile';
 import {
@@ -43,11 +42,15 @@ import { daysUntil, findCountry } from '@/features/profile/places';
 import { useBlockUser } from '@/features/safety/api';
 import { ReportDialog } from '@/features/safety/components/ReportDialog';
 import { avatarUrl } from '@/lib/storage';
-import { colors, space } from '@/theme/tokens';
+import { colors, radius, shadow, space, touchTarget } from '@/theme/tokens';
 
-export default function ProfileScreen() {
+/**
+ * A profile: passport, details, stamps, crews and postcards. `asTab`: your own profile as
+ * the Profile tab, with a title instead of a back button and shortcuts to your Backpack,
+ * Journey and Settings.
+ */
+export function ProfileView({ handle, asTab = false }: { handle: string; asTab?: boolean }) {
   const { t } = useTranslation();
-  const { handle = '' } = useLocalSearchParams<{ handle: string }>();
   const me = useUserId();
   const profile = useProfileByHandle(handle);
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -81,8 +84,10 @@ export default function ProfileScreen() {
   const identity = (
     <>
       <Header
-        onBack={goBack}
+        onBack={asTab ? undefined : goBack}
         backLabel={t('common.back')}
+        eyebrow={asTab ? t('profile.tab.eyebrow') : undefined}
+        title={asTab ? t('profile.tab.title') : undefined}
         right={
           isMe ? (
             <IconButton
@@ -128,6 +133,7 @@ export default function ProfileScreen() {
             ))}
           </View>
         ) : null}
+        <PassportFacts profile={p} isMe={isMe} />
         {isMe ? (
           <Button
             label={t('profile.edit')}
@@ -140,17 +146,12 @@ export default function ProfileScreen() {
         )}
       </PassportCover>
 
-      <Card flush>
-        <VisaRow profile={p} isMe={isMe} />
-        <Divider />
-        <ConnectionsRow profile={p} isMe={isMe} />
-      </Card>
+      <ProfileLinks profile={p} isMe={isMe} />
     </>
   );
   const activity = (
     <>
       <StampsRow userId={p.id} isMe={isMe} handle={p.handle} name={p.display_name} />
-      <CrewsRow userId={p.id} />
       <ProfilePosts authorId={p.id} />
     </>
   );
@@ -176,6 +177,86 @@ export default function ProfileScreen() {
   );
 }
 
+/**
+ * Small buttons under the passport. Yours: My Backpack and My crews. Someone else's:
+ * their crews (hidden when they have none).
+ */
+function ProfileLinks({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean }) {
+  const { t } = useTranslation();
+  const crews = useJoinedCommunities(profile.id);
+  const count = crews.data?.length ?? 0;
+  const openCrews = () => router.push(`/profile/${profile.handle}/crews`);
+  if (isMe) {
+    return (
+      <View style={styles.links}>
+        <LinkTile
+          icon="backpack"
+          label={t('profile.tab.backpack')}
+          onPress={() => router.push('/backpack')}
+          compact
+        />
+        <LinkTile
+          icon="communities"
+          label={t('profile.myCrews')}
+          count={count}
+          onPress={openCrews}
+          compact
+        />
+      </View>
+    );
+  }
+  if (count === 0) return null;
+  return (
+    <LinkTile
+      icon="communities"
+      label={t('profile.theirCrews', { name: firstName(profile.display_name) })}
+      count={count}
+      onPress={openCrews}
+    />
+  );
+}
+
+function LinkTile({
+  icon,
+  label,
+  count,
+  onPress,
+  compact = false,
+}: {
+  icon: IconName;
+  label: string;
+  count?: number;
+  onPress: () => void;
+  /** Two side by side: no arrow, so the words fit. */
+  compact?: boolean;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="link"
+      accessibilityLabel={count === undefined ? label : `${label}, ${count}`}
+      style={({ pressed }) => [
+        styles.link,
+        compact && styles.linkCompact,
+        pressed && styles.pressed,
+      ]}
+    >
+      <Icon name={icon} size={22} />
+      <Text variant="heading" style={styles.linkLabel} numberOfLines={1}>
+        {label}
+      </Text>
+      {count !== undefined && (
+        <Text variant="label" color="muted">
+          {count}
+        </Text>
+      )}
+      {!compact && <Icon name="chevronRight" size={18} color="muted" />}
+    </Pressable>
+  );
+}
+
+const firstName = (name: string) => name.split(' ')[0] ?? name;
+
 /** Journey stamps this viewer may see (the database applies each stamp's visibility). */
 function StampsRow({
   userId,
@@ -190,67 +271,54 @@ function StampsRow({
 }) {
   const { t } = useTranslation();
   const stamps = useStamps(userId);
-  const items = stamps.data ?? [];
+  const items = (stamps.data ?? []).slice(0, STAMPS_SHOWN);
   if (!isMe && items.length === 0) return null;
+  const journey = isMe ? ('/journey' as const) : (`/profile/${handle}/journey` as const);
   return (
     <View style={styles.section}>
-      <Text variant="label" color="rust" accessibilityRole="header">
-        {t('profile.stamps')}
-      </Text>
-      {items.length === 0 ? (
-        <Text variant="meta" color="muted">
-          {t('profile.stampsEmpty')}
+      <View style={styles.sectionHead}>
+        <Text variant="label" color="rust" accessibilityRole="header" style={styles.flex}>
+          {t('profile.stamps')}
         </Text>
-      ) : (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View style={styles.journeyStamps}>
-            {items.map((stamp, i) => (
-              <StampTile
-                key={stamp.id}
-                stamp={stamp}
-                index={i}
-                size={96}
-                onPress={() =>
-                  router.push(isMe ? `/journey/${stamp.id}` : `/profile/${handle}/journey`)
-                }
-              />
-            ))}
-          </View>
-        </ScrollView>
-      )}
-      <Button
-        label={
-          isMe ? t('profile.myJourney') : t('profile.seeJourney', { name: name.split(' ')[0] })
-        }
-        variant="secondary"
-        onPress={() => router.push(isMe ? '/journey' : `/profile/${handle}/journey`)}
-      />
-    </View>
-  );
-}
-
-/** Crews this person has joined, as a row of stamps. */
-function CrewsRow({ userId }: { userId: string }) {
-  const { t } = useTranslation();
-  const crews = useJoinedCommunities(userId);
-  if (!crews.data?.length) return null;
-  return (
-    <View style={styles.section}>
-      <Text variant="label" color="rust" accessibilityRole="header">
-        {t('profile.crews')}
-      </Text>
-      <View style={styles.stamps}>
-        {crews.data.map((c, i) => (
-          <Stamp
-            key={c.id}
-            label={communityCode(c)}
-            fill={asStampColor(c.stamp_color)}
-            direction={i % 2 ? 1 : -1}
-            accessibilityLabel={c.name}
-            onPress={() => router.push(`/community/${c.slug}`)}
-          />
-        ))}
+        {items.length > 0 && (
+          <Pressable
+            onPress={() => router.push(journey)}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.headLink, pressed && styles.pressed]}
+          >
+            <Text variant="meta" color="rust">
+              {isMe
+                ? t('profile.seeMyJourney')
+                : t('profile.seeJourney', { name: firstName(name) })}
+            </Text>
+          </Pressable>
+        )}
       </View>
+      {items.length === 0 ? (
+        <Card>
+          <Text variant="body" color="muted">
+            {t('profile.stampsEmptyMine')}
+          </Text>
+          <Button
+            label={t('profile.addFirstStamp')}
+            variant="secondary"
+            icon="plus"
+            onPress={() => router.push('/new-stamp/kind')}
+          />
+        </Card>
+      ) : (
+        <View style={styles.journeyStamps}>
+          {items.map((stamp, i) => (
+            <StampTile
+              key={stamp.id}
+              stamp={stamp}
+              index={i}
+              size={96}
+              onPress={() => router.push(isMe ? `/journey/${stamp.id}` : journey)}
+            />
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -292,45 +360,94 @@ function ProfilePosts({ authorId }: { authorId: string }) {
   );
 }
 
-function VisaRow({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean }) {
-  const { t } = useTranslation();
-  const text = visaText(profile.visa);
-  const subclass = profile.visa?.visa_subclass;
-  const stage = visaStage(profile.visa);
-  const base = text ? (subclass ? t('profile.visaSubclass', { subclass }) : text) : null;
-  const title = base
-    ? stage
-      ? `${base} · ${t(`profile.visaStages.${stage}`)}`
-      : base
-    : t('profile.visaHidden');
-  const meta =
-    isMe && profile.visa
-      ? t('profile.visibleTo', { who: t(`visibility.${profile.visa.visibility}`) })
-      : t('profile.visa');
-  return (
-    <ListRow
-      icon="document"
-      title={title}
-      meta={meta}
-      onPress={isMe ? () => router.push('/profile/edit') : undefined}
-    />
-  );
-}
-
-function ConnectionsRow({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean }) {
+/** Visa and connections, as two fields inside the passport. */
+function PassportFacts({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean }) {
   const { t } = useTranslation();
   const count = useConnectionCount(profile.id);
   const mine = useMyConnections();
   const incoming = isMe
     ? (mine.data ?? []).filter((c) => c.status === 'pending' && c.direction === 'incoming').length
     : 0;
+  const text = visaText(profile.visa);
+  const subclass = profile.visa?.visa_subclass;
+  const stage = visaStage(profile.visa);
+  const base = text ? (subclass ? t('profile.visaSubclass', { subclass }) : text) : null;
+  const visa = base
+    ? stage
+      ? `${base} · ${t(`profile.visaStages.${stage}`)}`
+      : base
+    : t('profile.visaHidden');
+  const visaNote =
+    isMe && profile.visa
+      ? t('profile.visibleTo', { who: t(`visibility.${profile.visa.visibility}`) })
+      : undefined;
   return (
-    <ListRow
-      icon="communities"
-      title={t('profile.connections', { count: count.data ?? 0 })}
-      meta={isMe && incoming > 0 ? t('profile.requests', { count: incoming }) : undefined}
-      onPress={isMe ? () => router.push('/connections') : undefined}
-    />
+    <>
+      <DashedLine color="boardDivider" />
+      <View style={styles.facts}>
+        <Fact
+          label={t('profile.visa')}
+          value={visa}
+          note={visaNote}
+          onPress={isMe ? () => router.push('/profile/edit') : undefined}
+        />
+        <Fact
+          label={t('profile.connectionsLabel')}
+          value={t('profile.connections', { count: count.data ?? 0 })}
+          note={incoming > 0 ? t('profile.requests', { count: incoming }) : undefined}
+          onPress={isMe ? () => router.push('/connections') : undefined}
+        />
+      </View>
+    </>
+  );
+}
+
+function Fact({
+  label,
+  value,
+  note,
+  onPress,
+}: {
+  label: string;
+  value: string;
+  note?: string;
+  onPress?: () => void;
+}) {
+  const body = (
+    <>
+      <Text variant="label" color="onNavyMuted">
+        {label}
+      </Text>
+      <Text variant="heading" color="onNavy" style={styles.factValue}>
+        {value}
+      </Text>
+      {note ? (
+        <Text variant="meta" color="onNavyMuted">
+          {note}
+        </Text>
+      ) : null}
+    </>
+  );
+  if (!onPress) {
+    return (
+      <View
+        style={styles.fact}
+        accessible
+        accessibilityLabel={[label, value, note].filter(Boolean).join(', ')}
+      >
+        {body}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={[label, value, note].filter(Boolean).join(', ')}
+      style={({ pressed }) => [styles.fact, pressed && styles.pressed]}
+    >
+      {body}
+    </Pressable>
   );
 }
 
@@ -497,4 +614,27 @@ const styles = StyleSheet.create({
   stamps: { flexDirection: 'row', flexWrap: 'wrap', gap: space[4], paddingVertical: space[1] },
   journeyStamps: { flexDirection: 'row', gap: space[2], paddingVertical: space[2] },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space[3], alignItems: 'center' },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  headLink: { minHeight: touchTarget, justifyContent: 'center' },
+  facts: { flexDirection: 'row', gap: space[4] },
+  fact: { flex: 1, minHeight: touchTarget, gap: 2 },
+  factValue: { fontSize: 16, lineHeight: 20 },
+  links: { flexDirection: 'row', gap: space[3] },
+  link: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[2],
+    minHeight: 52,
+    paddingHorizontal: space[4],
+    backgroundColor: colors.card,
+    borderRadius: radius.ticket,
+    ...shadow.paper,
+  },
+  linkCompact: { paddingHorizontal: space[3] },
+  linkLabel: { flex: 1, fontSize: 15, lineHeight: 20 },
+  pressed: { opacity: 0.8 },
 });
+
+/** Stamps shown on a profile; the rest are in the Journey. */
+const STAMPS_SHOWN = 3;
