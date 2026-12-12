@@ -4,6 +4,8 @@ import { useUserId } from '@/features/auth/session';
 import { supabase } from '@/lib/supabase';
 import type { Tables, TablesInsert } from '@/types/database';
 
+import type { BrowseSort, CommunityCount, CommunityKind } from './browse';
+
 export type Community = Tables<'communities'>;
 export type MemberRole = Tables<'community_members'>['role'];
 
@@ -39,9 +41,11 @@ export function useCommunities(
   search: string,
   filter: CommunityFilter,
   context: { city: string | null; ownedIds: string[]; joinedIds: string[] },
+  enabled = true,
 ) {
   const me = useUserId();
   return useQuery({
+    enabled,
     queryKey: [
       ...communityKeys.list(search, filter, me),
       context.city,
@@ -75,6 +79,100 @@ export function useCommunities(
       return data;
     },
   });
+}
+
+/** Crews per type and place (the browse tiles and the City page). */
+export function useCommunityCounts() {
+  return useQuery({
+    queryKey: [...communityKeys.all, 'counts'],
+    queryFn: async (): Promise<CommunityCount[]> => {
+      const { data, error } = await supabase.rpc('community_counts');
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export type TrendingCommunity = Community & { activePeople: number };
+
+/**
+ * Public crews with the most people talking (posts, comments, crew chat) in the last 7 days,
+ * at least 3, most first.
+ */
+export function useTrendingCommunities(
+  scope: { kind?: CommunityKind; city?: string | null },
+  limit: number,
+) {
+  return useQuery({
+    queryKey: [...communityKeys.all, 'trending', scope.kind ?? null, scope.city ?? null, limit],
+    queryFn: async (): Promise<TrendingCommunity[]> => {
+      const { data: ranked, error } = await supabase.rpc('trending_communities', {
+        p_kind: scope.kind,
+        p_city: scope.city ?? undefined,
+        p_limit: limit,
+      });
+      if (error) throw error;
+      if (ranked.length === 0) return [];
+      const { data: crews, error: crewsError } = await supabase
+        .from('communities')
+        .select('*')
+        .in(
+          'id',
+          ranked.map((r) => r.community_id),
+        );
+      if (crewsError) throw crewsError;
+      const byId = new Map(crews.map((c) => [c.id, c]));
+      return ranked.flatMap((r) => {
+        const crew = byId.get(r.community_id);
+        return crew ? [{ ...crew, activePeople: r.active_people }] : [];
+      });
+    },
+  });
+}
+
+/**
+ * One type of crew (optionally in one place), or every crew in one place (`kind` left
+ * out). Sorted by members, newest or name; `limit` grows with "Show more".
+ */
+export function useBrowseCommunities(options: {
+  kind?: CommunityKind;
+  city?: string | null;
+  search?: string;
+  sort: BrowseSort;
+  limit: number;
+  enabled?: boolean;
+}) {
+  const { kind, city, search = '', sort, limit, enabled = true } = options;
+  return useQuery({
+    queryKey: [
+      ...communityKeys.all,
+      'browse',
+      kind ?? null,
+      city?.trim().toLowerCase() ?? null,
+      search.trim().toLowerCase(),
+      sort,
+      limit,
+    ],
+    enabled,
+    placeholderData: (previous) => previous, // "Show more" keeps the list on screen
+    queryFn: async (): Promise<Community[]> => {
+      let query = supabase.from('communities').select('*');
+      if (kind) query = query.eq('kind', kind);
+      if (city) query = query.ilike('city', likeExact(city));
+      const q = search.trim();
+      if (q) query = query.ilike('name', `%${q.replace(/[%_\\]/g, '')}%`);
+      if (sort === 'members') query = query.order('member_count', { ascending: false });
+      if (sort === 'newest') query = query.order('created_at', { ascending: false });
+      const { data, error } = await query.order('name').limit(limit);
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+/** A case-insensitive exact match for `ilike` (cities are typed freely). */
+function likeExact(text: string) {
+  return text.trim().replace(/[%_\\]/g, (ch) => `\\${ch}`);
 }
 
 export function useCommunity(slug: string) {

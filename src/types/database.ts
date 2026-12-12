@@ -681,6 +681,11 @@ isOneToOne: false
 "ban_from_community":
 { Args: { "p_community": string,"p_user": string }; Returns: undefined
                            },
+"community_counts":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "city": string,"crews": number,"kind": Database["public"]['Enums']["community_kind"]
+            }[]
+                           },
 "connection_count":
 { Args: { "p_user": string }; Returns: number
                            },
@@ -817,6 +822,11 @@ isOneToOne: false
       } },
 "transfer_community_ownership":
 { Args: { "p_community": string,"p_new_owner": string }; Returns: undefined
+                           },
+"trending_communities":
+{ Args: { "p_city"?: string,"p_kind"?: Database["public"]['Enums']["community_kind"],"p_limit"?: number }; Returns: {
+              "active_people": number,"community_id": string
+            }[]
                            }
           }
           Enums: {

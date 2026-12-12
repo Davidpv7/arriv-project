@@ -112,7 +112,7 @@ The original web mockups were a **guide only**. Mobile is the priority. v1 scope
 ### Communities
 - Browse, search, join, and **create** communities
 - Each community has a name, description, member count, location (city or Australia-wide) and topic tags
-- Filters: near me, visa type, language, culture
+- Browse by type (12 Dec 2026), kept calm so nobody gets lost: the tab shows search, one long "Your crews" button (Joined / Managing), the departures board of crews trending this week (most popular when nothing is trending), then the types as small rectangles (Visa, City, Language, Culture, Interest, Near me). Each type opens its top 3 by members, trending crews, then the rest (sort by members, newest or A–Z). City lists your city first, then other cities. Trending = most people talking in the last 7 days (different people who wrote a post, comment or crew chat message, each counted once), public crews only, at least 3; the number shows from 5 people ("8 talking"), below that just "Active". No "Other" type: Interest covers hobbies, jobs and stages of life
 
 ### Chat
 - 1:1 messages, group chats and a chat room per community

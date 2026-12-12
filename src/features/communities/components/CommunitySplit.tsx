@@ -2,23 +2,41 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon, Text } from '@/components/ds';
+import type { BrowseKind } from '@/features/communities/browse';
 import { colors, space } from '@/theme/tokens';
 
+import { BrowseCommunities } from './BrowseCommunities';
 import { CommunityView } from './CommunityView';
 import { Departures } from './Departures';
 
 type Props = {
   selectedSlug: string | null;
+  /** A browse page shown on the left instead of the tab. */
+  browse: { kind: BrowseKind; place: string | null } | null;
   onSelect: (slug: string) => void;
+  onBrowse: (kind: BrowseKind, place?: string) => void;
+  onBack: () => void;
 };
 
-/** Desktop communities: the departures board on the left, the selected crew on the right. */
-export function CommunitySplit({ selectedSlug, onSelect }: Props) {
+/** Desktop communities: the tab or a browse page on the left, the selected crew on the right. */
+export function CommunitySplit({ selectedSlug, browse, onSelect, onBrowse, onBack }: Props) {
   const { t } = useTranslation();
   return (
     <View style={styles.row}>
       <View style={styles.board}>
-        <Departures selectedSlug={selectedSlug} onOpen={onSelect} />
+        {browse ? (
+          <BrowseCommunities
+            key={`${browse.kind}:${browse.place ?? ''}`}
+            kind={browse.kind}
+            place={browse.place}
+            selectedSlug={selectedSlug}
+            onOpen={onSelect}
+            onBrowse={onBrowse}
+            onBack={onBack}
+          />
+        ) : (
+          <Departures selectedSlug={selectedSlug} onOpen={onSelect} onBrowse={onBrowse} />
+        )}
       </View>
       <View style={styles.pane}>
         {selectedSlug ? (

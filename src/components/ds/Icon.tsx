@@ -51,6 +51,8 @@ const lineIcons = {
     'M3 12h18',
     'M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z',
   ],
+  /** Buildings: City crews. */
+  city: ['M3 21h18', 'M5 21V9l5-3v15', 'M10 21V4l9 4v13', 'M14 11h2', 'M14 15h2'],
 } as const;
 
 export type IconName = keyof typeof lineIcons | 'plus' | 'send';
