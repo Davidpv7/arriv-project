@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View } from 'react-native';
+
+import { KEYBOARD_BEHAVIOR } from './Screen';
 
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -59,10 +61,7 @@ function PromptBody({
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <KeyboardAvoidingView style={styles.flex} behavior={KEYBOARD_BEHAVIOR}>
       <Pressable style={styles.scrim} onPress={onCancel} accessibilityLabel={cancelLabel}>
         <Pressable style={styles.card} accessibilityViewIsModal>
           <Text variant="heading" accessibilityRole="header">
