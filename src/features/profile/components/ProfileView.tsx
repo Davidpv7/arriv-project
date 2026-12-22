@@ -83,23 +83,41 @@ export function ProfileView({ handle, asTab = false }: { handle: string; asTab?:
 
   const identity = (
     <>
-      <Header
-        onBack={asTab ? undefined : goBack}
-        backLabel={t('common.back')}
-        eyebrow={asTab ? t('profile.tab.eyebrow') : undefined}
-        title={asTab ? t('profile.tab.title') : undefined}
-        right={
-          isMe ? (
-            <IconButton
-              icon="settings"
-              accessibilityLabel={t('profile.settings')}
-              onPress={() => router.push('/settings')}
-            />
+      {asTab ? (
+        // The tab's title and the settings button share one row.
+        <View style={styles.tabHead}>
+          <View style={styles.tabTitle}>
+            <Header eyebrow={t('profile.tab.eyebrow')} title={t('profile.tab.title')} />
+          </View>
+          {isMe ? (
+            <View style={styles.tabAction}>
+              <IconButton
+                icon="settings"
+                accessibilityLabel={t('profile.settings')}
+                onPress={() => router.push('/settings')}
+              />
+            </View>
           ) : (
             <OtherMenu profile={p} />
-          )
-        }
-      />
+          )}
+        </View>
+      ) : (
+        <Header
+          onBack={goBack}
+          backLabel={t('common.back')}
+          right={
+            isMe ? (
+              <IconButton
+                icon="settings"
+                accessibilityLabel={t('profile.settings')}
+                onPress={() => router.push('/settings')}
+              />
+            ) : (
+              <OtherMenu profile={p} />
+            )
+          }
+        />
+      )}
       <PassportCover
         eyebrow={t('profile.eyebrow')}
         name={p.display_name}
@@ -605,6 +623,10 @@ function OtherMenu({ profile }: { profile: ProfileWithVisa }) {
 }
 
 const styles = StyleSheet.create({
+  tabHead: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
+  tabTitle: { flex: 1 },
+  // Matches the header bar, which lets icon buttons sit in the screen's padding.
+  tabAction: { marginRight: -10 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: space[3] },
   stack: { gap: space[5] },
   columns: { flexDirection: 'row', alignItems: 'flex-start', gap: space[6] + space[2] },
