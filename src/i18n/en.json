@@ -870,7 +870,9 @@
     "stamp": "Which stamp?",
     "noStamps": "Add a stamp to your Journey first. Only things that have happened can be shared.",
     "journeyPlaceholder": "Share what happened…",
-    "stampHint": "Shares the stamp only. Notes and documents stay private."
+    "stampHint": "Shares the stamp only. Notes and documents stay private.",
+    "showOccupation": "Show my occupation on this post",
+    "showOccupationHint": "Adds {{title}} to the stamp on this post. Anyone who can see the post will see it."
   },
   "post": {
     "title": "Postcard",
@@ -1129,7 +1131,8 @@
       "place": "Use up to 4 letters or numbers, like SYD.",
       "lodgedFuture": "The lodged date can't be in the future.",
       "lodgedAfterGrant": "The lodged date must be on or before the grant date.",
-      "waitingVisa": "Only a visa can be still waiting."
+      "waitingVisa": "Only a visa can be still waiting.",
+      "occupation": "Pick an occupation from the list."
     },
     "wizard": {
       "kind": {
@@ -1540,7 +1543,7 @@
             "• Profile: your name, handle, photo, bio, home country, city, the date you arrived and, if you add it, your visa subclass or visa name.",
             "• What you share: posts, questions, journey updates, comments, likes, photos, chat messages and the files you send. We remove location data from photos before they are uploaded.",
             "• Backpack: the documents and photos you upload, with their names and folders.",
-            "• Journey: your milestones, their dates, notes, reminders and the Backpack documents you link to them.",
+            "• Journey: your milestones, their dates, notes, reminders, the Backpack documents you link to them and, on a skilled or employer visa stamp, the occupation you add.",
             "• Activity: communities you join or create, your connections, people you block, reports you make and your notification settings.",
             "• Device: if you allow notifications, a push notification token for your device and its platform (iOS or Android).",
             "• Sign-ins: when you joined, how you sign in, and when the app last refreshed your sign-in.",
@@ -1577,7 +1580,8 @@
             "• Journey stamps you mark as visible appear on your profile. Coming-up items, notes, reminders and linked documents stay private.",
             "• Reports are seen by Arriv's admins. We don't tell people who reported them.",
             "• People you block can't see your profile or content, and you won't see theirs.",
-            "• Visa stats: if you choose to count a visa stamp in the visa stats, its subclass, the date you lodged and the date it was granted are added to anonymous totals that other members can see (how many are waiting, how many were granted, how long people waited, and how many lodged in each month). Your name and your stamp are never shown. A total only appears once at least 5 members are counted in it, and a month only appears once at least 5 members lodged in it; for those months, the numbers still waiting and granted are both shown. You can stop counting a stamp at any time by editing it."
+            "• Visa stats: if you choose to count a visa stamp in the visa stats, its subclass, the date you lodged and the date it was granted are added to anonymous totals that other members can see (how many are waiting, how many were granted, how long people waited, and how many lodged in each month). Your name and your stamp are never shown. A total only appears once at least 5 members are counted in it, and a month only appears once at least 5 members lodged in it; for those months, the numbers still waiting and granted are both shown. You can stop counting a stamp at any time by editing it.",
+            "• Visa stats by occupation: on a skilled or employer visa stamp (186, 189, 190, 191, 482, 491 or 494) you can add your occupation, and separately choose to count it. If you count it, your occupation is added to anonymous totals for that visa (how many are waiting, how many were granted in the last 12 months and how long they waited). An occupation only appears once at least 5 members count it for that visa, and its wait only once at least 5 of them were granted. Your occupation is never shown with your name unless you choose to show it on a journey update; you choose that for each post."
           ]
         },
         {
@@ -1611,7 +1615,7 @@
         {
           "heading": "Your choices and rights",
           "body": [
-            "• You can see and correct most of your information yourself in the app, and choose who sees your visa status and your Journey stamps, and whether your visa dates count in the anonymous visa stats.",
+            "• You can see and correct most of your information yourself in the app, and choose who sees your visa status and your Journey stamps, and whether your visa dates and occupation count in the anonymous visa stats.",
             "• You can turn each kind of push notification on or off, mute chats, and block or report people.",
             "• You can delete your account in Settings.",
             "• You can ask us for a copy of your personal information, or to correct it, by contacting us.",
@@ -1905,5 +1909,63 @@
   "web": {
     "defaultTitle": "Arriv · Your journey in Australia",
     "profileTitle": "Profile"
+  },
+  "occupations": {
+    "label": "Occupation",
+    "optional": "Optional",
+    "choose": "Choose your occupation",
+    "hint": "Only for skilled and employer visas (186, 189, 190, 191, 482, 491, 494). Pick from the official occupation list.",
+    "fieldA11y": "Occupation: {{title}}, code {{code}}. Change",
+    "code": "ANZSCO {{code}}",
+    "codeYours": "ANZSCO {{code}} · yours",
+    "pickerTitle": "Your occupation",
+    "search": "Search occupations",
+    "searchPlaceholder": "Nurse, chef, 261313…",
+    "searchHint": "Type part of the title or the 6-digit code.",
+    "noMatch": "No occupation matches. Try another word.",
+    "results": "Official occupation list",
+    "remove": "Remove occupation",
+    "switchLabel": "Count my occupation too",
+    "switchHint": "Adds your occupation to the totals. An occupation only shows once 5 members share it for this visa.",
+    "switchNeedsStamp": "Count this stamp in the visa stats first.",
+    "switchNeedsOccupation": "Choose your occupation first.",
+    "title": "By occupation",
+    "window": "Last 12 months",
+    "sortShared": "Most shared",
+    "sortAz": "A–Z",
+    "colOccupation": "Occupation",
+    "colShared": "Shared",
+    "colWait": "Typical wait",
+    "months": "{{months}} mo",
+    "noWait": "—",
+    "noWaitA11y": "typical wait not shown yet",
+    "yoursA11y": ", yours",
+    "rowA11y_one": "{{title}}{{yours}}: {{count}} member shared, {{wait}}. Open for more",
+    "rowA11y_other": "{{title}}{{yours}}: {{count}} members shared, {{wait}}. Open for more",
+    "listNote": "Occupations with fewer than 5 members sharing aren't listed. Typical wait counts grants in the last 12 months; \"—\" until 5 have been granted. Tap one for more.",
+    "notice": "Shared by members, not official. Occupation lists and priorities are set by the government: see Home Affairs.",
+    "official": "Occupation lists (Home Affairs)",
+    "officialA11y": "Open the Home Affairs skilled occupation lists in your browser",
+    "emptyTitle": "No occupation has 5 members yet",
+    "emptyBody": "Occupations appear here once 5 members on a {{subclass}} share the same one.",
+    "emptyHelp": "Add your occupation to your visa stamp to help fill this in.",
+    "addMine": "Add my occupation",
+    "addStamp": "Add my visa stamp",
+    "detailEyebrow": "Subclass {{subclass}} · ANZSCO {{code}}",
+    "typicalWaitMonths": "months, typical wait",
+    "granted12m": "granted in 12 months",
+    "detailSummary_one": "{{count}} member shared this occupation for a {{subclass}}.",
+    "detailSummary_other": "{{count}} members shared this occupation for a {{subclass}}.",
+    "detailHalf": "Half waited between {{p25}} and {{p75}} months.",
+    "detailNoWait": "The typical wait shows once 5 of them have been granted.",
+    "compareTitle": "Compared with all {{subclass}}s",
+    "compareThis": "This occupation",
+    "compareAll": "All {{subclass}} members",
+    "detailNotice": "Shared by members, not official. Every application is different.",
+    "seePosts": "See their journey updates",
+    "postsEyebrow": "Subclass {{subclass}} · Journey updates",
+    "postsNote": "Only posts whose authors chose to show their occupation on them.",
+    "postsEmpty": "No journey updates show this occupation yet.",
+    "seePostsA11y": "See journey updates from {{subclass}} members in this occupation"
   }
 }

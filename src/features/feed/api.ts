@@ -61,7 +61,8 @@ export const feedKeys = {
   discover: (me: string) => ['feed', 'discover', me] as const,
   community: (id: string) => ['feed', 'community', id] as const,
   author: (id: string) => ['feed', 'author', id] as const,
-  visa: (subclass: string) => ['feed', 'visa', subclass] as const,
+  visa: (subclass: string, occupationCode?: string) =>
+    ['feed', 'visa', subclass, ...(occupationCode ? [occupationCode] : [])] as const,
   post: (id: string) => ['feed', 'post', id] as const,
   comments: (postId: string) => ['feed', 'comments', postId] as const,
 };
@@ -128,7 +129,10 @@ export function useRefreshFeed() {
   };
 }
 
-type PostScope = { communityId: string } | { authorId: string } | { visaSubclass: string };
+type PostScope =
+  | { communityId: string }
+  | { authorId: string }
+  | { visaSubclass: string; occupationCode?: string };
 
 /**
  * Posts in one community, by one author, or journey updates sharing a visa stamp
@@ -141,7 +145,7 @@ export function usePostList(scope: PostScope, options: { enabled?: boolean } = {
       ? feedKeys.community(scope.communityId)
       : 'authorId' in scope
         ? feedKeys.author(scope.authorId)
-        : feedKeys.visa(scope.visaSubclass);
+        : feedKeys.visa(scope.visaSubclass, scope.occupationCode);
   return useInfiniteQuery({
     queryKey: key,
     enabled: options.enabled ?? true,
@@ -154,15 +158,16 @@ export function usePostList(scope: PostScope, options: { enabled?: boolean } = {
         .eq('my_like.user_id', me)
         .order('created_at', { ascending: false })
         .limit(PAGE);
-      query =
-        'communityId' in scope
-          ? query.eq('community_id', scope.communityId)
-          : 'authorId' in scope
-            ? query.eq('author_id', scope.authorId)
-            : query
-                .eq('kind', 'journey_update')
-                .eq('stamp->>kind', 'visa')
-                .eq('stamp->>visa_subclass', scope.visaSubclass);
+      if ('communityId' in scope) query = query.eq('community_id', scope.communityId);
+      else if ('authorId' in scope) query = query.eq('author_id', scope.authorId);
+      else {
+        query = query
+          .eq('kind', 'journey_update')
+          .eq('stamp->>kind', 'visa')
+          .eq('stamp->>visa_subclass', scope.visaSubclass);
+        // Only posts whose authors chose to show their occupation carry it.
+        if (scope.occupationCode) query = query.eq('stamp->>occupation_code', scope.occupationCode);
+      }
       if (pageParam) query = query.lt('created_at', pageParam);
       const { data, error } = await query;
       if (error) throw error;
@@ -256,6 +261,8 @@ export type NewPost = {
   images: PickedImage[];
   /** Journey updates only: the done stamp to share (the database copies its face). */
   milestoneId?: string | null;
+  /** Journey updates only: show the stamp's occupation on this post. */
+  showOccupation?: boolean;
 };
 
 /** Creates the post, then strips EXIF/resizes and uploads images under its id. */
@@ -263,7 +270,15 @@ export function useCreatePost() {
   const me = useUserId();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ kind, body, communityId, audience, images, milestoneId }: NewPost) => {
+    mutationFn: async ({
+      kind,
+      body,
+      communityId,
+      audience,
+      images,
+      milestoneId,
+      showOccupation,
+    }: NewPost) => {
       const prepared = await Promise.all(images.map(prepareImage));
       const { data, error } = await supabase
         .from('posts')
@@ -274,6 +289,7 @@ export function useCreatePost() {
           kind,
           body: body.trim(),
           milestone_id: kind === 'journey_update' ? (milestoneId ?? null) : null,
+          show_occupation: kind === 'journey_update' && !!showOccupation,
         })
         .select('id')
         .single();

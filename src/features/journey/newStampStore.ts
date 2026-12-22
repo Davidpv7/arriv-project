@@ -17,6 +17,8 @@ export const EMPTY_MILESTONE: MilestoneFormInput = {
   visibility: 'private',
   lodgedOn: null,
   shareStats: false,
+  occupationCode: '',
+  shareOccupation: false,
 };
 
 /** Answers for the "Add a stamp" wizard, saved together on the last step. */
@@ -46,6 +48,8 @@ export function answers(s: NewStampState): MilestoneFormInput {
     visibility: s.visibility,
     lodgedOn: s.lodgedOn,
     shareStats: s.shareStats,
+    occupationCode: s.occupationCode,
+    shareOccupation: s.shareOccupation,
   };
 }
 

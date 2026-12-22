@@ -26,18 +26,18 @@ For every type below:
 - **Used for tracking:** No
 - **Purpose:** App Functionality. For **User ID** and **Other User Content**, tick **Analytics** too (new in 1.0.2). For **Device ID**, also tick **Analytics** (Expo counts installs per update).
 
-| Apple category | Data type             | What it is in Arriv                                                                                                                                                     |
-| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contact Info   | Email Address         | Sign-in email, typed or sent by Google or Apple                                                                                                                         |
-| Contact Info   | Name                  | Display name on the profile                                                                                                                                             |
-| User Content   | Photos or Videos      | Profile photo, post photos, photos in chats and in the Backpack                                                                                                         |
-| User Content   | Other User Content    | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass                        |
-| User Content   | Customer Support      | Reports someone sends about content or people                                                                                                                           |
-| Messages       | Other User Messages   | Chat messages                                                                                                                                                           |
-| Identifiers    | User ID               | Account ID and @handle                                                                                                                                                  |
-| Identifiers    | Device ID             | Push notification token (only if notifications are allowed), and the random install ID sent to Expo when checking for updates and, from 1.0.3, the one in crash reports |
-| Diagnostics    | Crash Data            | Launch error text and failed update IDs sent to Expo. **1.0.3:** crash reports sent to Sentry. Purpose: App Functionality                                               |
-| Diagnostics    | Other Diagnostic Data | **1.0.3:** device model, system version, memory and battery level in a crash report. Purpose: App Functionality                                                         |
+| Apple category | Data type             | What it is in Arriv                                                                                                                                                                                               |
+| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contact Info   | Email Address         | Sign-in email, typed or sent by Google or Apple                                                                                                                                                                   |
+| Contact Info   | Name                  | Display name on the profile                                                                                                                                                                                       |
+| User Content   | Photos or Videos      | Profile photo, post photos, photos in chats and in the Backpack                                                                                                                                                   |
+| User Content   | Other User Content    | Posts, comments, Journey stamps and notes, documents (PDF, Word) in the Backpack and chats, bio, home country, city, arrival date, visa subclass, occupation on a skilled visa stamp (optional, from 22 Dec 2026) |
+| User Content   | Customer Support      | Reports someone sends about content or people                                                                                                                                                                     |
+| Messages       | Other User Messages   | Chat messages                                                                                                                                                                                                     |
+| Identifiers    | User ID               | Account ID and @handle                                                                                                                                                                                            |
+| Identifiers    | Device ID             | Push notification token (only if notifications are allowed), and the random install ID sent to Expo when checking for updates and, from 1.0.3, the one in crash reports                                           |
+| Diagnostics    | Crash Data            | Launch error text and failed update IDs sent to Expo. **1.0.3:** crash reports sent to Sentry. Purpose: App Functionality                                                                                         |
+| Diagnostics    | Other Diagnostic Data | **1.0.3:** device model, system version, memory and battery level in a crash report. Purpose: App Functionality                                                                                                   |
 
 **Do not declare:**
 
@@ -84,7 +84,7 @@ For every type below:
 | Personal info            | Name                         | Display name                                                                                                                        |
 | Personal info            | Email address                | Sign-in email, typed or sent by Google or Apple                                                                                     |
 | Personal info            | User IDs                     | Account ID and @handle                                                                                                              |
-| Personal info            | Other info                   | Home country, city, arrival date, visa subclass                                                                                     |
+| Personal info            | Other info                   | Home country, city, arrival date, visa subclass, occupation on a skilled visa stamp (optional, from 22 Dec 2026)                    |
 | Photos and videos        | Photos                       | Profile, post, chat and Backpack photos                                                                                             |
 | Files and docs           | Files and docs               | Backpack documents and files sent in chats                                                                                          |
 | Messages                 | Other in-app messages        | Chat messages                                                                                                                       |
@@ -233,7 +233,7 @@ Required for social apps (Publishing overview → Child safety standards).
 
 Paste into App Store Connect → App Review Information → Notes. On Google Play, put the same login under App access.
 
-> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more (for each month lodged, 5 or more members must have lodged that month).
+> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more (for each month lodged, 5 or more members must have lodged that month; for each occupation on a skilled visa, 5 or more members must count it).
 >
 > Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
 >

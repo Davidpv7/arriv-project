@@ -15,19 +15,20 @@ import {
   Text,
   useIsWide,
 } from '@/components/ds';
-import { usePostList } from '@/features/feed/api';
-import { PostCard } from '@/features/feed/components/PostCard';
 import { useMilestones } from '@/features/journey/api';
 import { useNewStamp } from '@/features/journey/newStampStore';
 import { useMyProfile } from '@/features/profile/api';
 import { useVisaStats } from '@/features/visa-stats/api';
+import { ByOccupation } from '@/features/visa-stats/components/ByOccupation';
 import { MonthBars } from '@/features/visa-stats/components/MonthBars';
 import { NotEnough } from '@/features/visa-stats/components/NotEnough';
 import { SubclassPicker } from '@/features/visa-stats/components/SubclassPicker';
 import { TrendChart } from '@/features/visa-stats/components/TrendChart';
+import { UpdatesList } from '@/features/visa-stats/components/UpdatesList';
 import { WaitChart } from '@/features/visa-stats/components/WaitChart';
 import { WeeklyGrants } from '@/features/visa-stats/components/WeeklyGrants';
 import { YouCard } from '@/features/visa-stats/components/YouCard';
+import { isSkilledSubclass } from '@/features/visa-stats/occupations';
 import {
   cleanSubclass,
   isEmptyStats,
@@ -135,6 +136,11 @@ export default function VisaStatsScreen() {
   );
 
   const updates = subclass ? <JourneyUpdates subclass={subclass} /> : null;
+  // Skilled and employer visas only: students and graduates never see it.
+  const byOccupation =
+    subclass && isSkilledSubclass(subclass) ? (
+      <ByOccupation subclass={subclass} myStamp={myStamp} wide={wide} />
+    ) : null;
   const pickerSheet = (
     <SubclassPicker
       visible={picking}
@@ -175,7 +181,10 @@ export default function VisaStatsScreen() {
         <View style={styles.stack}>
           {header}
           <View style={styles.columns}>
-            <View style={[styles.flex, styles.stack]}>{body}</View>
+            <View style={[styles.flex, styles.stack]}>
+              {body}
+              {byOccupation}
+            </View>
             <View style={[styles.side, styles.stack]}>
               {subclass && me ? <MyCard subclass={subclass} me={me} /> : shareCard}
               {updates}
@@ -193,6 +202,7 @@ export default function VisaStatsScreen() {
       <View style={styles.stack}>
         {header}
         {body}
+        {byOccupation}
         {updates}
         {official}
       </View>
@@ -408,37 +418,12 @@ function Tile({
   );
 }
 
-/** Journey updates sharing a visa stamp of this subclass, with likes and comments. */
+/** Journey updates sharing a visa stamp of this subclass. */
 function JourneyUpdates({ subclass }: { subclass: string }) {
   const { t } = useTranslation();
-  const list = usePostList({ visaSubclass: subclass });
-  const posts = list.data?.pages.flatMap((p) => p.posts) ?? [];
-
   return (
     <Section title={t('visaStats.updates')}>
-      {list.isPending ? (
-        <ActivityIndicator color={colors.navy} />
-      ) : posts.length === 0 ? (
-        <Card>
-          <Text variant="body" color="muted">
-            {list.isError ? t('common.error') : t('visaStats.updatesEmpty')}
-          </Text>
-        </Card>
-      ) : (
-        <>
-          {posts.map((p) => (
-            <PostCard key={p.id} post={p} />
-          ))}
-          {list.hasNextPage && (
-            <Button
-              label={t('visaStats.moreUpdates')}
-              variant="secondary"
-              loading={list.isFetchingNextPage}
-              onPress={() => void list.fetchNextPage()}
-            />
-          )}
-        </>
-      )}
+      <UpdatesList subclass={subclass} emptyText={t('visaStats.updatesEmpty')} />
     </Section>
   );
 }

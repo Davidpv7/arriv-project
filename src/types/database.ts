@@ -439,17 +439,23 @@ isOneToOne: false
                   ]
                 },"milestones": {
                   Row: {
-                    "created_at": string,"due_on": string | null,"happened_on": string | null,"id": string,"kind": Database["public"]['Enums']["milestone_kind"],"lodged_on": string | null,"notes": string | null,"place": string | null,"remind_on": string | null,"reminded_at": string | null,"share_stats": boolean,"status": Database["public"]['Enums']["milestone_status"],"title": string,"updated_at": string,"user_id": string,"visa_subclass": string | null,"visibility": Database["public"]['Enums']["visibility"]
+                    "created_at": string,"due_on": string | null,"happened_on": string | null,"id": string,"kind": Database["public"]['Enums']["milestone_kind"],"lodged_on": string | null,"notes": string | null,"occupation_code": string | null,"place": string | null,"remind_on": string | null,"reminded_at": string | null,"share_occupation": boolean,"share_stats": boolean,"status": Database["public"]['Enums']["milestone_status"],"title": string,"updated_at": string,"user_id": string,"visa_subclass": string | null,"visibility": Database["public"]['Enums']["visibility"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"due_on"?: string | null,"happened_on"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["milestone_kind"],"lodged_on"?: string | null,"notes"?: string | null,"place"?: string | null,"remind_on"?: string | null,"reminded_at"?: string | null,"share_stats"?: boolean,"status": Database["public"]['Enums']["milestone_status"],"title": string,"updated_at"?: string,"user_id": string,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
+                    "created_at"?: string,"due_on"?: string | null,"happened_on"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["milestone_kind"],"lodged_on"?: string | null,"notes"?: string | null,"occupation_code"?: string | null,"place"?: string | null,"remind_on"?: string | null,"reminded_at"?: string | null,"share_occupation"?: boolean,"share_stats"?: boolean,"status": Database["public"]['Enums']["milestone_status"],"title": string,"updated_at"?: string,"user_id": string,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
                   }
                   Update: {
-                    "created_at"?: string,"due_on"?: string | null,"happened_on"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["milestone_kind"],"lodged_on"?: string | null,"notes"?: string | null,"place"?: string | null,"remind_on"?: string | null,"reminded_at"?: string | null,"share_stats"?: boolean,"status"?: Database["public"]['Enums']["milestone_status"],"title"?: string,"updated_at"?: string,"user_id"?: string,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
+                    "created_at"?: string,"due_on"?: string | null,"happened_on"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["milestone_kind"],"lodged_on"?: string | null,"notes"?: string | null,"occupation_code"?: string | null,"place"?: string | null,"remind_on"?: string | null,"reminded_at"?: string | null,"share_occupation"?: boolean,"share_stats"?: boolean,"status"?: Database["public"]['Enums']["milestone_status"],"title"?: string,"updated_at"?: string,"user_id"?: string,"visa_subclass"?: string | null,"visibility"?: Database["public"]['Enums']["visibility"]
                   }
                   Relationships: [
                     {
+      foreignKeyName: "milestones_occupation_code_fkey"
+      columns: ["occupation_code"]
+isOneToOne: false
+      referencedRelation: "occupations"
+      referencedColumns: ["code"]
+    },{
       foreignKeyName: "milestones_user_id_fkey"
       columns: ["user_id"]
 isOneToOne: false
@@ -503,6 +509,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"occupations": {
+                  Row: {
+                    "code": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"title": string
+                  }
+                  Update: {
+                    "code"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"post_likes": {
                   Row: {
                     "created_at": string,"post_id": string,"user_id": string
@@ -551,14 +571,14 @@ isOneToOne: false
                   ]
                 },"posts": {
                   Row: {
-                    "audience": Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count": number,"community_id": string | null,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"kind": Database["public"]['Enums']["post_kind"],"like_count": number,"milestone_id": string | null,"stamp": Json | null
+                    "audience": Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count": number,"community_id": string | null,"created_at": string,"deleted_at": string | null,"edited_at": string | null,"id": string,"kind": Database["public"]['Enums']["post_kind"],"like_count": number,"milestone_id": string | null,"show_occupation": boolean,"stamp": Json | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
+                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id": string,"body": string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"show_occupation"?: boolean,"stamp"?: Json | null
                   }
                   Update: {
-                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id"?: string,"body"?: string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"stamp"?: Json | null
+                    "audience"?: Database["public"]['Enums']["post_audience"],"author_id"?: string,"body"?: string,"comment_count"?: number,"community_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"edited_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["post_kind"],"like_count"?: number,"milestone_id"?: string | null,"show_occupation"?: boolean,"stamp"?: Json | null
                   }
                   Relationships: [
                     {
@@ -718,6 +738,7 @@ isOneToOne: false
 "kind": Database["public"]['Enums']["post_kind"],
 "like_count": number,
 "milestone_id": string | null,
+"show_occupation": boolean,
 "stamp": Json | null
             }[]
                           SetofOptions: {
@@ -740,6 +761,7 @@ isOneToOne: false
 "kind": Database["public"]['Enums']["post_kind"],
 "like_count": number,
 "milestone_id": string | null,
+"show_occupation": boolean,
 "stamp": Json | null
             }[]
                           SetofOptions: {
@@ -760,6 +782,9 @@ isOneToOne: false
 { Args: { "p_user": string }; Returns: {
               "happened_on": string,"id": string,"kind": Database["public"]['Enums']["milestone_kind"],"place": string,"title": string,"visa_subclass": string
             }[]
+                           },
+"get_visa_occupation_stats":
+{ Args: { "p_subclass": string }; Returns: Json
                            },
 "get_visa_stats":
 { Args: { "p_subclass": string }; Returns: Json

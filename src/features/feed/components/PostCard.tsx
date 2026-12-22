@@ -68,7 +68,7 @@ export const PostCard = memo(function PostCard({
         post.kind === 'question'
           ? t('feed.question')
           : stamp
-            ? `${t('feed.journeyUpdate')} · ${stamp.title}`
+            ? [t('feed.journeyUpdate'), stamp.title, stamp.occupation].filter(Boolean).join(' · ')
             : undefined
       }
       postmark={
