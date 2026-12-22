@@ -94,6 +94,8 @@ export type MyWait = {
   /** Days from lodging to today (still waiting) or to the grant. */
   days: number;
   granted: boolean;
+  /** The stamp these dates come from. */
+  stampId: string;
 };
 
 /**
@@ -103,7 +105,7 @@ export type MyWait = {
 export function myWait(
   milestones: Pick<
     Milestone,
-    'kind' | 'visa_subclass' | 'share_stats' | 'lodged_on' | 'status' | 'happened_on'
+    'id' | 'kind' | 'visa_subclass' | 'share_stats' | 'lodged_on' | 'status' | 'happened_on'
   >[],
   subclass: string,
   today = todayIso(),
@@ -122,6 +124,7 @@ export function myWait(
     lodgedMonth: m.lodged_on.slice(0, 7),
     days: Math.max(0, daysUntil(end, m.lodged_on)),
     granted: !waiting,
+    stampId: m.id,
   };
 }
 

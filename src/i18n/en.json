@@ -1966,6 +1966,12 @@
     "postsEyebrow": "Subclass {{subclass}} · Journey updates",
     "postsNote": "Only posts whose authors chose to show their occupation on them.",
     "postsEmpty": "No journey updates show this occupation yet.",
-    "seePostsA11y": "See journey updates from {{subclass}} members in this occupation"
+    "seePostsA11y": "See journey updates from {{subclass}} members in this occupation",
+    "you": {
+      "listed": "{{title}} · counted",
+      "notListed": "{{title}} · counted. Shows once 5 members share it.",
+      "notCounted": "{{title}} · not counted",
+      "countIt": "Count my occupation"
+    }
   }
 }
