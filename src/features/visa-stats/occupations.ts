@@ -70,6 +70,23 @@ export function parseOccupationStats(json: Json | null): OccupationStats | null 
   return parsed.success ? parsed.data : null;
 }
 
+/**
+ * Where my occupation stands in this visa's stats (only I see this):
+ * listed (5 or more count it), notListed (counted, fewer than 5 so far),
+ * notCounted (on my stamp but not counted), or none.
+ */
+export type MyOccupationStatus = 'listed' | 'notListed' | 'notCounted' | 'none';
+
+export function myOccupationStatus(
+  stamp: Pick<Tables<'milestones'>, 'occupation_code' | 'share_occupation'> | undefined,
+  stats: OccupationStats | null | undefined,
+): MyOccupationStatus {
+  const code = stamp?.occupation_code;
+  if (!code) return 'none';
+  if (!stamp.share_occupation) return 'notCounted';
+  return stats?.occupations.some((o) => o.code === code) ? 'listed' : 'notListed';
+}
+
 export type OccupationSort = 'shared' | 'az';
 
 /** Most shared first (the database's order) or A to Z. Never by speed. */

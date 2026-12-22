@@ -17,6 +17,7 @@ import {
 } from '@/components/ds';
 import { useMilestones } from '@/features/journey/api';
 import { useNewStamp } from '@/features/journey/newStampStore';
+import type { Milestone } from '@/features/journey/rules';
 import { useMyProfile } from '@/features/profile/api';
 import { useVisaStats } from '@/features/visa-stats/api';
 import { ByOccupation } from '@/features/visa-stats/components/ByOccupation';
@@ -70,6 +71,8 @@ export default function VisaStatsScreen() {
   const subclass = chosen ?? cleanSubclass(params.subclass) ?? mine[0] ?? null;
   const me = subclass ? myWait(milestones.data ?? [], subclass) : null;
   const myStamp = subclass ? stamps.find((m) => m.visa_subclass === subclass) : undefined;
+  // The stamp my dates come from, for its occupation on my card.
+  const meStamp = me ? stamps.find((m) => m.id === me.stampId) : undefined;
 
   const picker = (
     <Pressable
@@ -158,6 +161,7 @@ export default function VisaStatsScreen() {
     <StatsSection
       subclass={subclass}
       me={me}
+      meStamp={meStamp}
       wide={wide}
       // On phones my card (or the share card) sits under the tiles; on desktop, on the right.
       aside={wide ? null : shareCard}
@@ -186,7 +190,7 @@ export default function VisaStatsScreen() {
               {byOccupation}
             </View>
             <View style={[styles.side, styles.stack]}>
-              {subclass && me ? <MyCard subclass={subclass} me={me} /> : shareCard}
+              {subclass && me ? <MyCard subclass={subclass} me={me} stamp={meStamp} /> : shareCard}
               {updates}
               {official}
             </View>
@@ -212,19 +216,23 @@ export default function VisaStatsScreen() {
 }
 
 /** My card, comparing with the typical wait once there is one. */
-function MyCard({ subclass, me }: { subclass: string; me: MyWait }) {
+function MyCard({ subclass, me, stamp }: { subclass: string; me: MyWait; stamp?: Milestone }) {
   const query = useVisaStats(subclass);
-  return <YouCard me={me} subclass={subclass} medianDays={query.data?.wait_days?.median} />;
+  return (
+    <YouCard me={me} subclass={subclass} medianDays={query.data?.wait_days?.median} stamp={stamp} />
+  );
 }
 
 function StatsSection({
   subclass,
   me,
+  meStamp,
   wide,
   aside,
 }: {
   subclass: string;
   me: MyWait | null;
+  meStamp?: Milestone;
   wide: boolean;
   aside: ReactNode;
 }) {
@@ -242,7 +250,7 @@ function StatsSection({
     );
   }
   const s = query.data;
-  const mineCard = !wide && me ? <YouCard me={me} subclass={subclass} /> : aside;
+  const mineCard = !wide && me ? <YouCard me={me} subclass={subclass} stamp={meStamp} /> : aside;
   if (isEmptyStats(s)) {
     return (
       <View style={styles.stack}>
@@ -258,7 +266,7 @@ function StatsSection({
       wide={wide}
       mineCard={
         !wide && me ? (
-          <YouCard me={me} subclass={subclass} medianDays={s.wait_days?.median} />
+          <YouCard me={me} subclass={subclass} medianDays={s.wait_days?.median} stamp={meStamp} />
         ) : (
           aside
         )

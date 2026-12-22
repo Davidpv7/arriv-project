@@ -100,9 +100,10 @@ describe('visa stats', () => {
       share_stats: true,
       happened_on: null,
     };
-    const waiting = { ...base, status: 'upcoming' as const, lodged_on: '2026-08-12' };
+    const waiting = { ...base, id: 'w', status: 'upcoming' as const, lodged_on: '2026-08-12' };
     const granted = {
       ...base,
+      id: 'g',
       status: 'done' as const,
       lodged_on: '2025-01-10',
       happened_on: '2025-04-10',
@@ -111,11 +112,13 @@ describe('visa stats', () => {
       lodgedMonth: '2026-08',
       days: 132,
       granted: false,
+      stampId: 'w',
     });
     expect(myWait([granted], '482', '2026-12-22')).toEqual({
       lodgedMonth: '2025-01',
       days: 90,
       granted: true,
+      stampId: 'g',
     });
     expect(myWait([{ ...waiting, share_stats: false }], '482')).toBeNull();
     expect(myWait([waiting], '500')).toBeNull();

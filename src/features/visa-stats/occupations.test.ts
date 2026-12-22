@@ -1,5 +1,6 @@
 import {
   isSkilledSubclass,
+  myOccupationStatus,
   parseOccupationStats,
   searchOccupations,
   sortOccupations,
@@ -83,5 +84,32 @@ describe('parseOccupationStats', () => {
     const rows = parseOccupationStats(json)?.occupations ?? [];
     expect(sortOccupations(rows, 'shared').map((r) => r.code)).toEqual(['261313', '254412']);
     expect(sortOccupations(rows, 'az').map((r) => r.code)).toEqual(['254412', '261313']);
+  });
+});
+
+describe('myOccupationStatus', () => {
+  const stats = {
+    subclass: '190',
+    min_group: 5,
+    all: null,
+    occupations: [
+      { code: '254412', title: 'Nurse', people: 6, waiting: 6, granted: 0, wait_days: null },
+    ],
+  };
+
+  it('says whether my occupation is listed, counted or not counted', () => {
+    expect(myOccupationStatus({ occupation_code: '254412', share_occupation: true }, stats)).toBe(
+      'listed',
+    );
+    expect(myOccupationStatus({ occupation_code: '261313', share_occupation: true }, stats)).toBe(
+      'notListed',
+    );
+    expect(myOccupationStatus({ occupation_code: '254412', share_occupation: false }, stats)).toBe(
+      'notCounted',
+    );
+    expect(myOccupationStatus({ occupation_code: null, share_occupation: false }, stats)).toBe(
+      'none',
+    );
+    expect(myOccupationStatus(undefined, stats)).toBe('none');
   });
 });
