@@ -25,6 +25,8 @@ const base: MilestoneFormInput = {
   visibility: 'private',
   lodgedOn: null,
   shareStats: false,
+  occupationCode: '',
+  shareOccupation: false,
 };
 
 const issues = (input: MilestoneFormInput) => {
@@ -172,6 +174,32 @@ describe('lodged visas and stats', () => {
       lodged_on: null,
       share_stats: false,
     });
+  });
+
+  it('keeps an occupation only on skilled visas, and counts it only with the stamp', () => {
+    const skilled = { ...waiting, visaSubclass: '190', occupationCode: '254412' };
+    expect(toMilestoneRow(milestoneFormSchema.parse(skilled))).toMatchObject({
+      occupation_code: '254412',
+      share_occupation: false,
+    });
+    expect(
+      toMilestoneRow(milestoneFormSchema.parse({ ...skilled, shareOccupation: true })),
+    ).toMatchObject({ share_stats: true, share_occupation: true });
+    // Not counting the stamp: the occupation can't count either.
+    expect(
+      toMilestoneRow(
+        milestoneFormSchema.parse({ ...skilled, shareStats: false, shareOccupation: true }),
+      ).share_occupation,
+    ).toBe(false);
+    // A student visa drops the occupation.
+    expect(
+      toMilestoneRow(
+        milestoneFormSchema.parse({ ...skilled, visaSubclass: '500', shareOccupation: true }),
+      ),
+    ).toMatchObject({ occupation_code: null, share_occupation: false });
+    expect(issues({ ...skilled, occupationCode: 'nurse' })).toEqual([
+      'occupationCode:journey.errors.occupation',
+    ]);
   });
 
   it('reads a lodged upcoming item back as waiting', () => {

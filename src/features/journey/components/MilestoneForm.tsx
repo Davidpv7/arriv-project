@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Chip, DateField, Input, SwitchRow, Text } from '@/components/ds';
+import { Button, Card, Chip, DateField, Divider, Input, SwitchRow, Text } from '@/components/ds';
 import {
+  canHaveOccupation,
   canShareStats,
   MILESTONE_KINDS,
   NOTES_MAX,
@@ -15,6 +16,7 @@ import {
   type MilestoneFormInput,
   type MilestoneFormValues,
 } from '@/features/journey/rules';
+import { OccupationField } from '@/features/visa-stats/components/OccupationField';
 import { useErrorText } from '@/i18n/useErrorText';
 import { space } from '@/theme/tokens';
 
@@ -66,10 +68,10 @@ export function MilestoneForm({ initial, saving, saveError, onSubmit }: Props) {
     upcoming: t('journey.form.statusUpcoming'),
   };
   const lodgedOn = visa && status !== 'upcoming' ? v.lodgedOn : null;
-  const statsAllowed = canShareStats({
-    lodged_on: lodgedOn,
-    visa_subclass: /^\d{3}$/.test(v.visaSubclass.trim()) ? v.visaSubclass : null,
-  });
+  const subclass = /^\d{3}$/.test(v.visaSubclass.trim()) ? v.visaSubclass.trim() : null;
+  const statsAllowed = canShareStats({ lodged_on: lodgedOn, visa_subclass: subclass });
+  const occupationAllowed = visa && canHaveOccupation(subclass);
+  const occupationCounts = statsAllowed && v.shareStats && !!v.occupationCode;
 
   return (
     <View style={styles.stack}>
@@ -171,6 +173,13 @@ export function MilestoneForm({ initial, saving, saveError, onSubmit }: Props) {
           error={errorText(errors.visaSubclass)}
         />
       )}
+      {occupationAllowed && (
+        <OccupationField
+          value={v.occupationCode}
+          onChange={(code) => set('occupationCode', code)}
+          error={errorText(errors.occupationCode)}
+        />
+      )}
 
       <Input
         label={t('journey.form.place')}
@@ -204,6 +213,24 @@ export function MilestoneForm({ initial, saving, saveError, onSubmit }: Props) {
               disabled={!statsAllowed}
               onValueChange={(on) => set('shareStats', on)}
             />
+            {occupationAllowed && (
+              <>
+                <Divider />
+                <SwitchRow
+                  label={t('occupations.switchLabel')}
+                  description={
+                    occupationCounts
+                      ? t('occupations.switchHint')
+                      : v.occupationCode
+                        ? t('occupations.switchNeedsStamp')
+                        : t('occupations.switchNeedsOccupation')
+                  }
+                  value={v.shareOccupation && occupationCounts}
+                  disabled={!occupationCounts}
+                  onValueChange={(on) => set('shareOccupation', on)}
+                />
+              </>
+            )}
           </Card>
         </View>
       )}

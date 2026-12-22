@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { todayIso } from '@/features/profile/places';
 import { isRealDate, visibilitySchema } from '@/features/profile/schemas';
+import { isSkilledSubclass } from '@/features/visa-stats/occupations';
 import type { Database, Tables } from '@/types/database';
 
 export type MilestoneKind = Database['public']['Enums']['milestone_kind'];
@@ -75,6 +76,12 @@ export const milestoneFormSchema = z
     notes: optionalText(NOTES_MAX),
     visibility: visibilitySchema,
     shareStats: z.boolean(),
+    /** ANZSCO code, skilled and employer visas only. */
+    occupationCode: z
+      .string()
+      .regex(/^(\d{6})?$/, 'journey.errors.occupation')
+      .transform((v) => (v === '' ? null : v)),
+    shareOccupation: z.boolean(),
   })
   .superRefine((v, ctx) => {
     const today = todayIso();
@@ -143,6 +150,10 @@ export function toMilestoneRow(v: MilestoneFormValues) {
   const visaSubclass = SUBCLASS_KINDS.includes(v.kind) ? v.visaSubclass : null;
   // A lodged date belongs to a visa that's waiting or granted, never to a due item.
   const lodgedOn = v.kind === 'visa' && !due ? v.lodgedOn : null;
+  const shareStats =
+    v.shareStats && canShareStats({ lodged_on: lodgedOn, visa_subclass: visaSubclass });
+  const occupationCode =
+    v.kind === 'visa' && canHaveOccupation(visaSubclass) ? v.occupationCode : null;
   return {
     kind: v.kind,
     title: v.title,
@@ -152,8 +163,9 @@ export function toMilestoneRow(v: MilestoneFormValues) {
     remind_on: due ? v.remindOn : null,
     lodged_on: lodgedOn,
     visa_subclass: visaSubclass,
-    share_stats:
-      v.shareStats && canShareStats({ lodged_on: lodgedOn, visa_subclass: visaSubclass }),
+    share_stats: shareStats,
+    occupation_code: occupationCode,
+    share_occupation: v.shareOccupation && shareStats && !!occupationCode,
     place: v.place,
     notes: v.notes,
     visibility: v.visibility,
@@ -175,6 +187,8 @@ export function toFormInput(m: Milestone): MilestoneFormInput {
     notes: m.notes ?? '',
     visibility: m.visibility,
     shareStats: m.share_stats,
+    occupationCode: m.occupation_code ?? '',
+    shareOccupation: m.share_occupation,
   };
 }
 
@@ -188,6 +202,10 @@ export const formStatus = (m: Pick<Milestone, 'status' | 'lodged_on'>): FormStat
 /** Only visa stamps with a lodged date and a subclass can count in the visa stats. */
 export const canShareStats = (m: Pick<Milestone, 'lodged_on' | 'visa_subclass'>) =>
   !!m.lodged_on && !!m.visa_subclass;
+
+/** Only skilled and employer visa stamps can carry an occupation. */
+export const canHaveOccupation = (subclass: string | null | undefined) =>
+  isSkilledSubclass(subclass);
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -247,8 +265,15 @@ export function stampLines(face: StampFace, kindLabel: string) {
   ];
 }
 
-/** A stamp as shown to others: the face plus its title. */
-export type StampWithTitle = StampFace & { title: string };
+/**
+ * A stamp as shown to others: the face plus its title, and the occupation when the
+ * author chose to show it on that post.
+ */
+export type StampWithTitle = StampFace & {
+  title: string;
+  occupation_code?: string | null;
+  occupation?: string | null;
+};
 
 /** The stamp a journey-update post carries (filled by the database), or null. */
 export function parseStamp(json: unknown): StampWithTitle | null {
@@ -264,5 +289,7 @@ export function parseStamp(json: unknown): StampWithTitle | null {
     happened_on: str(s.happened_on),
     visa_subclass: str(s.visa_subclass),
     place: str(s.place),
+    occupation_code: str(s.occupation_code),
+    occupation: str(s.occupation),
   };
 }

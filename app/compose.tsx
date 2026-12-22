@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   Button,
+  Card,
   Chip,
   Header,
   Icon,
@@ -13,6 +14,7 @@ import {
   Notice,
   PhotoGrid,
   Screen,
+  SwitchRow,
   Text,
 } from '@/components/ds';
 import { useJoinedCommunities } from '@/features/communities/api';
@@ -20,6 +22,7 @@ import { useCreatePost, type PostAudience } from '@/features/feed/api';
 import { useMilestones } from '@/features/journey/api';
 import { splitJourney } from '@/features/journey/rules';
 import { MAX_IMAGES, pickImages, type PickedImage } from '@/features/feed/images';
+import { useOccupationList } from '@/features/visa-stats/api';
 import { space } from '@/theme/tokens';
 
 const MAX_BODY = 2000;
@@ -48,6 +51,13 @@ export default function Compose() {
   const [body, setBody] = useState('');
   const [images, setImages] = useState<PickedImage[]>([]);
   const [error, setError] = useState<string>();
+  // The stamp's occupation shows on the post only when ticked, for this post.
+  const [showOccupation, setShowOccupation] = useState(false);
+  const chosenStamp = stamps.find((m) => m.id === milestoneId);
+  const occupationCode = kind === 'journey_update' ? chosenStamp?.occupation_code : null;
+  const occupations = useOccupationList(!!occupationCode);
+  const occupationTitle =
+    occupations.data?.find((o) => o.code === occupationCode)?.title ?? occupationCode;
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const remaining = MAX_BODY - body.length;
@@ -67,7 +77,15 @@ export default function Compose() {
     if (body.length > MAX_BODY) return setError(t('compose.errors.tooLong'));
     if (kind === 'journey_update' && !milestoneId) return setError(t('compose.noStamps'));
     create.mutate(
-      { kind, body, communityId, audience, images, milestoneId },
+      {
+        kind,
+        body,
+        communityId,
+        audience,
+        images,
+        milestoneId,
+        showOccupation: showOccupation && !!occupationCode,
+      },
       {
         onSuccess: (postId) => {
           router.dismiss();
@@ -118,7 +136,10 @@ export default function Compose() {
                     key={m.id}
                     label={m.title}
                     selected={milestoneId === m.id}
-                    onPress={() => setMilestoneId(m.id)}
+                    onPress={() => {
+                      setMilestoneId(m.id);
+                      setShowOccupation(false);
+                    }}
                   />
                 ))}
               </View>
@@ -126,6 +147,16 @@ export default function Compose() {
             <Text variant="meta" color="muted">
               {t('compose.stampHint')}
             </Text>
+            {occupationCode ? (
+              <Card flush>
+                <SwitchRow
+                  label={t('compose.showOccupation')}
+                  description={t('compose.showOccupationHint', { title: occupationTitle })}
+                  value={showOccupation}
+                  onValueChange={setShowOccupation}
+                />
+              </Card>
+            ) : null}
           </View>
         )}
 

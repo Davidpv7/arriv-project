@@ -25,6 +25,7 @@ const lineIcons = {
   external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
   back: ['M15 5l-7 7 7 7'],
   chevronRight: ['M9 5l7 7-7 7'],
+  chevronDown: ['M6 9l6 6 6-6'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
   search: ['M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z', 'M20 20l-4.8-4.8'],
   settings: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 4.5v5', 'M9 14.5v5'],
