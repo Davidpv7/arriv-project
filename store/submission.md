@@ -231,18 +231,23 @@ Required for social apps (Publishing overview → Child safety standards).
 
 ## 6. Notes for the reviewers
 
-Paste into App Store Connect → App Review Information → Notes. On Google Play, put the same login under App access.
+Paste into App Store Connect → App Review Information → Notes. The demo login goes in the **Sign-In Information** fields there (review@arrivsocial.com, password from your password manager), not in the notes. On Google Play, put the same login under App access.
 
-> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more (for each month lodged, 5 or more members must have lodged that month; for each occupation on a skilled visa, 5 or more members must count it).
+> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more (for each month lodged, 5 or more members must have lodged that month; on skilled and employer visas, an occupation only appears once 5 or more members count it, and members choose for each post whether to show their occupation).
 >
-> Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
+> DEMO ACCOUNT
+> Please use the demo account in the Sign-In Information fields to see the app with content. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
 >
-> User-generated content: people agree to the terms and community guidelines (arrivsocial.com/terms, /guidelines) when they sign up. Any post, comment, message, profile or community can be reported from its menu, and any person can be blocked, which hides their content immediately. Reports are reviewed by the developer within 24 hours, and content or accounts that break the rules are removed.
+> SIGN-IN
+> People can sign in with email and password, Google, or Apple. Signing in with Google or Apple for the first time creates a new, empty account and starts a short setup. People who use Apple can hide their email address, and setup only asks them to confirm their name and choose a handle.
 >
-> Sign-in: email and password, Google, or Apple. Please use the demo account above to see the app with content. Signing in with Google or Apple creates a new, empty account and starts the short setup. People who use Apple can hide their email address, and setup only asks them to confirm their name and choose a handle.
+> USER-GENERATED CONTENT
+> People agree to the terms and community guidelines (arrivsocial.com/terms and arrivsocial.com/guidelines) when they sign up. Any post, comment, message, profile or community can be reported from its menu, and any person can be blocked, which hides their content immediately. Reports are reviewed by the developer within 24 hours, and content or accounts that break the rules are removed.
 >
-> Account deletion: Settings → Delete account. For people who use Sign in with Apple, the iPhone app asks Apple to confirm and then revokes Arriv's access to their Apple Account.
+> ACCOUNT DELETION
+> Settings > Delete account. For people who use Sign in with Apple, the app asks Apple to confirm and then revokes Arriv's access to their Apple Account.
 >
+> PERMISSIONS
 > The app asks for camera and photo access only when you add a photo or document, and for notification permission only when you choose to turn notifications on or set a Journey reminder.
 
 What's left before submitting is in the launch checklist in [README.md](README.md).
