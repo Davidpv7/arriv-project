@@ -233,7 +233,7 @@ Required for social apps (Publishing overview → Child safety standards).
 
 Paste into App Store Connect → App Review Information → Notes. On Google Play, put the same login under App access.
 
-> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more.
+> Arriv is a community app for people living in Australia on a visa, or planning to move here. It connects people; it does not give immigration advice, and it isn't affiliated with any government. Visa stats are reported by members who opted in, labelled as not official, and only shown for groups of 5 or more (for each month lodged, 5 or more members must have lodged that month).
 >
 > Demo account: review@arrivsocial.com / [password from your password manager]. It's a member of a private demo community with posts and comments, and already has a chat, Backpack documents (sample PDFs, not real documents) and Journey stamps.
 >

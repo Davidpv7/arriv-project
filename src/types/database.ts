@@ -773,6 +773,9 @@ isOneToOne: false
 "invite_to_group":
 { Args: { "p_conversation": string,"p_user_ids": (string)[] }; Returns: number
                            },
+"list_visa_stats_subclasses":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_blocks":
 { Args: Record<PropertyKey, never>; Returns: {
               "blocked_id": string,"created_at": string,"display_name": string,"handle": string

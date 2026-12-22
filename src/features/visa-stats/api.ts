@@ -3,11 +3,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { journeyKeys } from '@/features/journey/api';
 import { supabase } from '@/lib/supabase';
 
-import { parseVisaStats, type VisaStats } from './stats';
+import { parseSubclassList, parseVisaStats, type SharedSubclass, type VisaStats } from './stats';
 
 export const visaStatsKeys = {
   all: ['visa-stats'] as const,
   subclass: (subclass: string) => ['visa-stats', subclass] as const,
+  subclasses: ['visa-stats', 'subclasses'] as const,
 };
 
 /** Member-reported totals for one subclass (only groups of 5 or more; the database decides). */
@@ -21,6 +22,19 @@ export function useVisaStats(subclass: string | null) {
       });
       if (error) throw error;
       return parseVisaStats(data);
+    },
+  });
+}
+
+/** Subclasses that 5 or more members share, most shared first (the database decides). */
+export function useVisaSubclasses(enabled = true) {
+  return useQuery({
+    queryKey: visaStatsKeys.subclasses,
+    enabled,
+    queryFn: async (): Promise<SharedSubclass[]> => {
+      const { data, error } = await supabase.rpc('list_visa_stats_subclasses');
+      if (error) throw error;
+      return parseSubclassList(data);
     },
   });
 }

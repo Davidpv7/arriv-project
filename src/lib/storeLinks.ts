@@ -9,3 +9,6 @@ export const PLAY_STORE_URL: string | null = null;
 export const openStoreLink = (url: string) => {
   void Linking.openURL(url);
 };
+
+/** The public site. Its home page links to both stores, so it suits any phone. */
+export const WEBSITE_URL = 'https://arrivsocial.com';
