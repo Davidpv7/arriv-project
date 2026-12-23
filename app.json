@@ -33,7 +33,8 @@
             ]
           }
         ]
-      }
+      },
+      "associatedDomains": ["applinks:arrivsocial.com"]
     },
     "android": {
       "package": "app.arriv",
@@ -43,7 +44,26 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "arrivsocial.com",
+              "pathPrefix": "/community/"
+            },
+            {
+              "scheme": "https",
+              "host": "arrivsocial.com",
+              "path": "/get"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "web": {
       "output": "single",
