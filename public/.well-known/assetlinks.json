@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.arriv",
+      "sha256_cert_fingerprints": [
+        "C6:4F:20:BC:A3:27:BF:64:66:DC:82:2A:BF:A6:6E:69:DE:0E:E5:D4:2E:5A:5C:85:9B:5C:21:BE:A0:9C:E2:B3"
+      ]
+    }
+  }
+]

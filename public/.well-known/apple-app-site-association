@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["RB55866AN5.app.arriv"],
+        "components": [
+          { "/": "/community/*", "comment": "A crew someone shared" },
+          { "/": "/get", "comment": "The smart get-Arriv link" }
+        ]
+      }
+    ]
+  }
+}
