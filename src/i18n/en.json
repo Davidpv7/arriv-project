@@ -569,6 +569,11 @@
       "title": "Edit crew",
       "nameHint": "3–40 characters. The crew's link stays the same."
     },
+    "share": {
+      "action": "Share crew",
+      "message": "Join {{name}} on Arriv, a place to meet people on the same path in Australia.",
+      "copied": "Link copied"
+    },
     "invite": {
       "action": "Invite people",
       "title": "Invite people",
