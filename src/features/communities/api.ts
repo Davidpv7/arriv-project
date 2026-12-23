@@ -287,18 +287,17 @@ export type JoinedCommunity = Pick<
 >;
 
 /** Crews I've joined (composer destinations, profile "Crews"). */
-export function useJoinedCommunities(userId?: string) {
+export function useJoinedCommunities() {
   const me = useUserId();
-  const who = userId ?? me;
   return useQuery({
-    queryKey: [...communityKeys.all, 'joined', who],
+    queryKey: [...communityKeys.all, 'joined', me],
     queryFn: async (): Promise<JoinedCommunity[]> => {
       const { data, error } = await supabase
         .from('community_members')
         .select(
           'joined_at, community:communities(id, name, slug, stamp_color, kind, city, language, visa_subclass, stamp_code)',
         )
-        .eq('user_id', who)
+        .eq('user_id', me)
         .order('joined_at', { ascending: false });
       if (error) throw error;
       return data.flatMap((m) => (m.community ? [m.community] : []));

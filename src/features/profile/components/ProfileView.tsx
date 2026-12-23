@@ -196,41 +196,33 @@ export function ProfileView({ handle, asTab = false }: { handle: string; asTab?:
 }
 
 /**
- * Small buttons under the passport. Yours: My Backpack and My crews. Someone else's:
- * their crews (hidden when they have none).
+ * Small buttons under your own passport: My Backpack and My crews. Nothing on someone
+ * else's: which crews a person has joined is private (members see each other inside a crew).
  */
 function ProfileLinks({ profile, isMe }: { profile: ProfileWithVisa; isMe: boolean }) {
+  if (!isMe) return null;
+  return <MyLinks handle={profile.handle} />;
+}
+
+function MyLinks({ handle }: { handle: string }) {
   const { t } = useTranslation();
-  const crews = useJoinedCommunities(profile.id);
-  const count = crews.data?.length ?? 0;
-  const openCrews = () => router.push(`/profile/${profile.handle}/crews`);
-  if (isMe) {
-    return (
-      <View style={styles.links}>
-        <LinkTile
-          icon="backpack"
-          label={t('profile.tab.backpack')}
-          onPress={() => router.push('/backpack')}
-          compact
-        />
-        <LinkTile
-          icon="communities"
-          label={t('profile.myCrews')}
-          count={count}
-          onPress={openCrews}
-          compact
-        />
-      </View>
-    );
-  }
-  if (count === 0) return null;
+  const crews = useJoinedCommunities();
   return (
-    <LinkTile
-      icon="communities"
-      label={t('profile.theirCrews', { name: firstName(profile.display_name) })}
-      count={count}
-      onPress={openCrews}
-    />
+    <View style={styles.links}>
+      <LinkTile
+        icon="backpack"
+        label={t('profile.tab.backpack')}
+        onPress={() => router.push('/backpack')}
+        compact
+      />
+      <LinkTile
+        icon="communities"
+        label={t('profile.myCrews')}
+        count={crews.data?.length ?? 0}
+        onPress={() => router.push(`/profile/${handle}/crews`)}
+        compact
+      />
+    </View>
   );
 }
 

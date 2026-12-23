@@ -493,12 +493,10 @@
     "stampsEmptyMine": "Stamps mark your milestones: your visa, landing, a first job.",
     "addFirstStamp": "Add your first stamp",
     "myCrews": "My crews",
-    "theirCrews": "{{name}}'s crews",
     "connectionsLabel": "Connections",
     "crewsPage": {
       "eyebrow": "Passport · Crews",
       "mine": "Your crews",
-      "theirs": "{{name}}'s crews",
       "empty": "No crews yet."
     }
   },

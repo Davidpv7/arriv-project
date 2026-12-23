@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -9,20 +9,23 @@ import { gateCode } from '@/features/feed/format';
 import { useProfileByHandle } from '@/features/profile/api';
 import { colors, space } from '@/theme/tokens';
 
-/** The crews someone has joined (or yours), on the departures board. Opened from a profile. */
+/**
+ * Your crews, on the departures board. Opened from your profile. Which crews someone else
+ * has joined is private: their link goes back to their profile.
+ */
 export default function ProfileCrewsScreen() {
   const { t } = useTranslation();
   const me = useUserId();
   const { handle = '' } = useLocalSearchParams<{ handle: string }>();
   const profile = useProfileByHandle(handle);
-  const crews = useJoinedCommunities(profile.data?.id);
+  const crews = useJoinedCommunities();
   const memberships = useMyMemberships();
   const goBack = () => (router.canGoBack() ? router.back() : router.replace(`/profile/${handle}`));
 
-  const isMe = profile.data?.id === me;
-  const name = profile.data?.display_name.split(' ')[0] ?? '';
-  // The hook falls back to your own crews without an id: only list once the profile is known.
-  const items = profile.data ? (crews.data ?? []) : [];
+  const isMe = !!profile.data && profile.data.id === me;
+  const items = isMe ? (crews.data ?? []) : [];
+
+  if (profile.data && !isMe) return <Redirect href={`/profile/${handle}`} />;
 
   return (
     <Screen scroll>
@@ -31,15 +34,9 @@ export default function ProfileCrewsScreen() {
           onBack={goBack}
           backLabel={t('common.back')}
           eyebrow={t('profile.crewsPage.eyebrow')}
-          title={
-            !profile.data
-              ? t('common.notFound')
-              : isMe
-                ? t('profile.crewsPage.mine')
-                : t('profile.crewsPage.theirs', { name })
-          }
+          title={profile.data ? t('profile.crewsPage.mine') : t('common.notFound')}
         />
-        {profile.isPending || (profile.data && crews.isPending) ? (
+        {profile.isPending || (isMe && crews.isPending) ? (
           <ActivityIndicator color={colors.navy} />
         ) : items.length === 0 ? (
           <Card>

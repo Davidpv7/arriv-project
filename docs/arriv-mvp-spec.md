@@ -292,7 +292,7 @@ Helper SQL functions (`security definer`, `stable`, in a private schema):
 | connections | Either party | Insert as requester; addressee accepts; either deletes |
 | blocks | Blocker only | Own rows |
 | communities | Any signed-in user | Insert: any user (becomes owner). Update: owner/moderator. Delete: current owner/admin. Ownership moves only via `transfer_community_ownership` |
-| community_members | Any signed-in user (member lists) | Join/leave self; owner/moderator can remove |
+| community_members | Your own rows, and members of the same crew (who is in a crew is private; outsiders see only the count) | Join/leave self; owner/moderator can remove |
 | posts | Not deleted, not blocked, and: community post → anyone signed in (members only if private); profile post → `everyone`: anyone signed in, `connections`: the author and their connections | Insert: author = self, and member of community if set. Update/soft-delete: author; moderators of that community; admin |
 | post_media, comments, post_likes | Same as the parent post | Own rows; comments need read access to the post |
 | conversations | Members only | Insert via RPC only |
