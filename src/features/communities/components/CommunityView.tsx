@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -36,6 +36,8 @@ import { usePostList } from '@/features/feed/api';
 import { PostCard } from '@/features/feed/components/PostCard';
 import { asStampColor, communityCode, gateCode } from '@/features/feed/format';
 import { ReportDialog } from '@/features/safety/components/ReportDialog';
+import { shareLink } from '@/lib/share';
+import { crewUrl } from '@/lib/shareLinks';
 import { colors, radius, space } from '@/theme/tokens';
 
 const goBack = () => (router.canGoBack() ? router.back() : router.replace('/communities'));
@@ -118,6 +120,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const [menu, setMenu] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [reporting, setReporting] = useState(false);
+  const [copied, setCopied] = useState(false);
   const role = memberships.data?.get(community.id);
   const room = useCommunityConversationId(role ? community.id : undefined);
   const myInvite = useMyCommunityInvite(memberships.isSuccess && !role ? community.id : undefined);
@@ -130,6 +133,25 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const requests = useJoinRequests(
     community.is_private && isCrewAdmin(role) ? community.id : undefined,
   );
+
+  useEffect(() => {
+    if (!copied) return;
+    const done = setTimeout(() => setCopied(false), 3000);
+    return () => clearTimeout(done);
+  }, [copied]);
+
+  // Anyone can share the crew's link outside Arriv (a computer without a share sheet
+  // copies it instead).
+  const shareAction = {
+    label: t('communities.share.action'),
+    onPress: () => {
+      setMenu(false);
+      void shareLink({
+        message: t('communities.share.message', { name: community.name }),
+        url: crewUrl(community.slug),
+      }).then((result) => setCopied(result === 'copied'));
+    },
+  };
 
   // Any member invites. Owner and admins edit the crew. Owners can't leave (they hand
   // over first) and don't report their own crew.
@@ -149,8 +171,9 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   };
   const menuActions =
     role === 'owner'
-      ? [inviteAction, editAction]
+      ? [shareAction, inviteAction, editAction]
       : [
+          shareAction,
           ...(role ? [inviteAction] : []),
           ...(role === 'moderator' ? [editAction] : []),
           ...(role
@@ -219,6 +242,11 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
             {(role === 'owner' || role === 'moderator') && (
               <Text variant="label" color="onNavyMuted">
                 {role === 'owner' ? t('communities.owner') : t('communities.admin')}
+              </Text>
+            )}
+            {copied && (
+              <Text variant="label" color="sunshine" accessibilityLiveRegion="polite">
+                {t('communities.share.copied')}
               </Text>
             )}
           </View>

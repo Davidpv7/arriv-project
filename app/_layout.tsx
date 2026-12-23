@@ -21,6 +21,7 @@ import { startCrashReporting } from '@/lib/crashReporting';
 import { queryClient } from '@/lib/query-client';
 import { colors } from '@/theme/tokens';
 import { useDocumentTitle } from '@/lib/documentTitle';
+import { useRememberSharedLink } from '@/lib/useRememberSharedLink';
 
 startCrashReporting();
 void SplashScreen.preventAutoHideAsync();
@@ -43,6 +44,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   const profileReady = !signedIn || profile.isSuccess || profile.isError;
   const onboarded = !!profile.data?.onboarded_at;
   const ready = fontsReady && !isLoading && profileReady;
+  useRememberSharedLink(ready, signedIn && onboarded);
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -99,6 +101,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
       <Stack.Screen name="guidelines" />
       <Stack.Screen name="delete-account" />
       <Stack.Screen name="child-safety" />
+      {/* The smart "get Arriv" link people share: sends phones to their store. */}
+      <Stack.Screen name="get" />
     </Stack>
   );
 }
