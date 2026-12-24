@@ -4,6 +4,8 @@ import {
   daysUntil,
   formatDay,
   formStatus,
+  grantDateError,
+  grantedTitle,
   milestoneFormSchema,
   splitJourney,
   stampInk,
@@ -250,5 +252,29 @@ describe('dates and stamps', () => {
     expect(
       stampLines({ kind: 'work', happened_on: null, visa_subclass: null, place: null }, 'Work'),
     ).toEqual([{ text: 'WORK', style: 'mono' }]);
+  });
+});
+
+describe('marking a visa granted', () => {
+  it('accepts a grant date from the lodged day to today', () => {
+    expect(grantDateError('2026-12-24', '2026-02-03', '2026-12-24')).toBeNull();
+    expect(grantDateError('2026-02-03', '2026-02-03', '2026-12-24')).toBeNull();
+    expect(grantDateError('2026-05-01', null, '2026-12-24')).toBeNull();
+  });
+
+  it('refuses a future date, one before lodging, or an unreal one', () => {
+    expect(grantDateError('2026-12-25', '2026-02-03', '2026-12-24')).toBe(
+      'journey.errors.grantedFuture',
+    );
+    expect(grantDateError('2026-02-02', '2026-02-03', '2026-12-24')).toBe(
+      'journey.errors.grantedBeforeLodged',
+    );
+    expect(grantDateError('2026-13-40', null, '2026-12-24')).toBe('journey.errors.date');
+    expect(grantDateError(null, null, '2026-12-24')).toBe('journey.errors.date');
+  });
+
+  it('renames only the default "Visa lodged" title', () => {
+    expect(grantedTitle('Visa lodged', 'Visa lodged', 'Visa granted')).toBe('Visa granted');
+    expect(grantedTitle('My 186!', 'Visa lodged', 'Visa granted')).toBeNull();
   });
 });

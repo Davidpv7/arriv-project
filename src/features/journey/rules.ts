@@ -203,6 +203,33 @@ export const formStatus = (m: Pick<Milestone, 'status' | 'lodged_on'>): FormStat
 export const canShareStats = (m: Pick<Milestone, 'lodged_on' | 'visa_subclass'>) =>
   !!m.lodged_on && !!m.visa_subclass;
 
+/**
+ * The error key for a grant date, or null when it's fine: not in the future, and not
+ * before the day the visa was lodged.
+ */
+export function grantDateError(
+  date: string | null,
+  lodgedOn: string | null,
+  today = todayIso(),
+):
+  | 'journey.errors.date'
+  | 'journey.errors.grantedFuture'
+  | 'journey.errors.grantedBeforeLodged'
+  | null {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)))
+    return 'journey.errors.date';
+  if (date > today) return 'journey.errors.grantedFuture';
+  if (lodgedOn && date < lodgedOn) return 'journey.errors.grantedBeforeLodged';
+  return null;
+}
+
+/**
+ * The title once a waiting visa is granted: the wizard's default "Visa lodged" becomes
+ * "Visa granted". A title the member wrote stays as it is.
+ */
+export const grantedTitle = (title: string, lodgedDefault: string, grantedDefault: string) =>
+  title.trim() === lodgedDefault ? grantedDefault : null;
+
 /** Only skilled and employer visa stamps can carry an occupation. */
 export const canHaveOccupation = (subclass: string | null | undefined) =>
   isSkilledSubclass(subclass);

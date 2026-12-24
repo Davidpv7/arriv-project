@@ -11,11 +11,23 @@ import type { MilestoneFormValues } from './rules';
 export const shouldAskStats = (v: MilestoneFormValues) =>
   v.kind === 'visa' && v.status !== 'upcoming' && !!v.lodgedOn && !!v.visaSubclass && !v.shareStats;
 
+/**
+ * Should the milestone page open with "Granted! Share your card?" A visa or PR stamp
+ * added as granted, with its subclass and lodged date (so the card shows the wait).
+ * Older stamps added without a lodged date don't ask, so adding a backlog stays quiet.
+ */
+export const shouldCelebrate = (v: MilestoneFormValues) =>
+  (v.kind === 'visa' || v.kind === 'pr') && v.status === 'done' && !!v.lodgedOn && !!v.visaSubclass;
+
 /** The milestone page to open after adding a stamp in the wizard. */
-export const savedPath = (id: string, v: MilestoneFormValues): Href =>
-  shouldAskStats(v)
-    ? { pathname: '/journey/[id]', params: { id, askStats: '1' } }
-    : { pathname: '/journey/[id]', params: { id } };
+export const savedPath = (id: string, v: MilestoneFormValues): Href => ({
+  pathname: '/journey/[id]',
+  params: {
+    id,
+    ...(shouldAskStats(v) && { askStats: '1' }),
+    ...(shouldCelebrate(v) && { granted: '1' }),
+  },
+});
 
 /**
  * After editing: if it has a reminder, ask for notification permission now (in
