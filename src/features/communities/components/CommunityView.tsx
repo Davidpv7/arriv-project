@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import {
   ActionSheet,
@@ -121,6 +121,7 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const afterMenu = useRef<(() => void) | null>(null);
   const role = memberships.data?.get(community.id);
   const room = useCommunityConversationId(role ? community.id : undefined);
   const myInvite = useMyCommunityInvite(memberships.isSuccess && !role ? community.id : undefined);
@@ -146,10 +147,14 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
     label: t('communities.share.action'),
     onPress: () => {
       setMenu(false);
-      void shareLink({
-        message: t('communities.share.message', { name: community.name }),
-        url: crewUrl(community.slug),
-      }).then((result) => setCopied(result === 'copied'));
+      const share = () =>
+        void shareLink({
+          message: t('communities.share.message', { name: community.name }),
+          url: crewUrl(community.slug),
+        }).then((result) => setCopied(result === 'copied'));
+      // iOS drops a share sheet opened while the menu is still closing, so wait for it.
+      if (Platform.OS === 'ios') afterMenu.current = share;
+      else share();
     },
   };
 
@@ -218,6 +223,11 @@ function GateSign({ community, embedded }: { community: Community; embedded: boo
         actions={menuActions}
         cancelLabel={t('common.cancel')}
         onCancel={() => setMenu(false)}
+        onDismiss={() => {
+          const next = afterMenu.current;
+          afterMenu.current = null;
+          next?.();
+        }}
       />
       <ReportDialog
         target={reporting ? { type: 'community', id: community.id } : null}
