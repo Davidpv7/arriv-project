@@ -18,12 +18,27 @@ export type ActionSheetProps = {
   actions: ActionSheetAction[];
   cancelLabel: string;
   onCancel: () => void;
+  /** iOS only: runs once the sheet has fully closed (a share sheet can't open before then). */
+  onDismiss?: () => void;
 };
 
 /** A list of actions (long-press on a message, pick a folder). Cross-platform, works on web. */
-export function ActionSheet({ visible, title, actions, cancelLabel, onCancel }: ActionSheetProps) {
+export function ActionSheet({
+  visible,
+  title,
+  actions,
+  cancelLabel,
+  onCancel,
+  onDismiss,
+}: ActionSheetProps) {
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onCancel}
+      onDismiss={onDismiss}
+    >
       <Pressable style={styles.scrim} onPress={onCancel} accessibilityLabel={cancelLabel}>
         <Pressable style={styles.card} accessibilityViewIsModal>
           <Text variant="heading" accessibilityRole="header">
