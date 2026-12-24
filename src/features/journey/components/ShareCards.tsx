@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type TextStyle } from 'react-native';
+import { PixelRatio, StyleSheet, View, type TextStyle } from 'react-native';
 import Svg, { G, Path, Polygon, Rect } from 'react-native-svg';
 
 import { DashedLine, Icon, Text, type TextProps } from '@/components/ds';
@@ -297,7 +297,10 @@ export function GrantedCard({ width, facts, name, from, occupation }: GrantedCar
   const u = scaler(width);
   const height = cardHeight('story', width);
   const rust = colors.rust;
-  const lines = Array.from({ length: Math.floor(900 / 48) }, (_, i) => i);
+  // 16 lines fill the page; a 17th would peek out at its bottom edge.
+  const lines = Array.from({ length: 16 }, (_, i) => i);
+  // Whole screen pixels, so every line comes out the same thickness.
+  const ruleHeight = Math.max(PixelRatio.roundToNearestPixel(u(1)), 1 / PixelRatio.get());
 
   return (
     <View style={{ width, height, backgroundColor: colors.navy, padding: u(24), gap: u(20) }}>
@@ -317,8 +320,8 @@ export function GrantedCard({ width, facts, name, from, occupation }: GrantedCar
                 position: 'absolute',
                 left: 0,
                 right: 0,
-                top: u(14 + 47 + i * 48),
-                height: u(1),
+                top: PixelRatio.roundToNearestPixel(u(14 + 47 + i * 48)),
+                height: ruleHeight,
                 backgroundColor: colors.rule,
               }}
             />
@@ -490,54 +493,52 @@ export function GrantedCard({ width, facts, name, from, occupation }: GrantedCar
             </CardText>
           )}
 
-          <View
-            style={[
-              styles.row,
-              {
-                borderWidth: u(2.5),
-                borderColor: colors.navy,
-                borderRadius: u(radius.ticket),
-                paddingVertical: u(12),
-                paddingHorizontal: u(18),
-                gap: u(14),
-                alignItems: 'center',
-              },
-            ]}
-          >
-            {facts.lodged ? (
-              <>
-                <View>
-                  <CardText style={mono(u, 12, 'muted')}>{t('shareCard.lodged')}</CardText>
-                  <CardText style={sans(u, 22, 'sans900')}>{facts.lodged}</CardText>
+          {/* Lodged → granted; without a lodged date the postmark already says when. */}
+          {facts.lodged ? (
+            <View
+              style={[
+                styles.row,
+                {
+                  borderWidth: u(2.5),
+                  borderColor: colors.navy,
+                  borderRadius: u(radius.ticket),
+                  backgroundColor: colors.card,
+                  paddingVertical: u(12),
+                  paddingHorizontal: u(18),
+                  gap: u(14),
+                  alignItems: 'center',
+                },
+              ]}
+            >
+              <View>
+                <CardText style={mono(u, 12, 'muted')}>{t('shareCard.lodged')}</CardText>
+                <CardText style={sans(u, 22, 'sans900')}>{facts.lodged}</CardText>
+              </View>
+              <View style={[styles.row, styles.flex, { alignItems: 'center', gap: u(6) }]}>
+                <DashedLine
+                  color="rust"
+                  thickness={u(2.5)}
+                  dash={u(8)}
+                  gap={u(6)}
+                  style={styles.flex}
+                />
+                <View style={{ transform: [{ rotate: '90deg' }] }}>
+                  <Icon name="plane" size={u(26)} color="rust" />
                 </View>
-                <View style={[styles.row, styles.flex, { alignItems: 'center', gap: u(6) }]}>
-                  <DashedLine
-                    color="rust"
-                    thickness={u(2.5)}
-                    dash={u(8)}
-                    gap={u(6)}
-                    style={styles.flex}
-                  />
-                  <View style={{ transform: [{ rotate: '90deg' }] }}>
-                    <Icon name="plane" size={u(26)} color="rust" />
-                  </View>
-                  <DashedLine
-                    color="rust"
-                    thickness={u(2.5)}
-                    dash={u(8)}
-                    gap={u(6)}
-                    style={styles.flex}
-                  />
-                </View>
-              </>
-            ) : (
-              <View style={styles.flex} />
-            )}
-            <View style={{ alignItems: 'flex-end' }}>
-              <CardText style={mono(u, 12, 'muted')}>{t('shareCard.granted')}</CardText>
-              <CardText style={sans(u, 22, 'sans900')}>{facts.granted}</CardText>
+                <DashedLine
+                  color="rust"
+                  thickness={u(2.5)}
+                  dash={u(8)}
+                  gap={u(6)}
+                  style={styles.flex}
+                />
+              </View>
+              <View style={{ alignItems: 'flex-end' }}>
+                <CardText style={mono(u, 12, 'muted')}>{t('shareCard.granted')}</CardText>
+                <CardText style={sans(u, 22, 'sans900')}>{facts.granted}</CardText>
+              </View>
             </View>
-          </View>
+          ) : null}
         </View>
       </View>
 
