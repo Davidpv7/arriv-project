@@ -26,14 +26,18 @@ import {
   useMilestoneDocuments,
   useUnlinkDocument,
 } from '@/features/journey/api';
+import { GrantedDateDialog } from '@/features/journey/components/GrantedDateDialog';
+import { GrantedSheet } from '@/features/journey/components/GrantedSheet';
 import { StampTile } from '@/features/journey/components/StampTile';
 import {
   canShareStats,
   daysUntil,
   formatDay,
+  grantedTitle,
   isWaiting,
   type Milestone,
 } from '@/features/journey/rules';
+import { grantedCardFacts } from '@/features/journey/shareCard';
 import { todayIso } from '@/features/profile/places';
 import { useSetShareStats } from '@/features/visa-stats/api';
 import { pushState } from '@/lib/notifications';
@@ -72,15 +76,38 @@ export default function MilestoneScreen() {
   return <MilestoneDetail milestone={milestone.data} />;
 }
 
+const openCard = (id: string) => router.push({ pathname: '/share-card', params: { stamp: id } });
+
 function MilestoneDetail({ milestone: m }: { milestone: Milestone }) {
   const { t } = useTranslation();
-  const { askStats } = useLocalSearchParams<{ askStats?: string }>();
+  const { askStats, granted } = useLocalSearchParams<{ askStats?: string; granted?: string }>();
   const remove = useDeleteMilestone();
   const markDone = useMarkDone();
   const [menu, setMenu] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // Asked once: right after saving a lodged visa, or after marking it granted.
   const [asking, setAsking] = useState(askStats === '1');
+  // "Granted! Share your card?" comes first; the stats question waits until it closes.
+  const [celebrate, setCelebrate] = useState(granted === '1');
+  const card = grantedCardFacts(m);
+  const [pickingDate, setPickingDate] = useState(false);
+  const markGranted = (date: string) => {
+    const title = grantedTitle(
+      m.title,
+      t('journey.wizard.suggest.visa.waiting'),
+      t('journey.wizard.suggest.visa.done'),
+    );
+    markDone.mutate(
+      { id: m.id, happenedOn: date, ...(title && { title }) },
+      {
+        onSuccess: () => {
+          setPickingDate(false);
+          setCelebrate(!!m.visa_subclass);
+          setAsking(!m.share_stats && canShareStats(m));
+        },
+      },
+    );
+  };
   const done = m.status === 'done';
   const waiting = isWaiting(m);
   const waitedDays =
@@ -127,16 +154,28 @@ function MilestoneDetail({ milestone: m }: { milestone: Milestone }) {
                 {t('journey.detail.shareHint')}
               </Text>
             </View>
+            {card && (
+              <View style={styles.group}>
+                <Button
+                  label={t('journey.detail.shareCard')}
+                  icon="share"
+                  variant="secondary"
+                  fullWidth
+                  onPress={() => openCard(m.id)}
+                />
+                <Text variant="meta" color="muted">
+                  {t('journey.detail.shareCardHint')}
+                </Text>
+              </View>
+            )}
           </>
         ) : waiting ? (
           <Waiting
             milestone={m}
-            onGranted={() =>
-              markDone.mutate(
-                { id: m.id, happenedOn: todayIso() },
-                { onSuccess: () => setAsking(!m.share_stats && canShareStats(m)) },
-              )
-            }
+            onGranted={() => {
+              markDone.reset();
+              setPickingDate(true);
+            }}
             marking={markDone.isPending}
           />
         ) : (
@@ -148,7 +187,11 @@ function MilestoneDetail({ milestone: m }: { milestone: Milestone }) {
         )}
 
         {m.kind === 'visa' && (
-          <VisaStatsLink milestone={m} asking={asking} onAnswered={() => setAsking(false)} />
+          <VisaStatsLink
+            milestone={m}
+            asking={asking && !(celebrate && card)}
+            onAnswered={() => setAsking(false)}
+          />
         )}
 
         {m.notes ? (
@@ -194,6 +237,23 @@ function MilestoneDetail({ milestone: m }: { milestone: Milestone }) {
         ]}
         cancelLabel={t('common.cancel')}
         onCancel={() => setMenu(false)}
+      />
+      <GrantedDateDialog
+        visible={pickingDate}
+        lodgedOn={m.lodged_on}
+        onSave={markGranted}
+        onCancel={() => setPickingDate(false)}
+        loading={markDone.isPending}
+        failed={markDone.isError}
+      />
+      <GrantedSheet
+        visible={celebrate}
+        facts={card}
+        onShare={() => {
+          setCelebrate(false);
+          openCard(m.id);
+        }}
+        onClose={() => setCelebrate(false)}
       />
       <ConfirmDialog
         visible={confirmDelete}

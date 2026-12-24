@@ -89,6 +89,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="new-stamp/visibility" />
         <Stack.Screen name="new-stamp/notes" />
         <Stack.Screen name="compose" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="share-card" options={{ presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Screen name="index" />
       <Stack.Screen name="auth/callback" />

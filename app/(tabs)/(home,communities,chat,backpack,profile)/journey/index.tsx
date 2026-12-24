@@ -72,6 +72,15 @@ export default function JourneyScreen() {
                   </View>
                 </View>
               </View>
+              {done.length > 0 && (
+                <Button
+                  label={t('journey.shareJourney')}
+                  icon="share"
+                  variant="secondary"
+                  fullWidth
+                  onPress={() => router.push('/share-card')}
+                />
+              )}
             </View>
 
             <View style={styles.section}>

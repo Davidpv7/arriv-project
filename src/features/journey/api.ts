@@ -84,10 +84,25 @@ export function useSaveMilestone() {
 export function useMarkDone() {
   const invalidate = useInvalidateJourney();
   return useMutation({
-    mutationFn: async ({ id, happenedOn }: { id: string; happenedOn: string }) => {
+    mutationFn: async ({
+      id,
+      happenedOn,
+      title,
+    }: {
+      id: string;
+      happenedOn: string;
+      /** A new title, e.g. "Visa lodged" becomes "Visa granted". */
+      title?: string;
+    }) => {
       const { error } = await supabase
         .from('milestones')
-        .update({ status: 'done', happened_on: happenedOn, due_on: null, remind_on: null })
+        .update({
+          status: 'done',
+          happened_on: happenedOn,
+          due_on: null,
+          remind_on: null,
+          ...(title && { title }),
+        })
         .eq('id', id);
       if (error) throw error;
     },
