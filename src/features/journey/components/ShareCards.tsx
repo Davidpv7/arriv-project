@@ -434,15 +434,15 @@ export function GrantedCard({ width, facts, name, from, occupation }: GrantedCar
             </View>
 
             {/* Cancellation waves beside the postmark. */}
-            <View style={{ position: 'absolute', right: 0, top: u(180) }} pointerEvents="none">
-              <Svg width={u(150)} height={u(80)} viewBox="0 0 150 80">
+            <View style={{ position: 'absolute', right: u(6), top: u(198) }} pointerEvents="none">
+              <Svg width={u(100)} height={u(44)} viewBox="0 0 100 44">
                 <Path
-                  d="M0 10 q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 M0 30 q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 M0 50 q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 M0 70 q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0"
+                  d="M0 8 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 M0 22 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 M0 36 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0"
                   fill="none"
                   stroke={rust}
-                  strokeWidth={4}
+                  strokeWidth={3}
                   strokeLinecap="round"
-                  opacity={0.8}
+                  opacity={0.55}
                 />
               </Svg>
             </View>
