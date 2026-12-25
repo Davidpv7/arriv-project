@@ -126,14 +126,18 @@ export function useUnreadTotal() {
   return (data ?? []).reduce((sum, c) => sum + (c.muted ? 0 : c.unread_count), 0);
 }
 
-/** Refresh the inbox whenever a message arrives in any of my conversations (RLS filters). */
+/**
+ * Refresh the inbox whenever a message arrives in any of my conversations. The database
+ * sends a private signal to my own topic, inbox:{me}, that only I can join (migration
+ * chat_inbox_broadcast), so the app no longer hears every message in Arriv.
+ */
 export function useInboxRealtime() {
   const me = useUserId();
   const queryClient = useQueryClient();
   useEffect(() => {
     const channel = supabase
-      .channel(`inbox:${me}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, () => {
+      .channel(`inbox:${me}`, { config: { private: true } })
+      .on('broadcast', { event: 'message' }, () => {
         void queryClient.invalidateQueries({ queryKey: chatKeys.inbox(me) });
       })
       .subscribe();
