@@ -5,6 +5,8 @@ import { supabase } from '@/lib/supabase';
 import type { Tables } from '@/types/database';
 
 import {
+  DocumentError,
+  backpackFull,
   removeDocumentFile,
   signDocument,
   sortFolders,
@@ -109,12 +111,20 @@ function useInvalidateBackpack() {
 
 export type NewDocument = { picked: PickedDocument; name: string; folderId: string };
 
-/** Uploads the file, then adds the row. If the row can't be added, the file is removed. */
+/**
+ * Uploads the file, then adds the row. If the row can't be added, the file is removed.
+ * A full Backpack fails with DocumentError('full') before anything is uploaded.
+ */
 export function useAddDocument() {
   const me = useUserId();
   const invalidate = useInvalidateBackpack();
   return useMutation({
     mutationFn: async ({ picked, name, folderId }: NewDocument) => {
+      const { count, error: countError } = await supabase
+        .from('documents')
+        .select('id', { count: 'exact', head: true });
+      if (countError) throw countError;
+      if (backpackFull(count ?? 0)) throw new DocumentError('full');
       const file = await uploadDocumentFile(me, picked);
       const { data, error } = await supabase
         .from('documents')
@@ -132,11 +142,16 @@ export function useAddDocument() {
         .single();
       if (error) {
         await removeDocumentFile(file.path).catch(() => undefined);
+        if (hasCode(error, '54000')) throw new DocumentError('full');
         throw error;
       }
       return data;
     },
     onSuccess: () => void invalidate(),
+    // Full: refresh the counts so the screen shows the full Backpack.
+    onError: (e) => {
+      if (e instanceof DocumentError && e.problem === 'full') void invalidate();
+    },
   });
 }
 
@@ -220,7 +235,10 @@ export function useDeleteFolder() {
   });
 }
 
-/** Postgres error codes the screens explain: a non-empty folder, the folder limit. */
+/**
+ * Postgres error codes the screens explain: a non-empty folder, the folder limit.
+ * (54000 on documents is the Backpack limit; useAddDocument turns it into DocumentError.)
+ */
 export const isFolderNotEmpty = (e: unknown) => hasCode(e, '23503');
 export const isFolderLimit = (e: unknown) => hasCode(e, '54000');
 

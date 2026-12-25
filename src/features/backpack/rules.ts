@@ -15,13 +15,19 @@ export const DOCUMENT_MIME = [
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ] as const;
 
+/**
+ * Free Backpack limit (25 Dec 2026): 10 documents. The database enforces it on the
+ * row and on the file; members already over it keep what they have but can't add more.
+ */
+export const DOCUMENT_LIMIT = 10;
+
 export const FOLDER_NAME_MAX = 40;
 export const DOCUMENT_NAME_MAX = 120;
 
 /** Signed URLs for Backpack files last 5 minutes (spec §5). */
 export const SIGNED_URL_SECONDS = 300;
 
-export type DocumentProblem = 'type' | 'tooBig';
+export type DocumentProblem = 'type' | 'tooBig' | 'full';
 
 /** Why this can't go in the Backpack, or null if it can. Keys map to backpack.problem.* */
 export function documentProblem(a: { mime: string; size: number | null }): DocumentProblem | null {
@@ -29,6 +35,9 @@ export function documentProblem(a: { mime: string; size: number | null }): Docum
   if (a.size != null && a.size > DOCUMENT_MAX_BYTES) return 'tooBig';
   return null;
 }
+
+/** True once a Backpack holds the free limit (or more, for members who joined before it). */
+export const backpackFull = (documentCount: number) => documentCount >= DOCUMENT_LIMIT;
 
 export class DocumentError extends Error {
   constructor(public readonly problem: DocumentProblem) {

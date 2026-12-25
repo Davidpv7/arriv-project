@@ -1,5 +1,7 @@
 import {
+  DOCUMENT_LIMIT,
   DOCUMENT_MAX_BYTES,
+  backpackFull,
   cleanName,
   documentProblem,
   fileNameFor,
@@ -88,5 +90,15 @@ describe('folders', () => {
       f('identity', 'identity', 0, '2026-11-01T00:00:00Z'),
     ]);
     expect(sorted.map((x) => x.id)).toEqual(['identity', 'other', 'mine-old', 'mine-new']);
+  });
+});
+
+describe('backpackFull', () => {
+  it('allows up to 10 documents, and stays full for members already over', () => {
+    expect(DOCUMENT_LIMIT).toBe(10);
+    expect(backpackFull(0)).toBe(false);
+    expect(backpackFull(9)).toBe(false);
+    expect(backpackFull(10)).toBe(true);
+    expect(backpackFull(12)).toBe(true);
   });
 });
