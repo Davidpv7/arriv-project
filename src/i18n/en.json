@@ -98,6 +98,9 @@
       "photo": "Choose a photo",
       "file": "Choose a file",
       "hint": "PDF, Word document or photo, up to 20 MB. Photos have their location data removed.",
+      "packed": "{{count}} of {{limit}} documents packed.",
+      "fullEyebrow": "Backpack full",
+      "fullBody": "Your Backpack holds up to {{limit}} documents, and you've packed {{count}}. Remove one to pack something new.",
       "photoPicked": "Photo",
       "change": "Choose something else",
       "nameLabel": "Name",
@@ -110,7 +113,8 @@
     },
     "problem": {
       "type": "That file type can't go in the Backpack. Use a PDF, Word document or photo.",
-      "tooBig": "That file is over 20 MB."
+      "tooBig": "That file is over 20 MB.",
+      "full": "Your Backpack is full. Remove a document to pack a new one."
     },
     "document": {
       "notFound": "Document not found",

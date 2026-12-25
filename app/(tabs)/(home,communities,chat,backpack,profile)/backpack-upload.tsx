@@ -4,7 +4,18 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Button, Card, Chip, FileChip, Header, Icon, Input, Screen, Text } from '@/components/ds';
+import {
+  Button,
+  Card,
+  Chip,
+  FileChip,
+  Header,
+  Icon,
+  Input,
+  Notice,
+  Screen,
+  Text,
+} from '@/components/ds';
 import { useAddDocument, useFolders } from '@/features/backpack/api';
 import {
   CameraPermissionError,
@@ -17,7 +28,9 @@ import {
   type PickedDocument,
 } from '@/features/backpack/files';
 import {
+  DOCUMENT_LIMIT,
   DOCUMENT_NAME_MAX,
+  backpackFull,
   cleanName,
   folderName,
   isImageDocument,
@@ -44,6 +57,10 @@ export default function UploadScreen() {
   const [name, setName] = useState('');
   const [folderId, setFolderId] = useState<string | null>(initialFolder ?? null);
   const [error, setError] = useState<UploadError | null>(null);
+
+  // Folder counts add up to everything packed. Unknown until they load: don't block.
+  const packed = (folders.data ?? []).reduce((sum, f) => sum + f.count, 0);
+  const full = folders.data ? backpackFull(packed) : false;
 
   const choose = async (picker: () => Promise<PickedDocument | null>) => {
     setError(null);
@@ -76,8 +93,15 @@ export default function UploadScreen() {
       { picked, name: clean, folderId },
       {
         onSuccess: (doc) => router.replace(`/document/${doc.id}`),
-        onError: (e) =>
-          setError(e instanceof DocumentError ? `backpack.problem.${e.problem}` : 'common.error'),
+        onError: (e) => {
+          if (e instanceof DocumentError && e.problem === 'full') {
+            // The refreshed counts show the full notice in place of the picker.
+            setPicked(null);
+            setError(null);
+            return;
+          }
+          setError(e instanceof DocumentError ? `backpack.problem.${e.problem}` : 'common.error');
+        },
       },
     );
   };
@@ -113,6 +137,11 @@ export default function UploadScreen() {
               />
             </View>
           </Card>
+        ) : full ? (
+          <Notice
+            eyebrow={t('backpack.upload.fullEyebrow')}
+            body={t('backpack.upload.fullBody', { count: packed, limit: DOCUMENT_LIMIT })}
+          />
         ) : (
           <View style={styles.section}>
             <Text variant="label" color="rust" accessibilityRole="header">
@@ -142,6 +171,11 @@ export default function UploadScreen() {
             <Text variant="meta" color="muted">
               {t('backpack.upload.hint')}
             </Text>
+            {folders.data && (
+              <Text variant="meta" color="muted">
+                {t('backpack.upload.packed', { count: packed, limit: DOCUMENT_LIMIT })}
+              </Text>
+            )}
           </View>
         )}
 
